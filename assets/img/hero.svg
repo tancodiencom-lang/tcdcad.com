@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-label="Minh hoạ một bản vẽ mặt bằng 2D / Illustration of a 2D floor plan">
+<rect x="1" y="1" width="638" height="438" rx="14" fill="#fbfdfd" stroke="#bcd0d6" stroke-width="2"/>
+<g stroke="#e3edf0" stroke-width="1"><path d="M40 20V420M80 20V420M120 20V420M160 20V420M200 20V420M240 20V420M280 20V420M320 20V420M360 20V420M400 20V420M440 20V420M480 20V420M520 20V420M560 20V420M600 20V420"/><path d="M20 40H620M20 80H620M20 120H620M20 160H620M20 200H620M20 240H620M20 280H620M20 320H620M20 360H620M20 400H620"/></g>
+<g fill="none" stroke="#0b5563" stroke-width="5" stroke-linejoin="miter"><path d="M90 90H420V250H540V330H90Z"/></g>
+<g fill="none" stroke="#0b5563" stroke-width="3"><path d="M250 90V200M90 200H250M330 330V250M420 160H500"/></g>
+<g fill="none" stroke="#f2a900" stroke-width="2.5"><path d="M250 200v-30a30 30 0 0 1 30 -30"/><path d="M330 330h-40a40 40 0 0 1 -40 -40"/></g>
+<g fill="none" stroke="#2f7f8f" stroke-width="1.6"><path d="M90 60H420M90 54v12M420 54v12"/><path d="M570 90V330M564 90h12M564 330h12"/><path d="M90 370H540M90 364v12M540 364v12"/></g>
+<g fill="#2f7f8f"><rect x="215" y="52" width="60" height="5" rx="2"/><rect x="574" y="205" width="5" height="40" rx="2"/><rect x="290" y="378" width="60" height="5" rx="2"/></g>
+<g fill="none" stroke="#0b5563" stroke-width="1.5"><rect x="440" y="372" width="170" height="48"/><path d="M440 396H610M520 372V420"/></g>
+<g fill="#9db7bf"><rect x="448" y="379" width="60" height="5" rx="2"/><rect x="448" y="404" width="40" height="5" rx="2"/><rect x="528" y="379" width="72" height="5" rx="2"/><rect x="528" y="404" width="50" height="5" rx="2"/></g>
+</svg>

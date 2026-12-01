@@ -1,0 +1,175 @@
+/* TCD CAD – mã giao diện (JavaScript thuần, không thư viện, không theo dõi) */
+(function () {
+  'use strict';
+  var cfg = window.TCD_CONFIG || {};
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+  var MSG = {
+    vi: {
+      soon: 'Sắp có', dl: 'Tải bản miễn phí', na: '—',
+      ok: 'Đã ghi nhận. Cảm ơn bạn! Chúng tôi sẽ báo khi có thông tin.',
+      email: 'Email chưa đúng định dạng.', consent: 'Vui lòng tick đồng ý trước khi gửi.',
+      captcha: 'Vui lòng hoàn tất bước xác nhận không phải máy tự động.',
+      err: 'Chưa gửi được. Vui lòng thử lại sau ít phút.',
+      limit: 'Bạn gửi quá nhiều lần. Vui lòng thử lại sau ít phút.',
+      nocfg: 'Chức năng đăng ký đang được thiết lập. Vui lòng liên hệ qua email ở mục Liên hệ.',
+      sending: 'Đang gửi…', noRel: 'Chưa có bản phát hành công khai.', loadErr: 'Không tải được nhật ký cập nhật.'
+    },
+    en: {
+      soon: 'Coming soon', dl: 'Download free version', na: '—',
+      ok: 'Recorded. Thank you! We will let you know when there is news.',
+      email: 'The email format looks wrong.', consent: 'Please tick the consent box first.',
+      captcha: 'Please complete the human check first.',
+      err: 'Could not send. Please try again in a few minutes.',
+      limit: 'Too many attempts. Please try again in a few minutes.',
+      nocfg: 'Sign-up is being set up. Please use the email in the Contact section.',
+      sending: 'Sending…', noRel: 'No public release yet.', loadErr: 'Could not load the changelog.'
+    }
+  }[lang];
+  var locale = lang === 'en' ? 'en-US' : 'vi-VN';
+
+  function get(path) {
+    return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, cfg);
+  }
+  function filled(v) {
+    return v !== undefined && v !== null && String(v).trim() !== '' && String(v).indexOf('[') === -1;
+  }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* 1. Điền thông tin từ config.js */
+  $all('[data-cfg]').forEach(function (el) {
+    var v = get(el.getAttribute('data-cfg'));
+    if (v === undefined || v === null || String(v).trim() === '') return;
+    if (el.getAttribute('data-cfg-format') === 'number' && typeof v === 'number') v = v.toLocaleString(locale);
+    el.textContent = String(v);
+  });
+  $all('[data-cfg-href]').forEach(function (el) {
+    var v = get(el.getAttribute('data-cfg-href'));
+    if (!filled(v)) { el.removeAttribute('href'); el.classList.add('pending'); return; }
+    v = String(v).trim();
+    var kind = el.getAttribute('data-cfg-kind');
+    if (kind === 'mail') { el.setAttribute('href', 'mailto:' + v); el.textContent = v; }
+    else if (kind === 'tel') { el.setAttribute('href', 'tel:' + v.replace(/[^\d+]/g, '')); el.textContent = v; }
+    else if (kind === 'zalo') {
+      var url = /^https:\/\//.test(v) ? v : 'https://zalo.me/' + v.replace(/[^\d]/g, '');
+      el.setAttribute('href', url); el.textContent = /^https:\/\//.test(v) ? 'Zalo' : 'Zalo ' + v;
+    } else if (/^https:\/\//.test(v)) { el.setAttribute('href', v); }
+  });
+  var slot = document.querySelector('[data-moit]');
+  if (slot && filled(get('moit.logo'))) {
+    var img = new Image();
+    img.src = String(get('moit.logo'));
+    img.alt = lang === 'en' ? 'Notified to the Ministry of Industry and Trade' : 'Đã thông báo Bộ Công Thương';
+    img.width = 150; img.height = 56;
+    var link = filled(get('moit.url')) ? document.createElement('a') : null;
+    if (link) { link.href = String(get('moit.url')); link.rel = 'noopener'; link.appendChild(img); slot.appendChild(link); }
+    else slot.appendChild(img);
+  }
+
+  /* 2. Menu điện thoại */
+  var mb = document.querySelector('.menu-btn'), mn = document.getElementById('mobile-nav');
+  if (mb && mn) {
+    mb.addEventListener('click', function () {
+      var open = mn.classList.toggle('open');
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mn.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { mn.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  /* 3. Nút tải */
+  var hasDl = filled(cfg.downloadUrl) && /^https:\/\//.test(String(cfg.downloadUrl));
+  $all('[data-download]').forEach(function (a) {
+    if (hasDl) { a.setAttribute('href', String(cfg.downloadUrl)); a.textContent = MSG.dl; a.removeAttribute('aria-disabled'); }
+    else { a.setAttribute('href', '#download'); a.setAttribute('aria-disabled', 'true'); a.textContent = MSG.soon; }
+  });
+  $all('[data-when="no-download"]').forEach(function (el) { el.hidden = hasDl; });
+  $all('[data-when="has-download"]').forEach(function (el) { el.hidden = !hasDl; });
+
+  /* 4. Thông tin phiên bản */
+  function fmtSize(n) { return (n / 1048576).toLocaleString(locale, { maximumFractionDigits: 1 }) + ' MB'; }
+  function fmtDate(s) {
+    var d = new Date(s + 'T00:00:00');
+    return isNaN(d) ? s : d.toLocaleDateString(locale, { year: 'numeric', month: '2-digit', day: '2-digit' });
+  }
+  if (document.querySelector('[data-v]')) {
+    fetch('/version.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (v) {
+      var map = {
+        version: v.version || null,
+        date: v.date ? fmtDate(v.date) : null,
+        size: typeof v.size_bytes === 'number' && v.size_bytes > 0 ? fmtSize(v.size_bytes) : null,
+        sha256: v.sha256 || null
+      };
+      $all('[data-v]').forEach(function (el) {
+        var val = map[el.getAttribute('data-v')];
+        el.textContent = val || MSG.na;
+      });
+    }).catch(function () { /* giữ dấu — */ });
+  }
+
+  /* 5. Nhật ký cập nhật */
+  var cl = document.getElementById('changelog');
+  if (cl) {
+    fetch('/changelog.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
+      cl.textContent = '';
+      if (!Array.isArray(list) || !list.length) { var p = document.createElement('p'); p.textContent = MSG.noRel; cl.appendChild(p); return; }
+      list.forEach(function (e) {
+        var box = document.createElement('article'); box.className = 'rel';
+        var h = document.createElement('h2'); h.textContent = (lang === 'en' ? 'Version ' : 'Phiên bản ') + e.version; box.appendChild(h);
+        var t = document.createElement('time'); t.setAttribute('datetime', e.date); t.textContent = fmtDate(e.date); box.appendChild(t);
+        var ul = document.createElement('ul');
+        (e[lang] || e.vi || []).forEach(function (line) { var li = document.createElement('li'); li.textContent = line; ul.appendChild(li); });
+        box.appendChild(ul); cl.appendChild(box);
+      });
+    }).catch(function () { cl.textContent = MSG.loadErr; });
+  }
+
+  /* 6. Biểu mẫu nhận email */
+  var tsLoading = null;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (tsLoading) return tsLoading;
+    tsLoading = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    });
+    return tsLoading;
+  }
+  var siteKey = filled(cfg.turnstileSiteKey) ? String(cfg.turnstileSiteKey) : '';
+
+  $all('form[data-waitlist]').forEach(function (form) {
+    var msg = form.querySelector('.form-msg'), box = form.querySelector('[data-turnstile]');
+    var token = '', widget = null, started = false;
+    function say(t, cls) { msg.textContent = t; msg.className = 'form-msg' + (cls ? ' ' + cls : ''); }
+    function startTs() {
+      if (started || !siteKey || !box) return; started = true;
+      loadTurnstile().then(function () {
+        widget = window.turnstile.render(box, {
+          sitekey: siteKey, language: lang === 'en' ? 'en' : 'vi',
+          callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; }, 'error-callback': function () { token = ''; }
+        });
+      }).catch(function () { started = false; });
+    }
+    form.addEventListener('focusin', startTs);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = form.elements.email.value.trim();
+      if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email) || email.length > 254) { say(MSG.email, 'err'); form.elements.email.focus(); return; }
+      if (!form.elements.consent.checked) { say(MSG.consent, 'err'); return; }
+      if (siteKey && !token) { startTs(); say(MSG.captcha, 'err'); return; }
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true; say(MSG.sending);
+      fetch('/api/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, goi: form.getAttribute('data-goi'), lang: lang, consent: true, website: form.elements.website.value, token: token })
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+        .then(function (x) {
+          if (x.j && x.j.ok) { say(MSG.ok, 'ok'); form.classList.add('done'); return; }
+          var e = x.j && x.j.error;
+          say(e === 'not_configured' ? MSG.nocfg : x.s === 429 ? MSG.limit : e === 'invalid_email' ? MSG.email : e === 'turnstile_failed' ? MSG.captcha : MSG.err, 'err');
+        })
+        .catch(function () { say(MSG.err, 'err'); })
+        .then(function () { btn.disabled = false; token = ''; if (widget !== null && window.turnstile) { try { window.turnstile.reset(widget); } catch (e) { /* bỏ qua */ } } });
+    });
+  });
+})();
