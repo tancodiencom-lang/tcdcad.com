@@ -1,0 +1,66 @@
+# tcdcad.com – website TCD CAD
+
+Trang tĩnh (HTML + CSS + JavaScript thuần), chạy trên Cloudflare Pages. **Không có bước build, không Node, không package.json.**
+Chỉ phần nhận email dùng Cloudflare Pages Functions + D1.
+
+## Cấu trúc thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `index.html`, `en/index.html` | Trang chủ tiếng Việt / tiếng Anh |
+| `terms.html`, `privacy.html`, `open-source.html`, `changelog.html` | Trang phụ tiếng Việt (bản tiếng Anh trong `en/`) |
+| `404.html` | Trang báo lỗi |
+| `config.js` | **Thông tin giám đốc tự điền** (xem dưới) |
+| `version.json`, `changelog.json` | Thông tin bản cài và nhật ký cập nhật |
+| `assets/css`, `assets/js`, `assets/img`, `assets/fonts` | Giao diện, mã, hình, phông Be Vietnam Pro (OFL) |
+| `functions/api/subscribe.js` | Hàm nhận email (chạy trên Cloudflare) |
+| `schema.sql` | Lệnh tạo bảng D1 |
+| `docs/HUONG-DAN-CLOUDFLARE.md` | Hướng dẫn bật D1 + Turnstile từng bước |
+| `_headers` | Bảo mật (CSP…) và bộ nhớ đệm |
+| `sitemap.xml`, `robots.txt`, `favicon.*` | SEO, biểu tượng |
+
+Cài đặt Cloudflare Pages: không có lệnh build; thư mục xuất bản là thư mục gốc (`/`).
+Lưu ý: vì phục vụ thư mục gốc, các tệp như `README.md`, `schema.sql` cũng truy cập được công khai; chúng không chứa bí mật.
+
+## Sửa thông tin: `config.js`
+
+Mở `config.js` trên GitHub, bấm biểu tượng bút chì, sửa giá trị giữa hai dấu nháy, rồi lưu (commit). Giữ nguyên dấu nháy và dấu phẩy.
+- `downloadUrl`: link bộ cài. Để trống thì nút hiện "Sắp có". Khi có: `https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe`
+- `freePrintLimit`: số lượt in/xuất PDF của gói Free (mặc định 1000).
+- `turnstileSiteKey`: khoá công khai Turnstile.
+- `contact`: email, Zalo hỗ trợ. `company`: tên, mã số thuế, địa chỉ, điện thoại, email.
+- `moit`: logo "Đã thông báo Bộ Công Thương" (để trống đến khi đăng ký xong).
+- `openSourceLink`: nơi công bố mã nguồn đã sửa của acadrust.
+
+## Khi có bản cài mới
+
+1. Tải bộ cài lên `dl.tcdcad.com` (tên tệp `TCD_CAD_Setup_Latest.exe`).
+2. Tính SHA-256 (Windows PowerShell): `Get-FileHash TCD_CAD_Setup_Latest.exe -Algorithm SHA256`.
+3. Sửa `version.json`:
+   ```json
+   { "version": "1.0.0", "date": "2026-12-15", "size_bytes": 48000000, "sha256": "chữ-thường-64-ký-tự" }
+   ```
+4. Thêm một mục ở ĐẦU `changelog.json` (mới nhất trên cùng):
+   ```json
+   [ { "version": "1.0.0", "date": "2026-12-15", "vi": ["Bản phát hành đầu tiên"], "en": ["First release"] } ]
+   ```
+5. Điền `downloadUrl` trong `config.js`.
+
+## Nhận email (D1, Turnstile)
+
+Xem `docs/HUONG-DAN-CLOUDFLARE.md`. Khi chưa bật, biểu mẫu báo "đang được thiết lập", không mất dữ liệu.
+
+## Xem thử trên máy
+
+Chạy `python3 -m http.server 8000` trong thư mục gốc rồi mở http://localhost:8000 (phần nhận email chỉ chạy trên Cloudflare).
+
+## Các mục `[CẦN ĐIỀN]` / chờ
+
+- `config.js`: tên công ty, mã số thuế, địa chỉ, điện thoại, email, Zalo, `downloadUrl`, `turnstileSiteKey`, logo Bộ Công Thương, `openSourceLink`.
+- `version.json`, `changelog.json`: khi có bản cài đầu tiên.
+- Video demo và ảnh chụp phần mềm (đang là khung trống ở mục "Xem phần mềm làm việc").
+- Trang pháp lý (`terms`, `privacy`, `open-source`): là **BẢN NHÁP**, đang để `noindex` và chưa vào `sitemap.xml`. Sau khi luật sư duyệt: bỏ dòng cảnh báo, bỏ thẻ `noindex`, thêm vào sitemap. Chỗ cần luật sư/giám đốc điền: số ngày báo trước khi đổi gói Free, chi tiết hoàn tiền, tên nhà cung cấp AI, đánh giá chuyển dữ liệu ra nước ngoài.
+
+## Quy tắc lời văn (pháp lý)
+
+Không nhắc công nghệ bên trong; không so sánh/ám chỉ thay thế sản phẩm của hãng khác; không dùng nhận diện của Autodesk; không hướng dẫn vượt cảnh báo bảo mật của hệ điều hành; không quảng cáo những điều chưa kiểm chứng hay số liệu chưa có thật. Giữ đúng khi sửa nội dung.

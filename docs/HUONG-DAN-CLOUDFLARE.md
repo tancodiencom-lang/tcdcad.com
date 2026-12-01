@@ -1,0 +1,46 @@
+# Hướng dẫn bật nhận email (D1 + Turnstile) – dành cho giám đốc
+
+Làm một lần, khoảng 15 phút, hoàn toàn trên trang quản trị Cloudflare. Không cần cài gì lên máy.
+Tên menu có thể hơi khác khi Cloudflare đổi giao diện; mô tả "Bạn sẽ thấy" giúp bạn nhận ra đúng chỗ.
+
+## Phần A. Tạo cơ sở dữ liệu D1
+
+1. Vào https://dash.cloudflare.com và đăng nhập.
+   *Bạn sẽ thấy:* danh sách tên miền/dịch vụ, menu dọc bên trái.
+2. Menu trái chọn **Storage & Databases** (hoặc **Workers & Pages**) → **D1 SQL Database** → nút **Create database**.
+   *Bạn sẽ thấy:* ô nhập tên.
+3. Đặt tên `tcdcad-waitlist` → bấm **Create**.
+   *Bạn sẽ thấy:* trang của cơ sở dữ liệu mới, có các thẻ như Tables, Console, Metrics.
+4. Mở thẻ **Console**. Mở tệp `schema.sql` trong kho, chép TOÀN BỘ nội dung, dán vào ô lệnh, bấm **Execute**.
+   *Bạn sẽ thấy:* thông báo chạy thành công. Thẻ **Tables** giờ có bảng `waitlist`.
+
+## Phần B. Gắn D1 vào trang web (Pages)
+
+1. **Workers & Pages** → bấm vào dự án `tcdcad.com` (dự án Pages đã nối với GitHub).
+2. Thẻ **Settings** → mục **Bindings** (hoặc **Functions** → **D1 database bindings**) → **Add** → **D1 database**.
+   *Bạn sẽ thấy:* hai ô: "Variable name" và "D1 database".
+3. **Variable name** gõ đúng `DB` (viết hoa). **D1 database** chọn `tcdcad-waitlist`. Làm cho cả **Production** và **Preview**. Bấm **Save**.
+
+## Phần C. Tạo Turnstile (chống spam)
+
+1. Menu trái của Cloudflare chọn **Turnstile** → **Add widget**.
+2. Đặt tên `tcdcad`. Ở **Hostname** thêm `tcdcad.com` và tên miền xem trước của dự án (dạng `ten-du-an.pages.dev`). Chế độ chọn **Managed**. Bấm **Create**.
+   *Bạn sẽ thấy:* hai chuỗi ký tự: **Site Key** (công khai) và **Secret Key** (bí mật).
+3. Chép **Site Key** → mở tệp `config.js` trong kho, dán vào `turnstileSiteKey: "…"`, lưu (commit).
+4. Chép **Secret Key** → quay lại dự án Pages → **Settings** → **Variables and Secrets** → **Add** → loại **Secret**, tên `TURNSTILE_SECRET`, dán giá trị. Làm cho Production và Preview.
+5. Thêm tiếp một Secret tên `IP_SALT`, giá trị là một chuỗi chữ-số ngẫu nhiên dài (ví dụ 30 ký tự). Dùng để băm địa chỉ IP.
+   **Không bao giờ dán Secret Key vào config.js hay gửi qua chat.**
+
+## Phần D. Triển khai lại và thử
+
+1. Thẻ **Deployments** → bản mới nhất → **Retry deployment** (để nhận cấu hình mới).
+2. Mở trang, nhập email ở gói Pro, tick đồng ý, bấm gửi.
+   *Bạn sẽ thấy:* dòng xanh "Đã ghi nhận".
+3. Vào D1 → **Console**, chạy `SELECT * FROM waitlist ORDER BY id DESC LIMIT 20;` để xem email vừa gửi.
+
+## Việc thường làm
+
+- Xem danh sách: `SELECT email, goi, ngon_ngu, thoi_gian FROM waitlist;`
+- Xoá một người theo yêu cầu của họ: `DELETE FROM waitlist WHERE email = 'a@b.vn';`
+- Nếu form báo "đang được thiết lập": chưa gắn `DB`, hoặc thiếu `TURNSTILE_SECRET`.
+- Nếu form báo phải xác nhận không phải máy: kiểm tra Site Key đúng và Hostname trong Turnstile có tên miền đang mở.

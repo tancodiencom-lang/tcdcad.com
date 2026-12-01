@@ -1,0 +1,41 @@
+/*
+ * CẤU HÌNH TCD CAD – giám đốc chỉ cần sửa tệp này (không cần biết lập trình).
+ * Giữ nguyên dấu nháy "..." và dấu phẩy ở cuối mỗi dòng. Chỗ nào còn chữ [CẦN ĐIỀN] là chưa có thông tin.
+ * Đây là tệp CÔNG KHAI: KHÔNG dán mật khẩu / khoá bí mật vào đây.
+ */
+window.TCD_CONFIG = {
+  // Đường dẫn tải bộ cài. Để trống "" thì nút hiện "Sắp có".
+  // Khi có tệp, điền:  https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe
+  downloadUrl: "",
+
+  // Số lượt in/xuất PDF tối đa của gói Free (hiển thị trên trang chủ).
+  freePrintLimit: 1000,
+
+  // Khoá CÔNG KHAI (Site Key) của Cloudflare Turnstile. Khoá bí mật (Secret Key) KHÔNG để ở đây.
+  turnstileSiteKey: "",
+
+  // Liên hệ hiển thị trên trang
+  contact: {
+    email: "[CẦN ĐIỀN]",   // ví dụ: hotro@tcdcad.com
+    zalo: "[CẦN ĐIỀN]"     // số điện thoại Zalo (chỉ chữ số) hoặc link https://zalo.me/...
+  },
+
+  // Thông tin doanh nghiệp (chân trang và trang pháp lý)
+  company: {
+    name: "[CẦN ĐIỀN]",     // tên công ty đầy đủ (Công ty Tân Cổ Điển – NEW ROMA)
+    taxId: "[CẦN ĐIỀN]",    // mã số thuế
+    address: "[CẦN ĐIỀN]",  // địa chỉ trụ sở
+    phone: "[CẦN ĐIỀN]",    // điện thoại
+    email: "[CẦN ĐIỀN]"     // email công ty / liên hệ về quyền riêng tư
+  },
+
+  // Logo "Đã thông báo Bộ Công Thương": để trống đến khi đăng ký xong.
+  // Khi có: đặt tệp ảnh vào assets/img/ rồi điền, ví dụ logo: "/assets/img/bocongthuong.png"
+  moit: {
+    logo: "",
+    url: ""
+  },
+
+  // Nơi công bố mã nguồn đã sửa của thư viện acadrust (MPL-2.0)
+  openSourceLink: "[LINK – chờ]"
+};
