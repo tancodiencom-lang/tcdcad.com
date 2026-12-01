@@ -12,7 +12,7 @@ window.TCD_CONFIG = {
   freePrintLimit: 1000,
 
   // Khoá CÔNG KHAI (Site Key) của Cloudflare Turnstile. Khoá bí mật (Secret Key) KHÔNG để ở đây.
-  turnstileSiteKey: "",
+  turnstileSiteKey: "0x4AAAAAAGaveuTPa8WFxgld",
 
   // Liên hệ hiển thị trên trang
   contact: {
