@@ -15,17 +15,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/"/>
   </url>
   <url>
-    <loc>https://tcdcad.com/changelog.html</loc>
+    <loc>https://tcdcad.com/changelog</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/changelog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/changelog"/>
   </url>
   <url>
-    <loc>https://tcdcad.com/en/changelog.html</loc>
+    <loc>https://tcdcad.com/en/changelog</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/changelog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/changelog"/>
   </url>
 </urlset>
