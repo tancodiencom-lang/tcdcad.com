@@ -2,6 +2,7 @@
 Chỉ dùng thư viện chuẩn của Python. Sửa NỘI DUNG trong home.py / tools.py / legal.py rồi chạy lại,
 đừng sửa tay các tệp .html được sinh (sẽ bị ghi đè)."""
 import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import home, tools, legal
 from common import write, prefix

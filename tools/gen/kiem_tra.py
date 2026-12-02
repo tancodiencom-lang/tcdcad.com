@@ -3,6 +3,7 @@ Cần: pip install beautifulsoup4 lxml html5lib   Chạy:  python3 tools/gen/kie
 import os, glob, re, sys
 import html5lib
 from bs4 import BeautifulSoup
+sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
 CAM = [r"\bRust\b", r"SmartScreen", r"giống AutoCAD", r"thay thế AutoCAD", r"AutoCAD giá rẻ", r"chính xác tuyệt đối", r"đạt chuẩn"]
 bad = 0

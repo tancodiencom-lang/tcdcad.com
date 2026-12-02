@@ -63,7 +63,7 @@ Chạy `python3 -m http.server 8000` trong thư mục gốc rồi mở http://lo
 
 ## Quy tắc lời văn (pháp lý)
 
-Không nhắc công nghệ bên trong; không so sánh/ám chỉ thay thế sản phẩm của hãng khác; không dùng nhận diện của Autodesk; không hướng dẫn vượt cảnh báo bảo mật của hệ điều hành; không quảng cáo những điều chưa kiểm chứng hay số liệu chưa có thật. Giữ đúng khi sửa nội dung.
+Không nhắc công nghệ bên trong; không so sánh/ám chỉ thay thế sản phẩm của hãng khác; không dùng nhận diện của Autodesk; về cảnh báo của Windows chỉ dùng đúng đoạn ở mục 3 trang Hướng dẫn (so mã SHA-256 trước, khác mã thì không chạy), không bảo khách tắt bảo vệ của Windows; không quảng cáo những điều chưa kiểm chứng hay số liệu chưa có thật. Giữ đúng khi sửa nội dung.
 
 ## Chưa hiện (cố ý)
 
