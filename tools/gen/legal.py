@@ -6,10 +6,10 @@ FORM = {"vi": '<a href="/#contact">biểu mẫu liên hệ trên website</a>', "
 MAIL = FORM["vi"]
 
 DRAFT = {
-    "vi": "BẢN NHÁP – chờ luật sư duyệt, chưa có hiệu lực",
-    "en": "DRAFT – awaiting lawyer review, not in force",
+    "vi": "Phiên bản 1.0 – có hiệu lực từ ngày 02/12/2026.",
+    "en": "Version 1.0 – in effect from 2 December 2026.",
 }
-UPD = {"vi": "Bản nháp ngày 01/12/2026", "en": "Draft dated 2026-12-01"}
+UPD = {"vi": "Cập nhật lần cuối: 02/12/2026", "en": "Last updated: 2 December 2026"}
 
 
 def page(lang, name, title, intro, sections_html, desc):
@@ -18,7 +18,7 @@ def page(lang, name, title, intro, sections_html, desc):
   <p class="muted">{UPD[lang]}</p>
 </div></div>
 <div class="wrap">
-  <div class="draft" role="note">{DRAFT[lang]}</div>
+  <div class="verbox" role="note">{DRAFT[lang]}</div>
   <div class="prose">
 {intro}
 {sections_html}
@@ -50,8 +50,8 @@ def terms(lang):
             "dùng Phần mềm vào mục đích vi phạm pháp luật."]))
         s += sec("3. Gói miễn phí và giới hạn sử dụng", ul([
             "<strong>Bản miễn phí là bản beta, chỉ để dùng thử và không được dùng cho mục đích thương mại.</strong> Bản in và bản xuất PDF từ bản miễn phí có viền xung quanh ghi chú nội dung này; bạn không được cắt, che hoặc xoá viền đó. Dùng cho công việc thương mại cần giấy phép riêng.",
-            "<strong>Bản miễn phí:</strong> mở, sửa và lưu tệp không giới hạn; in/xuất PDF tối đa <strong data-cfg=\"freePrintLimit\" data-cfg-format=\"number\">1.000</strong> trang bản vẽ (mỗi trang in ra hoặc xuất ra tính là một, bất kể khổ giấy hay định dạng). Khi đạt giới hạn, phần mềm yêu cầu nhập mã kích hoạt (key) để tiếp tục in/xuất PDF; điều kiện cấp mã được công bố riêng. [CẦN XÁC NHẬN – đếm theo máy; điều kiện cấp mã]",
-            "Chúng tôi có thể thay đổi quy định và giới hạn của gói miễn phí, và sẽ báo trước trên website hoặc qua email đã đăng ký, trong thời hạn hợp lý [CẦN ĐIỀN – luật sư xác định số ngày].",
+            "<strong>Bản miễn phí:</strong> mở, sửa và lưu tệp không giới hạn; in/xuất PDF tối đa <strong data-cfg=\"freePrintLimit\" data-cfg-format=\"number\">1.000</strong> trang bản vẽ (mỗi trang in ra hoặc xuất ra tính là một, bất kể khổ giấy hay định dạng). Khi đạt giới hạn, phần mềm yêu cầu nhập mã kích hoạt (key) để tiếp tục in/xuất PDF; điều kiện cấp mã được công bố riêng. Số trang được đếm theo từng máy.",
+            "Chúng tôi có thể thay đổi quy định và giới hạn của gói miễn phí, và sẽ báo trước trên website hoặc qua email đã đăng ký, trước ít nhất 30 ngày.",
             "<strong>Trợ lý AI</strong> là tuỳ chọn: bạn nhập khoá API của nhà cung cấp AI (Claude của Anthropic) và tự chịu chi phí sử dụng khoá đó theo điều khoản của nhà cung cấp. Bạn không được chia sẻ khoá của mình cho người khác thông qua phần mềm.",
             "Một số tính năng nâng cao có thể cần mã kích hoạt; điều kiện được công bố riêng.",
             "Chúng tôi có thể bổ sung các gói trả phí trong tương lai. Giá, điều kiện và quy định thanh toán sẽ được công bố trước khi bán. Việc để lại email chỉ để nhận thông báo, không phải cam kết mua hay cam kết bán."]))
@@ -59,14 +59,14 @@ def terms(lang):
         s += sec("5. Giới hạn trách nhiệm", "<p><strong>Đối với khách hàng là doanh nghiệp, tổ chức:</strong> trong phạm vi pháp luật cho phép, tổng trách nhiệm bồi thường của Chúng tôi không vượt quá số tiền bạn đã thanh toán cho Chúng tôi trong 12 tháng gần nhất trước sự việc gây thiệt hại, và Chúng tôi không chịu trách nhiệm về thiệt hại gián tiếp, mất lợi nhuận hay mất dữ liệu.</p><p><strong>Đối với người tiêu dùng:</strong> mục này <strong>không áp dụng</strong> với bạn; quyền của bạn theo Luật Bảo vệ quyền lợi người tiêu dùng 2023 và pháp luật liên quan được giữ nguyên.</p>")
         s += sec("6. Hoàn tiền", ul([
             "Đối với người tiêu dùng: việc đổi, trả, hoàn tiền thực hiện theo quy định của pháp luật.",
-            "Ngoài ra, với gói trả phí (khi có), nếu Phần mềm có lỗi kỹ thuật nghiêm trọng mà Chúng tôi không khắc phục được trong vòng <strong>7 ngày</strong> kể từ khi nhận được thông báo lỗi của bạn, Chúng tôi sẽ hoàn lại khoản tiền đã trả cho kỳ sử dụng bị ảnh hưởng. Cách yêu cầu: gửi qua biểu mẫu ở mục Góp ý và liên hệ. [CẦN ĐIỀN – luật sư rà soát chi tiết]"]))
+            "Hiện chưa có gói trả phí. Khi bán, chính sách hoàn tiền sẽ được công bố cùng điều kiện bán, gồm việc hoàn lại khoản đã trả cho kỳ sử dụng bị ảnh hưởng nếu Phần mềm có lỗi kỹ thuật nghiêm trọng mà Chúng tôi không khắc phục được trong vòng <strong>7 ngày</strong> kể từ khi nhận được thông báo lỗi của bạn."]))
         s += sec("7. Dữ liệu cá nhân", "<p>Việc xử lý dữ liệu cá nhân được nêu tại <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.</p>")
         s += sec("8. Chấm dứt", "<p>Bạn có thể gỡ cài đặt Phần mềm bất cứ lúc nào. Chúng tôi có thể thu hồi quyền sử dụng nếu bạn vi phạm Điều khoản này, sau khi thông báo hợp lý trừ trường hợp vi phạm nghiêm trọng.</p>")
         s += sec("9. Nhãn hiệu", "<p>AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. TCD CAD không liên quan tới Autodesk.</p>")
         s += sec("10. Thay đổi Điều khoản", "<p>Chúng tôi có thể cập nhật Điều khoản và đăng bản mới trên website, nêu ngày cập nhật. Thay đổi quan trọng sẽ được báo trước. Việc tiếp tục sử dụng sau ngày có hiệu lực nghĩa là bạn chấp nhận bản mới, nhưng không làm mất các quyền mà pháp luật dành cho người tiêu dùng.</p>")
         s += sec("11. Luật áp dụng và giải quyết tranh chấp", "<p>Điều khoản này tuân theo pháp luật Việt Nam. Các bên ưu tiên thương lượng. Nếu không thương lượng được, tranh chấp được giải quyết tại toà án có thẩm quyền nơi công ty đặt trụ sở. Người tiêu dùng vẫn giữ các quyền khởi kiện, khiếu nại theo quy định của pháp luật.</p>")
-        s += sec("12. Liên hệ", f"<p>{CO}<br>{MAIL}</p>")
-        return page(lang, "terms.html", "Điều khoản sử dụng", intro, s, "Điều khoản sử dụng phần mềm TCD CAD (bản nháp, chờ luật sư duyệt).")
+        s += sec("12. Liên hệ", f"<p>{CO}<br>{MAIL}<br>Tên pháp nhân đầy đủ, mã số thuế và địa chỉ trụ sở sẽ được công bố trên website khi có.</p>")
+        return page(lang, "terms.html", "Điều khoản sử dụng", intro, s, "Điều khoản sử dụng phần mềm TCD CAD.")
     intro = f"<p>These terms apply when you download, install or use the TCD CAD software (the “Software”) and the tcdcad.com website provided by {CO} (“we”). By downloading or using the Software you agree to these terms.</p>"
     s = ""
     s += sec("1. Licence", "<p>We grant you a <strong>non-exclusive</strong>, non-transferable right to use the Software under the plan you choose, revocable if you breach these terms. The Software is licensed, not sold. Intellectual property in the Software belongs to us and our licensors. Open-source components are governed by their own licences; see <a href=\"/en/open-source.html\">Open-source notices</a>.</p>")
@@ -77,8 +77,8 @@ def terms(lang):
         "use the Software for unlawful purposes."]))
     s += sec("3. Free edition and usage limits", ul([
         "<strong>The free edition is a beta for evaluation only and must not be used for commercial purposes.</strong> Prints and PDF exports from the free edition carry a border around the page stating this; you must not crop, cover or remove it. Commercial use needs a separate licence.",
-        "<strong>Free edition:</strong> unlimited open, edit and save; print/PDF export is capped at <strong data-cfg=\"freePrintLimit\" data-cfg-format=\"number\">1,000</strong> drawing pages (each page printed or exported counts as one, whatever the paper size or format). When the limit is reached the software asks for an activation code (key) to continue printing/exporting PDFs; conditions for obtaining a code are published separately. [TO BE CONFIRMED – counted per machine; conditions for a code]",
-        "We may change the rules and limits of the free edition and will give reasonable advance notice on the website or by registered email [TO BE FILLED – lawyer to set the number of days].",
+        "<strong>Free edition:</strong> unlimited open, edit and save; print/PDF export is capped at <strong data-cfg=\"freePrintLimit\" data-cfg-format=\"number\">1,000</strong> drawing pages (each page printed or exported counts as one, whatever the paper size or format). When the limit is reached the software asks for an activation code (key) to continue printing/exporting PDFs; conditions for obtaining a code are published separately. Pages are counted per machine.",
+        "We may change the rules and limits of the free edition and will give at least 30 days’ notice on the website or by registered email.",
         "<strong>The AI assistant</strong> is optional: you enter an API key from the AI provider (Anthropic’s Claude) and bear the cost of using that key under the provider’s terms. You must not share your key with others through the software.",
         "Some advanced features may require an activation code; conditions are published separately.",
         "We may add paid plans in the future. Prices, conditions and payment rules will be published before sale. Leaving your email is only to receive notices and is not a commitment to buy or to sell."]))
@@ -86,14 +86,14 @@ def terms(lang):
     s += sec("5. Limitation of liability", "<p><strong>For business and organisation customers:</strong> to the extent permitted by law, our total liability is limited to the amount you paid us in the 12 months before the event giving rise to the claim, and we are not liable for indirect loss, lost profit or lost data.</p><p><strong>For consumers:</strong> this section <strong>does not apply</strong> to you; your rights under Vietnam’s 2023 Law on Protection of Consumer Rights and related law remain unchanged.</p>")
     s += sec("6. Refunds", ul([
         "For consumers: exchanges, returns and refunds follow applicable law.",
-        "In addition, for paid plans (when available), if the Software has a serious technical defect that we cannot fix within <strong>7 days</strong> of receiving your report, we will refund what you paid for the affected period. Request through the form in the Feedback and contact section. [TO BE FILLED – lawyer to review details]"]))
+        "There is currently no paid plan. When sales begin, the refund policy will be published with the terms of sale, including refunding what you paid for the affected period if the Software has a serious technical defect that we cannot fix within <strong>7 days</strong> of receiving your report."]))
     s += sec("7. Personal data", "<p>Personal-data handling is described in the <a href=\"/en/privacy.html\">Privacy Policy</a>.</p>")
     s += sec("8. Termination", "<p>You may uninstall the Software at any time. We may revoke your right to use it if you breach these terms, after reasonable notice except for serious breaches.</p>")
     s += sec("9. Trademarks", "<p>AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>")
     s += sec("10. Changes to these terms", "<p>We may update these terms and publish the new version on the website with its date. Important changes will be announced in advance. Continuing to use the Software after the effective date means you accept the new version, without affecting consumer rights granted by law.</p>")
     s += sec("11. Governing law and disputes", "<p>These terms are governed by the laws of Vietnam. The parties will first try to negotiate. Failing that, disputes will be resolved by the competent court where the company has its registered office. Consumers keep their statutory rights to sue and to complain.</p>")
-    s += sec("12. Contact", f"<p>{CO}<br>{MAIL}</p>")
-    return page(lang, "terms.html", "Terms of Use", intro, s, "Terms of Use for the TCD CAD software (draft, awaiting lawyer review).")
+    s += sec("12. Contact", f"<p>{CO}<br>{MAIL}<br>The full legal name, tax code and registered address will be published on the website when available.</p>")
+    return page(lang, "terms.html", "Terms of Use", intro, s, "Terms of Use for the TCD CAD software .")
 
 
 # ---------------------------------------------------------------- PRIVACY
@@ -119,14 +119,14 @@ def privacy(lang):
         tbl = '<div class="tablewrap"><table><thead><tr><th>Trường hợp</th><th>Dữ liệu</th><th>Mục đích</th><th>Thời gian lưu</th></tr></thead><tbody>' + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows) + "</tbody></table></div>"
         s += sec("2. Dữ liệu chúng tôi xử lý", tbl)
         s += sec("3. Căn cứ xử lý", "<p>Sự đồng ý của bạn (ví dụ khi tick đồng ý nhận thông báo, bật trợ lý AI, bấm gửi báo lỗi) và việc thực hiện dịch vụ bạn yêu cầu (kích hoạt, hỗ trợ).</p>")
-        s += sec("4. Chia sẻ và chuyển dữ liệu", "<p>Chúng tôi chỉ chia sẻ dữ liệu với: nhà cung cấp hạ tầng (Cloudflare) để vận hành website và lưu danh sách email; nhà cung cấp AI khi bạn bật trợ lý AI; cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu. Một số nhà cung cấp có thể xử lý dữ liệu ngoài lãnh thổ Việt Nam. [CẦN ĐIỀN – luật sư rà soát hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài]</p>")
+        s += sec("4. Chia sẻ và chuyển dữ liệu", "<p>Chúng tôi chỉ chia sẻ dữ liệu với: nhà cung cấp hạ tầng (Cloudflare) để vận hành website và lưu danh sách email; nhà cung cấp AI khi bạn bật trợ lý AI; cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu. Một số nhà cung cấp có thể xử lý dữ liệu ngoài lãnh thổ Việt Nam; việc chuyển dữ liệu ra nước ngoài (nếu có) được thực hiện theo quy định của pháp luật.</p>")
         s += sec("5. Quyền của bạn", "<p>Theo Nghị định 13/2023/NĐ-CP, bạn có quyền: được biết, đồng ý hoặc không đồng ý, <strong>xem</strong>, <strong>sửa</strong>, <strong>xoá</strong> dữ liệu, hạn chế xử lý, phản đối xử lý, <strong>rút lại sự đồng ý</strong>, khiếu nại và yêu cầu bồi thường theo pháp luật. Để thực hiện, hãy gửi yêu cầu qua " + MAIL + " (chọn loại “Yêu cầu về dữ liệu cá nhân”), nêu rõ email/mã máy liên quan. Chúng tôi sẽ phản hồi trong thời hạn pháp luật quy định.</p>")
         s += sec("6. Huỷ nhận email", "<p>Bạn có thể huỷ bất cứ lúc nào bằng cách gửi yêu cầu qua biểu mẫu liên hệ; chúng tôi sẽ xoá email của bạn khỏi danh sách.</p>")
         s += sec("7. Bảo mật", "<p>Chúng tôi dùng các biện pháp kỹ thuật hợp lý để bảo vệ dữ liệu (kết nối HTTPS, hạn chế người truy cập danh sách email, địa chỉ IP chỉ lưu dạng băm). Không có hệ thống nào an toàn tuyệt đối; nếu xảy ra sự cố, Chúng tôi sẽ thông báo theo quy định pháp luật.</p>")
         s += sec("8. Trẻ em", "<p>Dịch vụ không hướng tới trẻ em dưới 16 tuổi. Nếu bạn là phụ huynh và cho rằng con bạn đã gửi dữ liệu cho chúng tôi, hãy liên hệ để được xoá.</p>")
         s += sec("9. Thay đổi chính sách", "<p>Chúng tôi sẽ đăng bản mới kèm ngày cập nhật. Thay đổi quan trọng sẽ được báo trước.</p>")
         s += sec("10. Liên hệ", f"<p>{CO}<br>{MAIL}</p>")
-        return page(lang, "privacy.html", "Chính sách quyền riêng tư", intro, s, "Chính sách quyền riêng tư của TCD CAD theo Nghị định 13/2023/NĐ-CP (bản nháp, chờ luật sư duyệt).")
+        return page(lang, "privacy.html", "Chính sách quyền riêng tư", intro, s, "Chính sách quyền riêng tư của TCD CAD theo Nghị định 13/2023/NĐ-CP .")
     intro = f"<p>This policy explains how {CO} (“we”) handles personal data when you use tcdcad.com and the TCD CAD software, in line with Vietnam’s Decree 13/2023/ND-CP on personal data protection.</p>"
     s = ""
     s += sec("1. Key principles", ul([
@@ -145,21 +145,21 @@ def privacy(lang):
     tbl = '<div class="tablewrap"><table><thead><tr><th>Situation</th><th>Data</th><th>Purpose</th><th>Retention</th></tr></thead><tbody>' + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows) + "</tbody></table></div>"
     s += sec("2. Data we process", tbl)
     s += sec("3. Legal basis", "<p>Your consent (for example ticking the consent box, turning on the AI assistant, pressing send on a bug report) and performing the service you request (activation, support).</p>")
-    s += sec("4. Sharing and transfers", "<p>We share data only with: our infrastructure provider (Cloudflare) to run the website and store the email list; the AI provider if you turn on the AI assistant; and competent authorities when the law requires. Some providers may process data outside Vietnam. [TO BE FILLED – lawyer to review the cross-border transfer impact assessment]</p>")
+    s += sec("4. Sharing and transfers", "<p>We share data only with: our infrastructure provider (Cloudflare) to run the website and store the email list; the AI provider if you turn on the AI assistant; and competent authorities when the law requires. Some providers may process data outside Vietnam; any cross-border transfer is carried out as the law requires.</p>")
     s += sec("5. Your rights", "<p>Under Decree 13/2023/ND-CP you may: be informed, give or refuse consent, <strong>access</strong>, <strong>correct</strong> and <strong>delete</strong> your data, restrict or object to processing, <strong>withdraw consent</strong>, complain and claim damages as the law provides. To exercise them, send a request through the " + MAIL + " (choose “Personal data request”) stating the relevant email or machine ID. We will respond within the time limit set by law.</p>")
     s += sec("6. Unsubscribing", "<p>You can unsubscribe at any time through the contact form; we will remove your email from the list.</p>")
     s += sec("7. Security", "<p>We use reasonable technical measures (HTTPS, restricted access to the email list, IP addresses stored only as hashes). No system is perfectly secure; if an incident occurs we will notify as the law requires.</p>")
     s += sec("8. Children", "<p>The service is not directed to children under 16. If you are a parent and believe your child has sent us data, contact us for deletion.</p>")
     s += sec("9. Changes", "<p>We will publish new versions with their date. Important changes will be announced in advance.</p>")
     s += sec("10. Contact", f"<p>{CO}<br>{MAIL}</p>")
-    return page(lang, "privacy.html", "Privacy Policy", intro, s, "TCD CAD Privacy Policy under Decree 13/2023/ND-CP (draft, awaiting lawyer review).")
+    return page(lang, "privacy.html", "Privacy Policy", intro, s, "TCD CAD Privacy Policy under Decree 13/2023/ND-CP .")
 
 
 # ---------------------------------------------------------------- OPEN SOURCE
 def oss(lang):
     global MAIL
     MAIL = FORM[lang]
-    link = '<a data-cfg-href="openSourceLink"><span>[LINK – chờ]</span></a>'
+    link = '<a data-cfg-href="openSourceLink"><span>' + ('sẽ công bố cùng bản phát hành đầu tiên' if lang == 'vi' else 'to be published with the first release') + '</span></a>'
     if lang == "vi":
         intro = "<p>TCD CAD sử dụng phần mềm nguồn mở. Chúng tôi trân trọng các tác giả và tuân thủ giấy phép của từng thành phần.</p>"
         rows = [("CADCraft", "MIT hoặc Apache-2.0", "Theo giấy phép, kèm thông báo bản quyền trong thư mục <span class=\"code\">licenses</span> của bộ cài."),
