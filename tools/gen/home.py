@@ -59,7 +59,6 @@ T = {
         ("✔", "Miễn phí cũng phải ổn định", "Phần mềm vẽ là công cụ làm việc hằng ngày; treo máy hay mất tệp là mất giờ công. TCD CAD có kiểm thử tự động, nhật ký cập nhật công khai có ngày, và đội ngũ công ty đứng sau hỗ trợ trực tiếp."),
         ("AI", "Trợ lý AI tiết kiệm thời gian", "Hỏi bằng tiếng Việt và nhờ làm những việc lặp lại ngay trong phần mềm, bớt thao tác tay."),
     ],
-    free_note="<strong>Lưu ý về bản miễn phí:</strong> đây là bản dùng thử <strong>beta, không dùng cho mục đích thương mại</strong>. Bản in và bản xuất PDF từ bản miễn phí có <strong>viền xung quanh</strong> ghi chú nội dung này. Cần dùng cho công việc thương mại? Liên hệ chúng tôi ở mục Liên hệ.",
     who_h="Dành cho ai", who_lead="Bất kỳ ai làm việc hằng ngày với bản vẽ 2D.",
     who=[
         ("▦", "Kiến trúc sư, thiết kế", "Vẽ và chỉnh mặt bằng, mặt đứng, mặt cắt; in ra nhiều tờ theo đúng khung tên."),
@@ -104,7 +103,7 @@ T = {
     faq=[
         ("TCD CAD là gì?", "<p>TCD CAD là phần mềm vẽ 2D của Công ty Tân Cổ Điển (NEW ROMA), mở và lưu tệp .dwg, .dxf, có thêm công cụ cho công việc bản vẽ xây dựng tại Việt Nam.</p>"),
         ("TCD CAD chạy trên hệ điều hành nào?", "<p>Hiện có bản cho Windows.</p>"),
-        ("Bản miễn phí có tốn tiền không?", '<p>Không. Bản miễn phí tải và dùng không cần thanh toán. Đây là bản beta, không dùng cho mục đích thương mại; bản in và PDF xuất ra có viền ghi chú. Quy định của bản miễn phí nằm trong <a href="/terms.html">Điều khoản sử dụng</a> và có thể thay đổi, chúng tôi sẽ báo trước.</p>'),
+        ("Bản miễn phí có tốn tiền không?", '<p>Không. Bản miễn phí tải và dùng không cần thanh toán. Quy định của bản miễn phí nằm trong <a href="/terms.html">Điều khoản sử dụng</a> và có thể thay đổi, chúng tôi sẽ báo trước.</p>'),
         ("Bản vẽ của tôi có bị tải lên máy chủ không?", '<p>Không. Bản vẽ được xử lý ngay trên máy của bạn. Chỉ khi bạn tự bấm gửi góp ý/báo lỗi thì mới có dữ liệu được gửi đi. Chi tiết ở <a href="/privacy.html">Quyền riêng tư</a>.</p>'),
         ("Trợ lý AI có bắt buộc không, có tốn phí không?", "<p>Không bắt buộc. Trợ lý không bị khoá tính năng; bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu. Chi phí dùng khoá do nhà cung cấp AI tính theo tài khoản của bạn. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI, không qua máy chủ của chúng tôi.</p>"),
         ("Tôi có cần mã kích hoạt (key) không?", "<p>Không cần để bắt đầu; tải về là dùng được ngay. Bản miễn phí có giới hạn in/xuất PDF; khi đạt giới hạn, phần mềm sẽ hỏi mã kích hoạt để tiếp tục. Chi tiết trong <a href=\"/terms.html\">Điều khoản sử dụng</a>.</p>"),
@@ -131,7 +130,6 @@ T = {
         ("✔", "Free should still be stable", "Drawing software is a daily work tool; a freeze or lost file costs working hours. TCD CAD has automated testing, a public dated changelog, and a company behind it offering direct support."),
         ("AI", "An AI assistant that saves time", "Ask in plain language and hand off repetitive tasks inside the software, with fewer manual steps."),
     ],
-    free_note="<strong>Note about the free edition:</strong> it is a <strong>beta evaluation edition, not for commercial use</strong>. Prints and PDF exports from the free edition carry a <strong>border around the page</strong> stating this. Need it for commercial work? Contact us in the Contact section.",
     who_h="Who it is for", who_lead="Anyone who works with 2D drawings every day.",
     who=[
         ("▦", "Architects and designers", "Draw and edit plans, elevations and sections; print many sheets with the right title blocks."),
@@ -176,7 +174,7 @@ T = {
     faq=[
         ("What is TCD CAD?", "<p>TCD CAD is 2D drafting software from Tan Co Dien Company (NEW ROMA). It opens and saves .dwg and .dxf files and adds tools for construction drawing work in Vietnam.</p>"),
         ("Which operating system does it run on?", "<p>There is a Windows version.</p>"),
-        ("Does the free edition cost anything?", '<p>No. The free edition can be downloaded and used without payment. It is a beta, not for commercial use; prints and PDFs carry a border with a note. Its rules are in the <a href="/en/terms.html">Terms of Use</a> and may change with advance notice.</p>'),
+        ("Does the free edition cost anything?", '<p>No. The free edition can be downloaded and used without payment. Its rules are in the <a href="/en/terms.html">Terms of Use</a> and may change with advance notice.</p>'),
         ("Are my drawings uploaded to a server?", '<p>No. Drawings are processed on your own computer. Data is sent only if you press the feedback/bug-report button yourself. See <a href="/en/privacy.html">Privacy</a>.</p>'),
         ("Is the AI assistant required, and does it cost anything?", "<p>It is not required. The assistant is not feature-locked; you enter your own Claude API key and use it as needed. The cost of using the key is charged by the AI provider to your own account. What you ask goes from your computer to the AI provider, not through our servers.</p>"),
         ("Do I need an activation code (key)?", "<p>Not to get started; download and use it right away. The free edition has a print/PDF export limit; when you reach it, the software asks for an activation code to continue. Details in the <a href=\"/en/terms.html\">Terms of Use</a>.</p>"),
@@ -280,7 +278,6 @@ def home(lang):
         <p><span class="k muted small">{t['dl_sha']}</span><span class="hash" data-v="sha256">—</span></p>
         <p class="small muted">{t['dl_how']}</p>
         <a class="btn btn-block" href="#download" data-download>{t['dl_btn']}</a>
-        <p class="notice">{t['free_note']}</p>
         <p class="small muted center">{t['dl_terms']}</p>
       </div>
       <div class="card" data-when="no-download">
@@ -322,7 +319,6 @@ G = {
         ("1. Tải bộ cài", "<p>Vào mục <a href=\"/#download\">Tải về</a> trên trang chủ và bấm “Tải bản miễn phí”. Nếu nút ghi “Sắp có” nghĩa là bộ cài chưa phát hành; hãy để lại email ở cùng mục để được báo.</p>"),
         ("2. Kiểm tra tệp tải về (nên làm)", "<p>Mỗi phiên bản có một mã SHA-256 ghi ở mục Tải về. Mã này giống như dấu vân tay của tệp: nếu tệp bị lỗi khi tải hoặc bị thay đổi, mã sẽ khác.</p><ol><li>Mở thư mục chứa tệp vừa tải, bấm chuột phải vào khoảng trống trong khi giữ phím Shift, chọn “Open PowerShell window here” (hoặc mở PowerShell rồi chuyển tới thư mục đó).</li><li>Gõ: <span class=\"code\">Get-FileHash tên-tệp.exe -Algorithm SHA256</span> rồi Enter.</li><li>So dãy ký tự hiện ra với mã trên website. Hai dãy phải giống hệt nhau.</li></ol><p>Nếu hai mã khác nhau, hãy xoá tệp, tải lại từ trang này. Nếu vẫn khác, đừng cài và liên hệ chúng tôi.</p>"),
         ("3. Cài đặt", "<p>Chạy bộ cài và làm theo các bước trên màn hình. Bộ cài nhẹ (dưới 100 MB) nên thường hoàn tất nhanh.</p>"),
-        ("Lưu ý về bản miễn phí", "<p>Bản miễn phí là bản beta, không dùng cho mục đích thương mại. Bản in và PDF xuất ra từ bản này có viền xung quanh ghi chú nội dung đó.</p>"),
         ("4. Mở bản vẽ đầu tiên", "<p>Mở TCD CAD, chọn mở tệp .dwg hoặc .dxf. Nên thử trên một <strong>bản sao</strong> của bản vẽ thật trong lần đầu; luôn giữ bản gốc.</p>"),
         ("5. Dùng thử công cụ riêng", "<p>Phần mềm có các công cụ cho nghề xây dựng: in hàng loạt theo khung tên, chuyển mã chữ TCVN3/VNI sang Unicode. Hướng dẫn riêng từng công cụ ở danh sách bên dưới. Kết quả do phần mềm tạo ra chỉ để tham khảo; hãy kiểm tra lại trước khi thi công.</p>"),
         ("Dùng Trợ lý AI", "<p>Trợ lý AI không bị khoá tính năng nhưng cần khoá API của nhà cung cấp AI (Claude). Bạn tự tạo khoá ở tài khoản của mình, nhập vào phần cài đặt của trợ lý trong phần mềm và tự chịu chi phí theo nhà cung cấp. Không chia sẻ khoá cho người khác. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI.</p>"),
@@ -338,7 +334,6 @@ G = {
         ("1. Download the installer", "<p>Go to the <a href=\"/en/#download\">Download</a> section on the home page and press “Download free version”. If the button says “Coming soon” the installer is not released yet; leave your email in the same section to be notified.</p>"),
         ("2. Verify the file (recommended)", "<p>Each version has a SHA-256 hash shown in the Download section. It works like a fingerprint of the file: if the file is damaged in transit or altered, the hash changes.</p><ol><li>Open the folder with the downloaded file, Shift + right-click in empty space and choose “Open PowerShell window here” (or open PowerShell and go to that folder).</li><li>Type: <span class=\"code\">Get-FileHash file-name.exe -Algorithm SHA256</span> and press Enter.</li><li>Compare the string shown with the hash on the website. They must be identical.</li></ol><p>If they differ, delete the file and download again from this site. If they still differ, do not install and contact us.</p>"),
         ("3. Install", "<p>Run the installer and follow the on-screen steps. The installer is small (under 100 MB) so it is usually quick.</p>"),
-        ("About the free edition", "<p>The free edition is a beta, not for commercial use. Prints and PDFs from it carry a border around the page stating this.</p>"),
         ("4. Open your first drawing", "<p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>"),
         ("5. Try the dedicated tools", "<p>The software includes tools for construction work: batch printing by title block, TCVN3/VNI to Unicode conversion. Each tool has its own guide in the list below. Results produced by the software are for reference only; check them before construction.</p>"),
         ("Using the AI assistant", "<p>The AI assistant is not feature-locked but needs an API key from the AI provider (Claude). You create the key in your own account, enter it in the assistant settings inside the software and pay the provider yourself. Do not share your key. What you ask goes from your computer to the AI provider.</p>"),
