@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn tải, cài đặt và kiểm tra tệp – TCD CAD</title>
+<meta name="description" content="Hướng dẫn tải TCD CAD, kiểm tra mã SHA-256, cài đặt, gỡ cài đặt và cách liên hệ hỗ trợ.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/guide">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/guide">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/guide">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/guide">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="Hướng dẫn tải, cài đặt và kiểm tra tệp – TCD CAD">
+<meta property="og:description" content="Hướng dẫn tải TCD CAD, kiểm tra mã SHA-256, cài đặt, gỡ cài đặt và cách liên hệ hỗ trợ.">
+<meta property="og:url" content="https://tcdcad.com/guide">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="Trang chủ TCD CAD"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/#features">Tính năng</a><a href="/#download">Tải về</a><a href="/guide.html">Hướng dẫn</a><a href="/#faq">Hỏi đáp</a><a href="/#contact">Liên hệ</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/guide.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true">VI</a><a href="/en/guide.html" data-lang="en" hreflang="en" lang="en">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/#features">Tính năng</a><a href="/#download">Tải về</a><a href="/guide.html">Hướng dẫn</a><a href="/#faq">Hỏi đáp</a><a href="/#contact">Liên hệ</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>Hướng dẫn</h1><p class="muted">Từ tải bộ cài đến lúc mở bản vẽ đầu tiên.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>1. Tải bộ cài</h2>
+<p>Vào mục <a href="/#download">Tải về</a> trên trang chủ và bấm “Tải bản miễn phí”. Nếu nút ghi “Sắp có” nghĩa là bộ cài chưa phát hành; hãy để lại email ở cùng mục để được báo.</p>
+<h2>2. Kiểm tra tệp tải về (nên làm)</h2>
+<p>Mỗi phiên bản có một mã SHA-256 ghi ở mục Tải về. Mã này giống như dấu vân tay của tệp: nếu tệp bị lỗi khi tải hoặc bị thay đổi, mã sẽ khác.</p><ol><li>Mở thư mục chứa tệp vừa tải, bấm chuột phải vào khoảng trống trong khi giữ phím Shift, chọn “Open PowerShell window here” (hoặc mở PowerShell rồi chuyển tới thư mục đó).</li><li>Gõ: <span class="code">Get-FileHash tên-tệp.exe -Algorithm SHA256</span> rồi Enter.</li><li>So dãy ký tự hiện ra với mã trên website. Hai dãy phải giống hệt nhau.</li></ol><p>Nếu hai mã khác nhau, hãy xoá tệp, tải lại từ trang này. Nếu vẫn khác, đừng cài và liên hệ chúng tôi.</p>
+<h2>3. Cài đặt</h2>
+<p>Chạy bộ cài và làm theo các bước trên màn hình. Bộ cài nhẹ (dưới 50 MB) nên thường hoàn tất nhanh.</p>
+<h2>4. Mở bản vẽ đầu tiên</h2>
+<p>Mở TCD CAD, chọn mở tệp .dwg hoặc .dxf. Nên thử trên một <strong>bản sao</strong> của bản vẽ thật trong lần đầu; luôn giữ bản gốc.</p>
+<h2>5. Dùng thử công cụ riêng</h2>
+<p>Trong phần mềm có các công cụ cho nghề xây dựng: in hàng loạt theo khung tên, bóc khối lượng theo layer, chuyển mã chữ TCVN3/VNI sang Unicode, điền khung tên từ Excel. Xem mô tả ở mục <a href="/#features">Tính năng</a>. Kết quả bóc khối lượng, kích thước chỉ để tham khảo; hãy kiểm tra lại trước khi thi công.</p>
+<h2>6. Gỡ cài đặt</h2>
+<p>Vào Cài đặt của Windows, mục Ứng dụng, chọn TCD CAD và gỡ cài đặt. Bản vẽ của bạn là các tệp riêng trên máy và không bị xoá.</p>
+<h2>7. Gặp lỗi hoặc cần hỗ trợ</h2>
+<p>Liên hệ qua email hoặc Zalo ở mục <a href="/#contact">Liên hệ</a>. Cho chúng tôi biết phiên bản (ghi trong phần mềm), việc bạn đang làm và lỗi gặp phải. Chỉ gửi bản vẽ khi bạn muốn; trước khi gửi, hãy đọc <a href="/privacy.html">Chính sách quyền riêng tư</a>.</p>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Thông tin & pháp lý</h3>
+        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
+        <p>Mã số thuế: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
+        Địa chỉ: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
+        Điện thoại: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
+        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Liên kết</h3>
+        <ul class="foot-links">
+          <li><a href="/terms.html">Điều khoản sử dụng</a></li>
+          <li><a href="/privacy.html">Quyền riêng tư</a></li>
+          <li><a href="/open-source.html">Thông báo mã nguồn mở</a></li>
+          <li><a href="/changelog.html">Nhật ký cập nhật</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. TCD CAD không liên quan tới Autodesk.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/js/main.js?v=1" defer></script>
+</body>
+</html>
