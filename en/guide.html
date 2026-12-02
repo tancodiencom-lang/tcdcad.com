@@ -49,7 +49,7 @@
 <h2>2. Verify the file (recommended)</h2>
 <p>Each version has a SHA-256 hash shown in the Download section. It works like a fingerprint of the file: if the file is damaged in transit or altered, the hash changes.</p><ol><li>Open the folder with the downloaded file, Shift + right-click in empty space and choose “Open PowerShell window here” (or open PowerShell and go to that folder).</li><li>Type: <span class="code">Get-FileHash file-name.exe -Algorithm SHA256</span> and press Enter.</li><li>Compare the string shown with the hash on the website. They must be identical.</li></ol><p>If they differ, delete the file and download again from this site. If they still differ, do not install and contact us.</p>
 <h2>3. Install</h2>
-<p>Run the installer and follow the on-screen steps. The installer is small (under 100 MB) so it is usually quick.</p>
+<p>Run the installer and follow the on-screen steps. The installer is small (under 100 MB) so it is usually quick.</p><p>The installer does not yet carry a publisher digital signature, so Windows may show a blue box saying “Windows protected your PC”. If it does:</p><ol><li>Make sure you downloaded the installer from tcdcad.com and completed step 2.</li><li>If the two hashes differ: do not run the file, delete it.</li><li>If they are identical: choose “More info”, then “Run anyway”.</li></ol><p>You do not need to turn off any Windows protection. If your organization manages the computer, ask the person in charge first.</p>
 <h2>4. Open your first drawing</h2>
 <p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>
 <h2>Supported formats</h2>
