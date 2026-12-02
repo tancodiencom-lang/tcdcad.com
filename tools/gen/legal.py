@@ -49,7 +49,7 @@ def terms(lang):
             "chia sẻ, bán, cho thuê, cho mượn hoặc phát tán mã kích hoạt hay quyền sử dụng cho người khác ngoài phạm vi gói đã chọn;",
             "dùng Phần mềm vào mục đích vi phạm pháp luật."]))
         s += sec("3. Gói miễn phí và giới hạn sử dụng", ul([
-            "<strong>Bản miễn phí là bản beta, chỉ để dùng thử và không được dùng cho mục đích thương mại.</strong> Bản in và bản xuất PDF từ bản miễn phí có viền xung quanh ghi chú nội dung này; bạn không được cắt, che hoặc xoá viền đó. Dùng cho công việc thương mại cần giấy phép riêng.",
+            "<strong>Bản miễn phí là bản beta, chỉ để dùng thử và không được dùng cho mục đích thương mại.</strong> Bản in và bản xuất PDF từ bản miễn phí có viền xung quanh ghi chú nội dung này; bạn không được cắt, che hoặc xoá viền đó. Dùng cho công việc thương mại cần giấy phép riêng; hãy liên hệ chúng tôi qua biểu mẫu ở mục Góp ý và liên hệ.",
             "<strong>Bản miễn phí:</strong> mở, sửa và lưu tệp không giới hạn; in/xuất PDF tối đa <strong data-cfg=\"freePrintLimit\" data-cfg-format=\"number\">1.000</strong> trang bản vẽ (mỗi trang in ra hoặc xuất ra tính là một, bất kể khổ giấy hay định dạng). Khi đạt giới hạn, phần mềm yêu cầu nhập mã kích hoạt (key) để tiếp tục in/xuất PDF; điều kiện cấp mã được công bố riêng. Số trang được đếm theo từng máy.",
             "Chúng tôi có thể thay đổi quy định và giới hạn của gói miễn phí, và sẽ báo trước trên website hoặc qua email đã đăng ký, trước ít nhất 30 ngày.",
             "<strong>Trợ lý AI</strong> là tuỳ chọn: bạn nhập khoá API của nhà cung cấp AI (Claude của Anthropic) và tự chịu chi phí sử dụng khoá đó theo điều khoản của nhà cung cấp. Bạn không được chia sẻ khoá của mình cho người khác thông qua phần mềm.",
@@ -76,7 +76,7 @@ def terms(lang):
         "share, sell, rent, lend or distribute activation keys or usage rights to others beyond the plan you chose;",
         "use the Software for unlawful purposes."]))
     s += sec("3. Free edition and usage limits", ul([
-        "<strong>The free edition is a beta for evaluation only and must not be used for commercial purposes.</strong> Prints and PDF exports from the free edition carry a border around the page stating this; you must not crop, cover or remove it. Commercial use needs a separate licence.",
+        "<strong>The free edition is a beta for evaluation only and must not be used for commercial purposes.</strong> Prints and PDF exports from the free edition carry a border around the page stating this; you must not crop, cover or remove it. Commercial use needs a separate licence; contact us through the form in the Feedback and contact section.",
         "<strong>Free edition:</strong> unlimited open, edit and save; print/PDF export is capped at <strong data-cfg=\"freePrintLimit\" data-cfg-format=\"number\">1,000</strong> drawing pages (each page printed or exported counts as one, whatever the paper size or format). When the limit is reached the software asks for an activation code (key) to continue printing/exporting PDFs; conditions for obtaining a code are published separately. Pages are counted per machine.",
         "We may change the rules and limits of the free edition and will give at least 30 days’ notice on the website or by registered email.",
         "<strong>The AI assistant</strong> is optional: you enter an API key from the AI provider (Anthropic’s Claude) and bear the cost of using that key under the provider’s terms. You must not share your key with others through the software.",
