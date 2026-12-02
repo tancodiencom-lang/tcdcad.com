@@ -70,18 +70,4 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/chuyen-ma-chu"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/chuyen-ma-chu"/>
   </url>
-  <url>
-    <loc>https://tcdcad.com/tools/boc-khoi-luong</loc>
-    <lastmod>2026-12-02</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/tools/boc-khoi-luong"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/boc-khoi-luong"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/boc-khoi-luong"/>
-  </url>
-  <url>
-    <loc>https://tcdcad.com/en/tools/boc-khoi-luong</loc>
-    <lastmod>2026-12-02</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/tools/boc-khoi-luong"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/boc-khoi-luong"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/boc-khoi-luong"/>
-  </url>
 </urlset>
