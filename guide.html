@@ -56,6 +56,8 @@
 <p>Mở TCD CAD, chọn mở tệp .dwg hoặc .dxf. Nên thử trên một <strong>bản sao</strong> của bản vẽ thật trong lần đầu; luôn giữ bản gốc.</p>
 <h2>5. Dùng thử công cụ riêng</h2>
 <p>Phần mềm có các công cụ cho nghề xây dựng: in hàng loạt theo khung tên, chuyển mã chữ TCVN3/VNI sang Unicode. Hướng dẫn riêng từng công cụ ở danh sách bên dưới. Kết quả do phần mềm tạo ra chỉ để tham khảo; hãy kiểm tra lại trước khi thi công.</p>
+<h2>Dùng Trợ lý AI</h2>
+<p>Trợ lý AI không bị khoá tính năng nhưng cần khoá API của nhà cung cấp AI (Claude). Bạn tự tạo khoá ở tài khoản của mình, nhập vào phần cài đặt của trợ lý trong phần mềm và tự chịu chi phí theo nhà cung cấp. Không chia sẻ khoá cho người khác. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI.</p>
 <h2>6. Gỡ cài đặt</h2>
 <p>Vào Cài đặt của Windows, mục Ứng dụng, chọn TCD CAD và gỡ cài đặt. Bản vẽ của bạn là các tệp riêng trên máy và không bị xoá.</p>
 <h2>7. Gặp lỗi hoặc cần hỗ trợ</h2>
@@ -69,11 +71,12 @@
     <div class="foot-grid">
       <div>
         <h3>Thông tin & pháp lý</h3>
-        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
-        <p>Mã số thuế: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
-        Địa chỉ: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
-        Điện thoại: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
-        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p>
+        <span data-needs="company.taxId" hidden>Mã số thuế: <span data-cfg="company.taxId"></span><br></span>
+        <span data-needs="company.address" hidden>Địa chỉ: <span data-cfg="company.address"></span><br></span>
+        <span data-needs="company.phone" hidden>Điện thoại: <a data-cfg-href="company.phone" data-cfg-kind="tel"></a><br></span>
+        <span data-needs="company.email" hidden>Email: <a data-cfg-href="company.email" data-cfg-kind="mail"></a></span></p>
         <div class="moit-slot" data-moit></div>
       </div>
       <div>
@@ -86,7 +89,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal-note">AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. TCD CAD không liên quan tới Autodesk.</p>
+    <p class="legal-note">AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. Claude là nhãn hiệu của Anthropic, PBC. TCD CAD không liên quan tới Autodesk hay Anthropic.</p>
     <p class="small">© 2026 TCD CAD</p>
   </div>
 </footer>

@@ -28,7 +28,7 @@ Mở `config.js` trên GitHub, bấm biểu tượng bút chì, sửa giá trị
 - `downloadUrl`: link bộ cài. Để trống thì nút hiện "Sắp có". Khi có: `https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe`
 - `freePrintLimit`: giới hạn in/xuất PDF của bản miễn phí (mặc định 1000). Con số chỉ hiện trong Điều khoản sử dụng, không hiện ở trang chủ.
 - `turnstileSiteKey`: khoá công khai Turnstile.
-- `contact`: email, Zalo hỗ trợ. `company`: tên, mã số thuế, địa chỉ, điện thoại, email.
+- `contact`: email, Zalo hỗ trợ. `company`: tên, mã số thuế, địa chỉ, điện thoại, email. **Để trống thì dòng đó tự ẩn trên website** (hiện đang để trống; khách gửi góp ý qua biểu mẫu).
 - `moit`: logo "Đã thông báo Bộ Công Thương" (để trống đến khi đăng ký xong).
 - `openSourceLink`: nơi công bố mã nguồn đã sửa của acadrust.
 
@@ -56,7 +56,7 @@ Chạy `python3 -m http.server 8000` trong thư mục gốc rồi mở http://lo
 
 ## Các mục `[CẦN ĐIỀN]` / chờ
 
-- `config.js`: tên công ty, mã số thuế, địa chỉ, điện thoại, email, Zalo, `downloadUrl`, `turnstileSiteKey`, logo Bộ Công Thương, `openSourceLink`.
+- `config.js` (đang tạm ẩn): tên công ty đầy đủ, mã số thuế, địa chỉ, điện thoại, email, Zalo, `downloadUrl`, `turnstileSiteKey`, logo Bộ Công Thương, `openSourceLink`.
 - `version.json`, `changelog.json`: khi có bản cài đầu tiên.
 - Video demo và ảnh chụp phần mềm (đang là khung trống ở mục "Xem phần mềm làm việc").
 - Trang pháp lý (`terms`, `privacy`, `open-source`): là **BẢN NHÁP**, đang để `noindex` và chưa vào `sitemap.xml`. Sau khi luật sư duyệt: bỏ dòng cảnh báo, bỏ thẻ `noindex`, thêm vào sitemap. Chỗ cần luật sư/giám đốc điền: số ngày báo trước khi đổi gói Free, chi tiết hoàn tiền, tên nhà cung cấp AI, đánh giá chuyển dữ liệu ra nước ngoài.
