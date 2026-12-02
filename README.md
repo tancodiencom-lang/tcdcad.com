@@ -68,3 +68,11 @@ Không nhắc công nghệ bên trong; không so sánh/ám chỉ thay thế sả
 ## Chưa hiện (cố ý)
 
 Mục Gói trả phí (Pro/Max) và biểu mẫu chờ mở bán đã gỡ khỏi trang chủ. Máy chủ vẫn chấp nhận `goi` = free/pro/max nên sau này bật lại không cần đổi cơ sở dữ liệu.
+
+## Sửa nội dung trang: dùng bộ sinh trang
+
+Các trang `.html` (VI + EN) được **sinh ra từ mã Python trong `tools/gen/`** để hai ngôn ngữ luôn khớp nhau.
+- Sửa chữ: `tools/gen/home.py` (trang chủ, hướng dẫn), `tools/gen/tools.py` (hướng dẫn công cụ), `tools/gen/legal.py` (điều khoản, quyền riêng tư, mã nguồn mở, nhật ký, 404).
+- Chạy `python3 tools/gen/make.py` để sinh lại, rồi `python3 tools/gen/kiem_tra.py` để kiểm tra (cần `pip install beautifulsoup4 lxml html5lib`).
+- **Đừng sửa tay các tệp .html**: lần sinh sau sẽ ghi đè. Tệp không sinh (sửa trực tiếp): `config.js`, `version.json`, `changelog.json`, `assets/`, `_headers`, `sitemap.xml`, `functions/`.
+- Chỉ máy phát triển cần Python; Cloudflare chỉ phục vụ tệp đã sinh (không có bước build).
