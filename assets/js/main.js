@@ -40,7 +40,7 @@
   /* 1. Điền thông tin từ config.js */
   $all('[data-cfg]').forEach(function (el) {
     var v = get(el.getAttribute('data-cfg'));
-    if (v === undefined || v === null || String(v).trim() === '') return;
+    if (v === undefined || v === null || String(v).trim() === '' || String(v).indexOf('[') !== -1) return; // bỏ qua chữ giữ chỗ kiểu [CẦN ĐIỀN]
     if (el.getAttribute('data-cfg-format') === 'number' && typeof v === 'number') v = v.toLocaleString(locale);
     el.textContent = String(v);
   });
