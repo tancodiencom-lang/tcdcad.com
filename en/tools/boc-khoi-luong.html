@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantity take-off by layer – TCD CAD</title>
+<meta name="description" content="How to take off quantities by layer from DWG/DXF drawings and export an Excel table with the tcd_bockl tool.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/en/tools/boc-khoi-luong">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/tools/boc-khoi-luong">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/boc-khoi-luong">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/boc-khoi-luong">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="Quantity take-off by layer – TCD CAD">
+<meta property="og:description" content="How to take off quantities by layer from DWG/DXF drawings and export an Excel table with the tcd_bockl tool.">
+<meta property="og:url" content="https://tcdcad.com/en/tools/boc-khoi-luong">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/" aria-label="TCD CAD home"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/tools/boc-khoi-luong.html" data-lang="vi" hreflang="vi" lang="vi">VI</a><a href="/en/tools/boc-khoi-luong.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>Quantity take-off by layer</h1><p class="muted">Measure and count per layer, then export Excel quantities and a quotation. The original file is not modified.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>When to use it</h2>
+<p>You have drawings with layers named by a convention and need quick quantity and quotation tables to review.</p>
+<h2>What the tool does</h2>
+<ul><li>Reads .dwg or .dxf and computes per layer: line length, closed-area, hatch area, and block counts.</li><li>Exports Excel: a Quotation sheet (Excel formulas, edit a cell and it recalculates), an Explanation sheet (which layer/block each item came from), and an Unassigned sheet (layers not yet in your rules table).</li><li>Can combine a whole drawing set into one summary quotation.</li></ul>
+<h2>Rules table and unit prices</h2>
+<p>The tool works from an Excel rules file: each row is an item (layer/block names belonging to it, how to measure, factor, waste, unit price). Edit it to match your layer naming and prices. <strong>The sample values shipped with it are for reference only; replace them with your own prices.</strong></p>
+<h2>How to run (command line)</h2>
+<p>The tool is in the <span class="code">tcd</span> folder of the software. Place the rules file next to it and run:</p><p><span class="code">tcd_bockl.exe &lt;drawing .dwg/.dxf&gt; &lt;result.xlsx&gt; --bang-gia &lt;rules table.xlsx&gt;</span></p>
+<h2>Current limits</h2>
+<ul><li>Door and window openings are not subtracted from walls; wall height uses one common value.</li><li>No split by material or pipe diameter.</li><li>Only objects in Model space are counted; blocks are not exploded to measure inner lines.</li><li>Drawings whose layers and blocks do not follow a convention are not recognised automatically; those layers appear on the “Unassigned” sheet so you can add them to the table.</li></ul>
+<h2>Very important</h2>
+<p><strong>Results are for reference. Check them before using them for construction or a formal quotation.</strong> TCD CAD is a support tool; the practitioner is responsible for quantities, prices and quotations.</p>
+<p><a href="/en/guide.html">← Back to the Guide</a></p></div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Company & legal</h3>
+        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
+        <p>Tax code: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
+        Address: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
+        Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
+        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="foot-links">
+          <li><a href="/en/terms.html">Terms of Use</a></li>
+          <li><a href="/en/privacy.html">Privacy</a></li>
+          <li><a href="/en/open-source.html">Open-source notices</a></li>
+          <li><a href="/en/changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/js/main.js?v=1" defer></script>
+</body>
+</html>
