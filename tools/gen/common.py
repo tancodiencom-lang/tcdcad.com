@@ -86,7 +86,7 @@ def shell(lang, page, title, desc, body, robots=None, og_image=True, extra_head=
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {og}<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<link rel="stylesheet" href="/assets/css/style.css?v=2">
 <script src="/assets/js/lang.js"></script>
 {extra_head}</head>
 <body>
@@ -106,8 +106,8 @@ def shell(lang, page, title, desc, body, robots=None, og_image=True, extra_head=
 {body}
 </main>
 {footer(lang)}
-<script src="/config.js"></script>
-<script src="/assets/js/main.js?v=1" defer></script>
+<script src="/config.js?v=2"></script>
+<script src="/assets/js/main.js?v=2" defer></script>
 </body>
 </html>
 """
