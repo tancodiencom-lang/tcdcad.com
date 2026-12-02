@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCVN3/VNI to Unicode text conversion – TCD CAD</title>
+<meta name="description" content="How to convert old Vietnamese text (TCVN3, VNI) in DWG drawings to Unicode with the tcd_chuyenma tool.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/en/tools/chuyen-ma-chu">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/tools/chuyen-ma-chu">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/chuyen-ma-chu">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/chuyen-ma-chu">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="TCVN3/VNI to Unicode text conversion – TCD CAD">
+<meta property="og:description" content="How to convert old Vietnamese text (TCVN3, VNI) in DWG drawings to Unicode with the tcd_chuyenma tool.">
+<meta property="og:url" content="https://tcdcad.com/en/tools/chuyen-ma-chu">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/" aria-label="TCD CAD home"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/tools/chuyen-ma-chu.html" data-lang="vi" hreflang="vi" lang="vi">VI</a><a href="/en/tools/chuyen-ma-chu.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>TCVN3/VNI to Unicode text conversion</h1><p class="muted">Convert Vietnamese text with broken fonts in old drawings to Unicode. The original file is not modified.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>When to use it</h2>
+<p>An old drawing shows strange characters instead of Vietnamese text because it uses TCVN3-style fonts (such as .VnTime) or VNI.</p>
+<h2>What the tool does</h2>
+<ul><li>Converts text in TEXT, MTEXT, block attributes and dimension overrides to Unicode.</li><li>Changes text styles to a Unicode font (Arial or Times New Roman).</li><li>Writes results to a new folder with the same file names. <strong>The original file is not modified.</strong></li><li>Writes a report <span class="code">bao_cao_chuyen_ma.txt</span>: how many strings were converted, which styles changed font, and the places where the tool had to guess so you can check them by eye.</li></ul>
+<h2>How to run (command line)</h2>
+<p>The tool is in the <span class="code">tcd</span> folder of the software. Run:</p><p><span class="code">tcd_chuyenma.exe &lt;.dwg file or folder&gt; &lt;output folder&gt;</span></p><p>Open the drawing in the output folder as usual and read the report to see what to check.</p>
+<h2>Limits</h2>
+<ul><li>Text only; layer and block names are not changed.</li><li>Thin-stroke (SHX) fonts become TrueType, so letter shapes differ from the original; text height is kept.</li><li>Currently works on .dwg files.</li></ul>
+<h2>Note</h2>
+<p>A mouse-based guide will be added. Results are for reference. Check them before using them for construction or a formal quotation.</p>
+<p><a href="/en/guide.html">← Back to the Guide</a></p></div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Company & legal</h3>
+        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
+        <p>Tax code: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
+        Address: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
+        Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
+        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="foot-links">
+          <li><a href="/en/terms.html">Terms of Use</a></li>
+          <li><a href="/en/privacy.html">Privacy</a></li>
+          <li><a href="/en/open-source.html">Open-source notices</a></li>
+          <li><a href="/en/changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/js/main.js?v=1" defer></script>
+</body>
+</html>

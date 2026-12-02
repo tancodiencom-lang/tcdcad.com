@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch printing by title block – TCD CAD</title>
+<meta name="description" content="How to print or export PDFs in batch by title block in TCD CAD with the INKHUNG command.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/en/tools/in-hang-loat">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/tools/in-hang-loat">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/in-hang-loat">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/in-hang-loat">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="Batch printing by title block – TCD CAD">
+<meta property="og:description" content="How to print or export PDFs in batch by title block in TCD CAD with the INKHUNG command.">
+<meta property="og:url" content="https://tcdcad.com/en/tools/in-hang-loat">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/" aria-label="TCD CAD home"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/tools/in-hang-loat.html" data-lang="vi" hreflang="vi" lang="vi">VI</a><a href="/en/tools/in-hang-loat.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>Batch printing by title block</h1><p class="muted">Print or export many sheets from one drawing in a single run, instead of setting paper size and print area for each sheet.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>When to use it</h2>
+<p>One drawing file holds many title blocks (many sheets in the same drawing space) and you need to print the whole set or export PDFs for a client.</p>
+<h2>Steps</h2>
+<ol><li>Open the drawing in TCD CAD.</li><li>Type <span class="code">INKHUNG</span> and press Enter.</li><li>The software finds every title block: a title-block block, or a rectangle on the title-block layer. Sheets are numbered and sorted.</li><li>Choose the output: <strong>one PDF for the whole set</strong>, <strong>one PDF per sheet</strong>, or a printer.</li><li>Watch the “Sheet x/N” progress bar. It runs in the background so you can keep viewing the drawing.</li></ol>
+<h2>Notes</h2>
+<ul><li>The software remembers your previous choices.</li><li>You can select a folder of drawings.</li><li>If your title block is not detected, check that it is a clearly named block or a rectangle on a separate layer.</li></ul>
+<h2>Not yet / good to know</h2>
+<p>A guide with screenshots will be added. Results are for reference. Check them before using them for construction or a formal quotation.</p>
+<p><a href="/en/guide.html">← Back to the Guide</a></p></div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Company & legal</h3>
+        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
+        <p>Tax code: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
+        Address: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
+        Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
+        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="foot-links">
+          <li><a href="/en/terms.html">Terms of Use</a></li>
+          <li><a href="/en/privacy.html">Privacy</a></li>
+          <li><a href="/en/open-source.html">Open-source notices</a></li>
+          <li><a href="/en/changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/js/main.js?v=1" defer></script>
+</body>
+</html>
