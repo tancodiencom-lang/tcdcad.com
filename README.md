@@ -8,7 +8,7 @@ Chỉ phần nhận email dùng Cloudflare Pages Functions + D1.
 | Đường dẫn | Nội dung |
 |---|---|
 | `index.html`, `en/index.html` | Trang chủ tiếng Việt / tiếng Anh |
-| `terms.html`, `privacy.html`, `open-source.html`, `changelog.html` | Trang phụ tiếng Việt (bản tiếng Anh trong `en/`) |
+| `terms.html`, `privacy.html`, `open-source.html`, `changelog.html`, `guide.html` | Trang phụ tiếng Việt (bản tiếng Anh trong `en/`) |
 | `404.html` | Trang báo lỗi |
 | `config.js` | **Thông tin giám đốc tự điền** (xem dưới) |
 | `version.json`, `changelog.json` | Thông tin bản cài và nhật ký cập nhật |
@@ -26,7 +26,7 @@ Lưu ý: vì phục vụ thư mục gốc, các tệp như `README.md`, `schema.
 
 Mở `config.js` trên GitHub, bấm biểu tượng bút chì, sửa giá trị giữa hai dấu nháy, rồi lưu (commit). Giữ nguyên dấu nháy và dấu phẩy.
 - `downloadUrl`: link bộ cài. Để trống thì nút hiện "Sắp có". Khi có: `https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe`
-- `freePrintLimit`: số lượt in/xuất PDF của gói Free (mặc định 1000).
+- `freePrintLimit`: giới hạn in/xuất PDF của bản miễn phí (mặc định 1000). Con số chỉ hiện trong Điều khoản sử dụng, không hiện ở trang chủ.
 - `turnstileSiteKey`: khoá công khai Turnstile.
 - `contact`: email, Zalo hỗ trợ. `company`: tên, mã số thuế, địa chỉ, điện thoại, email.
 - `moit`: logo "Đã thông báo Bộ Công Thương" (để trống đến khi đăng ký xong).
@@ -64,3 +64,7 @@ Chạy `python3 -m http.server 8000` trong thư mục gốc rồi mở http://lo
 ## Quy tắc lời văn (pháp lý)
 
 Không nhắc công nghệ bên trong; không so sánh/ám chỉ thay thế sản phẩm của hãng khác; không dùng nhận diện của Autodesk; không hướng dẫn vượt cảnh báo bảo mật của hệ điều hành; không quảng cáo những điều chưa kiểm chứng hay số liệu chưa có thật. Giữ đúng khi sửa nội dung.
+
+## Chưa hiện (cố ý)
+
+Mục Gói trả phí (Pro/Max) và biểu mẫu chờ mở bán đã gỡ khỏi trang chủ. Máy chủ vẫn chấp nhận `goi` = free/pro/max nên sau này bật lại không cần đổi cơ sở dữ liệu.

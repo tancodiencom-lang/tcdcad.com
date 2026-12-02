@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: download, install and verify – TCD CAD</title>
+<meta name="description" content="How to download TCD CAD, verify the SHA-256 hash, install, uninstall and get support.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/en/guide">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/guide">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/guide">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/guide">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="Guide: download, install and verify – TCD CAD">
+<meta property="og:description" content="How to download TCD CAD, verify the SHA-256 hash, install, uninstall and get support.">
+<meta property="og:url" content="https://tcdcad.com/en/guide">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/" aria-label="TCD CAD home"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/guide.html" data-lang="vi" hreflang="vi" lang="vi">VI</a><a href="/en/guide.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>Guide</h1><p class="muted">From downloading the installer to opening your first drawing.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>1. Download the installer</h2>
+<p>Go to the <a href="/en/#download">Download</a> section on the home page and press “Download free version”. If the button says “Coming soon” the installer is not released yet; leave your email in the same section to be notified.</p>
+<h2>2. Verify the file (recommended)</h2>
+<p>Each version has a SHA-256 hash shown in the Download section. It works like a fingerprint of the file: if the file is damaged in transit or altered, the hash changes.</p><ol><li>Open the folder with the downloaded file, Shift + right-click in empty space and choose “Open PowerShell window here” (or open PowerShell and go to that folder).</li><li>Type: <span class="code">Get-FileHash file-name.exe -Algorithm SHA256</span> and press Enter.</li><li>Compare the string shown with the hash on the website. They must be identical.</li></ol><p>If they differ, delete the file and download again from this site. If they still differ, do not install and contact us.</p>
+<h2>3. Install</h2>
+<p>Run the installer and follow the on-screen steps. The installer is small (under 50 MB) so it is usually quick.</p>
+<h2>4. Open your first drawing</h2>
+<p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>
+<h2>5. Try the dedicated tools</h2>
+<p>The software includes tools for construction work: batch printing by title block, quantity take-off by layer, TCVN3/VNI to Unicode conversion, and title block fill from Excel. See the <a href="/en/#features">Features</a> section. Quantity and dimension results are for reference only; check them before construction.</p>
+<h2>6. Uninstall</h2>
+<p>Open Windows Settings, go to Apps, select TCD CAD and uninstall. Your drawings are separate files on your computer and are not deleted.</p>
+<h2>7. Bugs or support</h2>
+<p>Contact us by email or Zalo in the <a href="/en/#contact">Contact</a> section. Tell us the version (shown in the software), what you were doing and the problem. Send a drawing only if you want to; before sending, read the <a href="/en/privacy.html">Privacy Policy</a>.</p>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Company & legal</h3>
+        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
+        <p>Tax code: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
+        Address: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
+        Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
+        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="foot-links">
+          <li><a href="/en/terms.html">Terms of Use</a></li>
+          <li><a href="/en/privacy.html">Privacy</a></li>
+          <li><a href="/en/open-source.html">Open-source notices</a></li>
+          <li><a href="/en/changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/assets/js/main.js?v=1" defer></script>
+</body>
+</html>
