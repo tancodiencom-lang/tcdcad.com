@@ -44,3 +44,12 @@ Tên menu có thể hơi khác khi Cloudflare đổi giao diện; mô tả "Bạ
 - Xoá một người theo yêu cầu của họ: `DELETE FROM waitlist WHERE email = 'a@b.vn';`
 - Nếu form báo "đang được thiết lập": chưa gắn `DB`, hoặc thiếu `TURNSTILE_SECRET`.
 - Nếu form báo phải xác nhận không phải máy: kiểm tra Site Key đúng và Hostname trong Turnstile có tên miền đang mở.
+
+## Xem góp ý của khách (bảng `phan_hoi`)
+
+Biểu mẫu "Góp ý và liên hệ" trên website ghi vào bảng `phan_hoi` (tự tạo ở lần có người gửi đầu tiên).
+- Xem 30 góp ý mới nhất: Cloudflare → D1 → `tcdcad-waitlist` → Console → chạy
+  `SELECT id, thoi_gian, loai, noi_dung, email FROM phan_hoi ORDER BY id DESC LIMIT 30;`
+- Loại: `gop_y` (góp ý), `bao_loi` (báo lỗi), `du_lieu` (yêu cầu về dữ liệu cá nhân: phải xử lý theo Chính sách quyền riêng tư).
+- Đánh dấu đã xử lý: `UPDATE phan_hoi SET trang_thai = 'xong' WHERE id = 12;`
+- Xoá theo yêu cầu của khách: `DELETE FROM phan_hoi WHERE email = 'a@b.vn';`

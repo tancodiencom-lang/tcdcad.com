@@ -18,6 +18,31 @@ def form(lang, goi, fid):
 </form>"""
 
 
+def feedback_form(lang):
+    if lang == "vi":
+        L = dict(loai="Loại phản hồi", opts=[("gop_y", "Góp ý"), ("bao_loi", "Báo lỗi"), ("du_lieu", "Yêu cầu về dữ liệu cá nhân")], nd="Nội dung",
+                 ph="Bạn đang làm gì, gặp điều gì, mong muốn gì…", em="Email (không bắt buộc, để chúng tôi trả lời)",
+                 cons='Tôi đồng ý để lưu nội dung này nhằm xử lý phản hồi và đã đọc <a href="/privacy.html">Chính sách quyền riêng tư</a>.', btn="Gửi phản hồi")
+    else:
+        L = dict(loai="Type", opts=[("gop_y", "Feedback"), ("bao_loi", "Bug report"), ("du_lieu", "Personal data request")], nd="Message",
+                 ph="What you were doing, what happened, what you would like…", em="Email (optional, so we can reply)",
+                 cons='I agree to this message being stored to handle my feedback and have read the <a href="/en/privacy.html">Privacy Policy</a>.', btn="Send feedback")
+    opts = "".join(f'<option value="{v}">{t}</option>' for v, t in L["opts"])
+    return f"""<form class="waitlist fb" data-feedback novalidate>
+  <label class="lbl" for="fb-loai">{L['loai']}</label>
+  <select id="fb-loai" name="loai">{opts}</select>
+  <label class="lbl" for="fb-nd">{L['nd']}</label>
+  <textarea id="fb-nd" name="noi_dung" rows="5" required maxlength="2000" placeholder="{esc(L['ph'])}"></textarea>
+  <label class="lbl" for="fb-em">{L['em']}</label>
+  <input type="email" id="fb-em" name="email" autocomplete="email" inputmode="email" maxlength="254">
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="check"><input type="checkbox" name="consent" required><span>{L['cons']}</span></label>
+  <div class="ts" data-turnstile></div>
+  <button class="btn btn-block" type="submit">{L['btn']}</button>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>"""
+
+
 T = {
 "vi": dict(
     title="TCD CAD – Phần mềm vẽ 2D mở và lưu tệp .dwg, .dxf",
@@ -63,7 +88,7 @@ T = {
     vn=[
         ("🖨", "In hàng loạt theo khung tên", "Bản vẽ có nhiều khung tên? Gõ lệnh INKHUNG để in hoặc xuất PDF cả loạt một lần, một tệp cho cả bộ hoặc mỗi tờ một tệp."),
         ("Aa", "Chuyển mã chữ TCVN3/VNI sang Unicode", "Bản vẽ cũ hiện chữ tiếng Việt thành ký tự lạ? Chuyển sang Unicode để đọc, tìm kiếm và in đúng."),
-        ("AI", "Trợ lý AI tiết kiệm thời gian", "Hỏi bằng tiếng Việt và nhờ làm những việc lặp lại ngay trong phần mềm, bớt thao tác tay. Tuỳ chọn, chỉ hoạt động khi bạn bật."),
+        ("AI", "Trợ lý AI tiết kiệm thời gian", "Hỏi bằng tiếng Việt và nhờ làm những việc lặp lại ngay trong phần mềm, bớt thao tác tay. Không bị khoá tính năng: bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu."),
     ],
     priv_h="Bản vẽ của bạn ở trên máy của bạn",
     priv_t="Bản vẽ được xử lý ngay trên máy tính của bạn. Chúng tôi không tải bản vẽ lên máy chủ. Chỉ khi chính bạn bấm gửi góp ý hoặc báo lỗi thì mới có dữ liệu được gửi đi, và chỉ để sửa lỗi. Website không dùng cookie theo dõi. Chi tiết trong <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.",
@@ -81,14 +106,15 @@ T = {
         ("TCD CAD chạy trên hệ điều hành nào?", "<p>Hiện có bản cho Windows.</p>"),
         ("Bản miễn phí có tốn tiền không?", '<p>Không. Bản miễn phí tải và dùng không cần thanh toán. Đây là bản beta, không dùng cho mục đích thương mại; bản in và PDF xuất ra có viền ghi chú. Quy định của bản miễn phí nằm trong <a href="/terms.html">Điều khoản sử dụng</a> và có thể thay đổi, chúng tôi sẽ báo trước.</p>'),
         ("Bản vẽ của tôi có bị tải lên máy chủ không?", '<p>Không. Bản vẽ được xử lý ngay trên máy của bạn. Chỉ khi bạn tự bấm gửi góp ý/báo lỗi thì mới có dữ liệu được gửi đi. Chi tiết ở <a href="/privacy.html">Quyền riêng tư</a>.</p>'),
-        ("Trợ lý AI có bắt buộc không?", "<p>Không. Đây là tuỳ chọn và chỉ hoạt động khi bạn bật. Khi dùng, câu hỏi bạn nhập sẽ được gửi tới nhà cung cấp AI để trả lời.</p>"),
+        ("Trợ lý AI có bắt buộc không, có tốn phí không?", "<p>Không bắt buộc. Trợ lý không bị khoá tính năng; bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu. Chi phí dùng khoá do nhà cung cấp AI tính theo tài khoản của bạn. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI, không qua máy chủ của chúng tôi.</p>"),
+        ("Tôi có cần mã kích hoạt (key) không?", "<p>Không cần để bắt đầu; tải về là dùng được ngay. Bản miễn phí có giới hạn in/xuất PDF; khi đạt giới hạn, phần mềm sẽ hỏi mã kích hoạt để tiếp tục. Chi tiết trong <a href=\"/terms.html\">Điều khoản sử dụng</a>.</p>"),
         ("Tôi có thể tin hoàn toàn vào kết quả phần mềm tạo ra không?", "<p>TCD CAD là công cụ hỗ trợ. Người hành nghề cần tự kiểm tra bản vẽ, kích thước, kết cấu và khối lượng trước khi thi công.</p>"),
         ("Làm sao biết tệp tải về đúng bản gốc?", '<p>So mã SHA-256 hiển thị ở mục Tải về với mã của tệp bạn đã tải. Xem cách làm ở <a href="/guide.html">Hướng dẫn</a>.</p>'),
         ("Tôi xem phiên bản mới và thay đổi ở đâu?", '<p>Phiên bản mới và nội dung thay đổi được đăng ở <a href="/changelog.html">Nhật ký cập nhật</a>, kèm ngày phát hành.</p>'),
         ("Gặp lỗi hoặc muốn góp ý thì làm thế nào?", "<p>Liên hệ qua email hoặc Zalo ở mục Liên hệ. Mô tả việc bạn đang làm và lỗi gặp phải. Chỉ gửi bản vẽ khi bạn muốn và đồng ý.</p>"),
         ("TCD CAD có liên quan tới Autodesk không?", "<p>Không. AutoCAD và DWG là nhãn hiệu của Autodesk, Inc.</p>"),
     ],
-    c_h="Liên hệ", c_lead="Cần hỗ trợ hoặc góp ý? Liên hệ chúng tôi qua:",
+    c_h="Góp ý và liên hệ", c_lead="Phần mềm đang ở giai đoạn thử nghiệm, phản hồi của bạn rất quan trọng. Gửi góp ý hoặc báo lỗi cho chúng tôi:",
 ),
 "en": dict(
     title="TCD CAD – 2D drafting software that opens and saves .dwg and .dxf files",
@@ -134,7 +160,7 @@ T = {
     vn=[
         ("🖨", "Batch printing by title block", "A drawing with many title blocks? Type INKHUNG to print or export PDF in one go: one file for the whole set or one per sheet."),
         ("Aa", "TCVN3/VNI to Unicode text conversion", "Old drawings showing strange characters instead of Vietnamese text? Convert to Unicode to read, search and print correctly."),
-        ("AI", "AI assistant that saves time", "Ask in plain language and hand off repetitive tasks inside the software, with fewer manual steps. Optional; it only works when you turn it on."),
+        ("AI", "AI assistant that saves time", "Ask in plain language and hand off repetitive tasks inside the software, with fewer manual steps. Not feature-locked: enter your own Claude API key and use it as much as you need."),
     ],
     priv_h="Your drawings stay on your computer",
     priv_t="Drawings are processed on your own computer. We do not upload drawings to a server. Data is sent only if you press the feedback or bug-report button yourself, and only to fix bugs. This website uses no tracking cookies. Details in the <a href=\"/en/privacy.html\">Privacy Policy</a>.",
@@ -152,14 +178,15 @@ T = {
         ("Which operating system does it run on?", "<p>There is a Windows version.</p>"),
         ("Does the free edition cost anything?", '<p>No. The free edition can be downloaded and used without payment. It is a beta, not for commercial use; prints and PDFs carry a border with a note. Its rules are in the <a href="/en/terms.html">Terms of Use</a> and may change with advance notice.</p>'),
         ("Are my drawings uploaded to a server?", '<p>No. Drawings are processed on your own computer. Data is sent only if you press the feedback/bug-report button yourself. See <a href="/en/privacy.html">Privacy</a>.</p>'),
-        ("Is the AI assistant required?", "<p>No. It is optional and works only when you turn it on. When used, the question you type is sent to an AI provider to be answered.</p>"),
+        ("Is the AI assistant required, and does it cost anything?", "<p>It is not required. The assistant is not feature-locked; you enter your own Claude API key and use it as needed. The cost of using the key is charged by the AI provider to your own account. What you ask goes from your computer to the AI provider, not through our servers.</p>"),
+        ("Do I need an activation code (key)?", "<p>Not to get started; download and use it right away. The free edition has a print/PDF export limit; when you reach it, the software asks for an activation code to continue. Details in the <a href=\"/en/terms.html\">Terms of Use</a>.</p>"),
         ("Can I fully rely on the results the software produces?", "<p>TCD CAD is a support tool. Professionals must check drawings, dimensions, structure and quantities themselves before construction.</p>"),
         ("How do I know the download is genuine?", '<p>Compare the SHA-256 hash shown in the Download section with the hash of the file you downloaded. See the <a href="/en/guide.html">Guide</a>.</p>'),
         ("Where do I see new versions and changes?", '<p>New versions and their changes are posted in the <a href="/en/changelog.html">Changelog</a> with release dates.</p>'),
         ("What if I hit a bug or want to give feedback?", "<p>Contact us by email or Zalo in the Contact section. Describe what you were doing and the problem. Send a drawing only if you want to and agree.</p>"),
         ("Is TCD CAD affiliated with Autodesk?", "<p>No. AutoCAD and DWG are trademarks of Autodesk, Inc.</p>"),
     ],
-    c_h="Contact", c_lead="Need help or have feedback? Reach us via:",
+    c_h="Feedback and contact", c_lead="The software is in a testing phase and your feedback matters. Send us feedback or a bug report:",
 ),
 }
 
@@ -275,9 +302,10 @@ def home(lang):
 <section id="contact" class="alt">
   <div class="wrap">
     <div class="section-head"><h2>{t['c_h']}</h2><p class="lead">{t['c_lead']}</p></div>
+    <div class="narrow-sm">{feedback_form(lang)}</div>
     <ul class="facts narrow-sm">
-      <li><span class="k">Email</span><a data-cfg-href="contact.email" data-cfg-kind="mail"><span>[CẦN ĐIỀN]</span></a></li>
-      <li><span class="k">Zalo</span><a data-cfg-href="contact.zalo" data-cfg-kind="zalo"><span>[CẦN ĐIỀN]</span></a></li>
+      <li data-needs="contact.email" hidden><span class="k">Email</span><a data-cfg-href="contact.email" data-cfg-kind="mail"></a></li>
+      <li data-needs="contact.zalo" hidden><span class="k">Zalo</span><a data-cfg-href="contact.zalo" data-cfg-kind="zalo"></a></li>
     </ul>
   </div>
 </section>"""
@@ -297,6 +325,7 @@ G = {
         ("Lưu ý về bản miễn phí", "<p>Bản miễn phí là bản beta, không dùng cho mục đích thương mại. Bản in và PDF xuất ra từ bản này có viền xung quanh ghi chú nội dung đó.</p>"),
         ("4. Mở bản vẽ đầu tiên", "<p>Mở TCD CAD, chọn mở tệp .dwg hoặc .dxf. Nên thử trên một <strong>bản sao</strong> của bản vẽ thật trong lần đầu; luôn giữ bản gốc.</p>"),
         ("5. Dùng thử công cụ riêng", "<p>Phần mềm có các công cụ cho nghề xây dựng: in hàng loạt theo khung tên, chuyển mã chữ TCVN3/VNI sang Unicode. Hướng dẫn riêng từng công cụ ở danh sách bên dưới. Kết quả do phần mềm tạo ra chỉ để tham khảo; hãy kiểm tra lại trước khi thi công.</p>"),
+        ("Dùng Trợ lý AI", "<p>Trợ lý AI không bị khoá tính năng nhưng cần khoá API của nhà cung cấp AI (Claude). Bạn tự tạo khoá ở tài khoản của mình, nhập vào phần cài đặt của trợ lý trong phần mềm và tự chịu chi phí theo nhà cung cấp. Không chia sẻ khoá cho người khác. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI.</p>"),
         ("6. Gỡ cài đặt", "<p>Vào Cài đặt của Windows, mục Ứng dụng, chọn TCD CAD và gỡ cài đặt. Bản vẽ của bạn là các tệp riêng trên máy và không bị xoá.</p>"),
         ("7. Gặp lỗi hoặc cần hỗ trợ", "<p>Liên hệ qua email hoặc Zalo ở mục <a href=\"/#contact\">Liên hệ</a>. Cho chúng tôi biết phiên bản (ghi trong phần mềm), việc bạn đang làm và lỗi gặp phải. Chỉ gửi bản vẽ khi bạn muốn; trước khi gửi, hãy đọc <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.</p>"),
     ],
@@ -312,6 +341,7 @@ G = {
         ("About the free edition", "<p>The free edition is a beta, not for commercial use. Prints and PDFs from it carry a border around the page stating this.</p>"),
         ("4. Open your first drawing", "<p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>"),
         ("5. Try the dedicated tools", "<p>The software includes tools for construction work: batch printing by title block, TCVN3/VNI to Unicode conversion. Each tool has its own guide in the list below. Results produced by the software are for reference only; check them before construction.</p>"),
+        ("Using the AI assistant", "<p>The AI assistant is not feature-locked but needs an API key from the AI provider (Claude). You create the key in your own account, enter it in the assistant settings inside the software and pay the provider yourself. Do not share your key. What you ask goes from your computer to the AI provider.</p>"),
         ("6. Uninstall", "<p>Open Windows Settings, go to Apps, select TCD CAD and uninstall. Your drawings are separate files on your computer and are not deleted.</p>"),
         ("7. Bugs or support", "<p>Contact us by email or Zalo in the <a href=\"/en/#contact\">Contact</a> section. Tell us the version (shown in the software), what you were doing and the problem. Send a drawing only if you want to; before sending, read the <a href=\"/en/privacy.html\">Privacy Policy</a>.</p>"),
     ],

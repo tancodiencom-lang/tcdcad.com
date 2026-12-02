@@ -56,6 +56,8 @@
 <p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>
 <h2>5. Try the dedicated tools</h2>
 <p>The software includes tools for construction work: batch printing by title block, TCVN3/VNI to Unicode conversion. Each tool has its own guide in the list below. Results produced by the software are for reference only; check them before construction.</p>
+<h2>Using the AI assistant</h2>
+<p>The AI assistant is not feature-locked but needs an API key from the AI provider (Claude). You create the key in your own account, enter it in the assistant settings inside the software and pay the provider yourself. Do not share your key. What you ask goes from your computer to the AI provider.</p>
 <h2>6. Uninstall</h2>
 <p>Open Windows Settings, go to Apps, select TCD CAD and uninstall. Your drawings are separate files on your computer and are not deleted.</p>
 <h2>7. Bugs or support</h2>
@@ -69,11 +71,12 @@
     <div class="foot-grid">
       <div>
         <h3>Company & legal</h3>
-        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
-        <p>Tax code: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
-        Address: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
-        Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
-        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p>
+        <span data-needs="company.taxId" hidden>Tax code: <span data-cfg="company.taxId"></span><br></span>
+        <span data-needs="company.address" hidden>Address: <span data-cfg="company.address"></span><br></span>
+        <span data-needs="company.phone" hidden>Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"></a><br></span>
+        <span data-needs="company.email" hidden>Email: <a data-cfg-href="company.email" data-cfg-kind="mail"></a></span></p>
         <div class="moit-slot" data-moit></div>
       </div>
       <div>
@@ -86,7 +89,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>
+    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. Claude is a trademark of Anthropic, PBC. TCD CAD is not affiliated with Autodesk or Anthropic.</p>
     <p class="small">© 2026 TCD CAD</p>
   </div>
 </footer>

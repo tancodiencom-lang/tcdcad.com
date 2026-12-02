@@ -11,7 +11,8 @@
       captcha: 'Vui lòng hoàn tất bước xác nhận không phải máy tự động.',
       err: 'Chưa gửi được. Vui lòng thử lại sau ít phút.',
       limit: 'Bạn gửi quá nhiều lần. Vui lòng thử lại sau ít phút.',
-      nocfg: 'Chức năng đăng ký đang được thiết lập. Vui lòng liên hệ qua email ở mục Liên hệ.',
+      nocfg: 'Chức năng đăng ký đang được thiết lập. Vui lòng thử lại sau.',
+      short: 'Vui lòng nhập nội dung (ít nhất 5 ký tự).', okfb: 'Đã nhận phản hồi. Cảm ơn bạn đã góp ý!',
       sending: 'Đang gửi…', noRel: 'Chưa có bản phát hành công khai.', loadErr: 'Không tải được nhật ký cập nhật.'
     },
     en: {
@@ -21,7 +22,8 @@
       captcha: 'Please complete the human check first.',
       err: 'Could not send. Please try again in a few minutes.',
       limit: 'Too many attempts. Please try again in a few minutes.',
-      nocfg: 'Sign-up is being set up. Please use the email in the Contact section.',
+      nocfg: 'Sign-up is being set up. Please try again later.',
+      short: 'Please write a message (at least 5 characters).', okfb: 'Feedback received. Thank you!',
       sending: 'Sending…', noRel: 'No public release yet.', loadErr: 'Could not load the changelog.'
     }
   }[lang];
@@ -54,6 +56,7 @@
       el.setAttribute('href', url); el.textContent = /^https:\/\//.test(v) ? 'Zalo' : 'Zalo ' + v;
     } else if (/^https:\/\//.test(v)) { el.setAttribute('href', v); }
   });
+  $all('[data-needs]').forEach(function (el) { if (filled(get(el.getAttribute('data-needs')))) el.hidden = false; });
   var slot = document.querySelector('[data-moit]');
   if (slot && filled(get('moit.logo'))) {
     var img = new Image();
@@ -138,7 +141,8 @@
   }
   var siteKey = filled(cfg.turnstileSiteKey) ? String(cfg.turnstileSiteKey) : '';
 
-  $all('form[data-waitlist]').forEach(function (form) {
+  $all('form[data-waitlist], form[data-feedback]').forEach(function (form) {
+    var isFb = form.hasAttribute('data-feedback');
     var msg = form.querySelector('.form-msg'), box = form.querySelector('[data-turnstile]');
     var token = '', widget = null, started = false;
     function say(t, cls) { msg.textContent = t; msg.className = 'form-msg' + (cls ? ' ' + cls : ''); }
@@ -155,18 +159,25 @@
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var email = form.elements.email.value.trim();
-      if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email) || email.length > 254) { say(MSG.email, 'err'); form.elements.email.focus(); return; }
+      var okMail = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email) && email.length <= 254;
+      var nd = isFb ? form.elements.noi_dung.value.trim() : '';
+      if (isFb) {
+        if (nd.length < 5) { say(MSG.short, 'err'); form.elements.noi_dung.focus(); return; }
+        if (email && !okMail) { say(MSG.email, 'err'); form.elements.email.focus(); return; }
+      } else if (!okMail) { say(MSG.email, 'err'); form.elements.email.focus(); return; }
       if (!form.elements.consent.checked) { say(MSG.consent, 'err'); return; }
       if (siteKey && !token) { startTs(); say(MSG.captcha, 'err'); return; }
       var btn = form.querySelector('button[type=submit]'); btn.disabled = true; say(MSG.sending);
-      fetch('/api/subscribe', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, goi: form.getAttribute('data-goi'), lang: lang, consent: true, website: form.elements.website.value, token: token })
+      var body = isFb
+        ? { loai: form.elements.loai.value, noi_dung: nd, email: email, lang: lang, consent: true, website: form.elements.website.value, token: token }
+        : { email: email, goi: form.getAttribute('data-goi'), lang: lang, consent: true, website: form.elements.website.value, token: token };
+      fetch(isFb ? '/api/feedback' : '/api/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (x) {
-          if (x.j && x.j.ok) { say(MSG.ok, 'ok'); form.classList.add('done'); return; }
+          if (x.j && x.j.ok) { say(isFb ? MSG.okfb : MSG.ok, 'ok'); form.classList.add('done'); return; }
           var e = x.j && x.j.error;
-          say(e === 'not_configured' ? MSG.nocfg : x.s === 429 ? MSG.limit : e === 'invalid_email' ? MSG.email : e === 'turnstile_failed' ? MSG.captcha : MSG.err, 'err');
+          say(e === 'not_configured' ? MSG.nocfg : x.s === 429 ? MSG.limit : e === 'invalid_email' ? MSG.email : e === 'invalid_message' ? MSG.short : e === 'turnstile_failed' ? MSG.captcha : MSG.err, 'err');
         })
         .catch(function () { say(MSG.err, 'err'); })
         .then(function () { btn.disabled = false; token = ''; if (widget !== null && window.turnstile) { try { window.turnstile.reset(widget); } catch (e) { /* bỏ qua */ } } });

@@ -59,11 +59,12 @@
     <div class="foot-grid">
       <div>
         <h3>Thông tin & pháp lý</h3>
-        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
-        <p>Mã số thuế: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
-        Địa chỉ: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
-        Điện thoại: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
-        Email: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p>
+        <span data-needs="company.taxId" hidden>Mã số thuế: <span data-cfg="company.taxId"></span><br></span>
+        <span data-needs="company.address" hidden>Địa chỉ: <span data-cfg="company.address"></span><br></span>
+        <span data-needs="company.phone" hidden>Điện thoại: <a data-cfg-href="company.phone" data-cfg-kind="tel"></a><br></span>
+        <span data-needs="company.email" hidden>Email: <a data-cfg-href="company.email" data-cfg-kind="mail"></a></span></p>
         <div class="moit-slot" data-moit></div>
       </div>
       <div>
@@ -76,7 +77,7 @@
         </ul>
       </div>
     </div>
-    <p class="legal-note">AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. TCD CAD không liên quan tới Autodesk.</p>
+    <p class="legal-note">AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. Claude là nhãn hiệu của Anthropic, PBC. TCD CAD không liên quan tới Autodesk hay Anthropic.</p>
     <p class="small">© 2026 TCD CAD</p>
   </div>
 </footer>

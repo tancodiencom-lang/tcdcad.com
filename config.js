@@ -1,6 +1,6 @@
 /*
  * CẤU HÌNH TCD CAD – giám đốc chỉ cần sửa tệp này (không cần biết lập trình).
- * Giữ nguyên dấu nháy "..." và dấu phẩy ở cuối mỗi dòng. Chỗ nào còn chữ [CẦN ĐIỀN] là chưa có thông tin.
+ * Giữ nguyên dấu nháy "..." và dấu phẩy ở cuối mỗi dòng. Để trống "" thì dòng đó tự ẩn trên website; điền vào là tự hiện.
  * Đây là tệp CÔNG KHAI: KHÔNG dán mật khẩu / khoá bí mật vào đây.
  */
 window.TCD_CONFIG = {
@@ -16,17 +16,17 @@ window.TCD_CONFIG = {
 
   // Liên hệ hiển thị trên trang
   contact: {
-    email: "[CẦN ĐIỀN]",   // ví dụ: hotro@tcdcad.com
-    zalo: "[CẦN ĐIỀN]"     // số điện thoại Zalo (chỉ chữ số) hoặc link https://zalo.me/...
+    email: "",   // ví dụ: hotro@tcdcad.com  (để trống = không hiện)
+    zalo: ""     // số điện thoại Zalo (chỉ chữ số) hoặc link https://zalo.me/... (để trống = không hiện)
   },
 
   // Thông tin doanh nghiệp (chân trang và trang pháp lý)
   company: {
-    name: "[CẦN ĐIỀN]",     // tên công ty đầy đủ (Công ty Tân Cổ Điển – NEW ROMA)
-    taxId: "[CẦN ĐIỀN]",    // mã số thuế
-    address: "[CẦN ĐIỀN]",  // địa chỉ trụ sở
-    phone: "[CẦN ĐIỀN]",    // điện thoại
-    email: "[CẦN ĐIỀN]"     // email công ty / liên hệ về quyền riêng tư
+    name: "",     // tên công ty đầy đủ; để trống = hiện "Công ty Tân Cổ Điển (NEW ROMA)"
+    taxId: "",    // mã số thuế
+    address: "",  // địa chỉ trụ sở
+    phone: "",    // điện thoại
+    email: ""     // email công ty / liên hệ về quyền riêng tư
   },
 
   // Logo "Đã thông báo Bộ Công Thương": để trống đến khi đăng ký xong.

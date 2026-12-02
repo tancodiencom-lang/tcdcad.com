@@ -15,7 +15,7 @@ NAV = {
 UI = {
     "vi": {
         "skip": "Bỏ qua, đến nội dung", "menu": "Mở menu", "home": "Trang chủ TCD CAD",
-        "foot_trademark": "AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. TCD CAD không liên quan tới Autodesk.",
+        "foot_trademark": "AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. Claude là nhãn hiệu của Anthropic, PBC. TCD CAD không liên quan tới Autodesk hay Anthropic.",
         "company": "Công ty", "tax": "Mã số thuế", "addr": "Địa chỉ", "phone": "Điện thoại", "email": "Email",
         "terms": "Điều khoản sử dụng", "privacy": "Quyền riêng tư", "oss": "Thông báo mã nguồn mở", "changelog": "Nhật ký cập nhật",
         "moit_note": "", "legal_h": "Thông tin & pháp lý", "links_h": "Liên kết",
@@ -23,7 +23,7 @@ UI = {
     },
     "en": {
         "skip": "Skip to content", "menu": "Open menu", "home": "TCD CAD home",
-        "foot_trademark": "AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.",
+        "foot_trademark": "AutoCAD and DWG are trademarks of Autodesk, Inc. Claude is a trademark of Anthropic, PBC. TCD CAD is not affiliated with Autodesk or Anthropic.",
         "company": "Company", "tax": "Tax code", "addr": "Address", "phone": "Phone", "email": "Email",
         "terms": "Terms of Use", "privacy": "Privacy", "oss": "Open-source notices", "changelog": "Changelog",
         "moit_note": "", "legal_h": "Company & legal", "links_h": "Links",
@@ -120,11 +120,12 @@ def footer(lang):
     <div class="foot-grid">
       <div>
         <h3>{u["legal_h"]}</h3>
-        <p><strong data-cfg="company.name">[CẦN ĐIỀN]</strong></p>
-        <p>{u["tax"]}: <span data-cfg="company.taxId">[CẦN ĐIỀN]</span><br>
-        {u["addr"]}: <span data-cfg="company.address">[CẦN ĐIỀN]</span><br>
-        {u["phone"]}: <a data-cfg-href="company.phone" data-cfg-kind="tel"><span class="pending">[CẦN ĐIỀN]</span></a><br>
-        {u["email"]}: <a data-cfg-href="company.email" data-cfg-kind="mail"><span class="pending">[CẦN ĐIỀN]</span></a></p>
+        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p>
+        <span data-needs="company.taxId" hidden>{u["tax"]}: <span data-cfg="company.taxId"></span><br></span>
+        <span data-needs="company.address" hidden>{u["addr"]}: <span data-cfg="company.address"></span><br></span>
+        <span data-needs="company.phone" hidden>{u["phone"]}: <a data-cfg-href="company.phone" data-cfg-kind="tel"></a><br></span>
+        <span data-needs="company.email" hidden>{u["email"]}: <a data-cfg-href="company.email" data-cfg-kind="mail"></a></span></p>
         <div class="moit-slot" data-moit></div>
       </div>
       <div>
