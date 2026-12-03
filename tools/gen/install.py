@@ -1,0 +1,53 @@
+from common import *
+from ai import ol
+
+
+def fig(n, w, h, alt):
+    return f'<figure class="shot step-img"><img src="/assets/img/cai-{n}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(alt)}"></figure>'
+
+
+I = {
+"vi": dict(
+    title="Hướng dẫn cài đặt TCD CAD – từng bước có ảnh",
+    desc="Cách cài TCD CAD trên Windows từng bước có ảnh, và cách xử lý khi Windows hiện hộp xanh cảnh báo “Windows protected your PC”.",
+    h1="Hướng dẫn cài đặt", lead="Từng bước có ảnh, và cách xử lý khi Windows hiện cảnh báo.",
+    secs=[
+        ("Trước khi cài", "<p>Tải bộ cài ở mục <a href=\"/#download\">Tải về</a> trên trang chủ. Nên kiểm tra mã SHA-256 theo <a href=\"/guide.html\">Hướng dẫn</a> trước khi chạy. Ảnh dưới đây chụp bộ cài tiếng Anh của Windows; màn hình của bạn có thể khác đôi chút.</p>"),
+        ("Nếu Windows hiện hộp xanh “Windows protected your PC”", "<p>Bộ cài bản beta chưa có chữ ký số của nhà phát hành, nên khi chạy lần đầu Windows có thể hiện hộp xanh cảnh báo và ghi “Unknown publisher”. Đây là cách Windows xử lý mọi phần mềm chưa có chữ ký hoặc còn ít người dùng, không có nghĩa là tệp bị lỗi. Chỉ làm tiếp khi bạn tải bộ cài từ tcdcad.com và mã SHA-256 khớp.</p>"
+            + ol(["Ở hộp xanh, <strong>chưa</strong> có nút chạy. Bấm chữ <strong>More info</strong> (Thông tin thêm) ở góc trái, chỗ mũi tên vàng.", "Một nút mới hiện ra. Bấm <strong>Run anyway</strong> (Vẫn chạy) ở góc dưới bên phải.", "Bộ cài mở ra. Làm tiếp các bước bên dưới."])
+            + fig(6, 557, 532, "Hộp xanh Windows protected your PC, mũi tên chỉ vào More info") + fig(7, 1000, 836, "Sau khi bấm More info, bấm Run anyway")
+            + "<p>Nếu hai mã SHA-256 khác nhau, đừng bấm Run anyway: hãy xoá tệp và tải lại. Không cần tắt tính năng bảo vệ nào của Windows. Nếu máy do cơ quan quản lý và không có nút Run anyway, hãy hỏi người phụ trách máy.</p>"),
+        ("Bước 1. Chấp nhận điều khoản", "<p>Đọc Điều khoản sử dụng, chọn <strong>I accept the agreement</strong> (Tôi đồng ý) rồi bấm <strong>Next</strong>.</p>" + fig(1, 604, 469, "Màn hình điều khoản của bộ cài, chọn I accept the agreement")),
+        ("Bước 2. Đọc thông tin bản beta", "<p>Đây là bản beta miễn phí, chỉ để dùng thử. Hãy đọc kỹ lưu ý về lưu tệp DWG: sao lưu bản gốc trước khi mở, dùng “Lưu thành” để lưu ra tệp mới, kiểm tra tệp trước khi gửi đi hoặc đem thi công. Bấm <strong>Next</strong>.</p>" + fig(2, 593, 460, "Màn hình thông tin bản beta")),
+        ("Bước 3. Chọn công việc thêm", "<p>Ô <strong>Dùng TCD CAD làm ứng dụng mặc định mở tệp .dwg và .dxf</strong> đang được chọn sẵn. Bỏ chọn nếu bạn muốn giữ ứng dụng hiện tại. Bấm <strong>Next</strong>.</p>" + fig(3, 591, 458, "Màn hình chọn công việc thêm")),
+        ("Bước 4. Cài đặt", "<p>Kiểm tra lại lựa chọn rồi bấm <strong>Install</strong>. Việc cài thường xong trong ít phút.</p>" + fig(4, 594, 458, "Màn hình sẵn sàng cài đặt")),
+        ("Bước 5. Hoàn tất", "<p>Giữ ô <strong>Mở TCD CAD</strong> rồi bấm <strong>Finish</strong> để mở phần mềm. Nếu muốn đặt TCD CAD làm ứng dụng mặc định mà Windows vẫn giữ ứng dụng cũ, chọn ô thứ hai để mở trang cài đặt của Windows.</p>" + fig(5, 590, 460, "Màn hình hoàn tất cài đặt")),
+        ("Cần hỗ trợ?", "<p>Xem thêm <a href=\"/guide.html\">Hướng dẫn</a> hoặc gửi tin ở mục <a href=\"/#contact\">Liên hệ</a>, nói rõ màn hình bạn đang gặp.</p>"),
+    ]),
+"en": dict(
+    title="TCD CAD installation guide – step by step with pictures",
+    desc="How to install TCD CAD on Windows step by step with pictures, and what to do when Windows shows the blue “Windows protected your PC” warning.",
+    h1="Installation guide", lead="Step by step with pictures, and what to do if Windows shows a warning.",
+    secs=[
+        ("Before you install", "<p>Download the installer in the <a href=\"/en/#download\">Download</a> section on the home page. We recommend checking the SHA-256 hash as described in the <a href=\"/en/guide.html\">Guide</a> before running it. Your screens may differ slightly from the pictures.</p>"),
+        ("If Windows shows the blue “Windows protected your PC” box", "<p>The beta installer is not yet signed with a publisher certificate, so the first time you run it Windows may show a blue warning with “Unknown publisher”. Windows does this for any software that is unsigned or still has few users; it does not mean the file is damaged. Continue only if you downloaded the installer from tcdcad.com and the SHA-256 hash matches.</p>"
+            + ol(["On the blue box there is <strong>no</strong> run button yet. Click <strong>More info</strong> at the left, where the yellow arrow points.", "A new button appears. Click <strong>Run anyway</strong> at the bottom right.", "The installer opens. Continue with the steps below."])
+            + fig(6, 557, 532, "Blue Windows protected your PC box with an arrow pointing at More info") + fig(7, 1000, 836, "After clicking More info, click Run anyway")
+            + "<p>If the two SHA-256 hashes differ, do not click Run anyway: delete the file and download it again. You do not need to turn off any Windows protection. If the PC is managed by your organization and there is no Run anyway button, ask the person who looks after the PC.</p>"),
+        ("Step 1. Accept the agreement", "<p>Read the Terms of Use, choose <strong>I accept the agreement</strong> and click <strong>Next</strong>.</p>" + fig(1, 604, 469, "Installer license screen with I accept the agreement selected")),
+        ("Step 2. Read the beta notice", "<p>This is a free beta for evaluation only. Read the note about saving DWG files: back up the original before opening, use “Save As” to write a new file, and check the file before sending it on or building from it. Click <strong>Next</strong>.</p>" + fig(2, 593, 460, "Beta information screen")),
+        ("Step 3. Choose additional tasks", "<p>The box <strong>Use TCD CAD as the default app for .dwg and .dxf files</strong> is ticked by default. Untick it to keep your current app. Click <strong>Next</strong>.</p>" + fig(3, 591, 458, "Additional tasks screen")),
+        ("Step 4. Install", "<p>Check your choices and click <strong>Install</strong>. It usually finishes in a few minutes.</p>" + fig(4, 594, 458, "Ready to install screen")),
+        ("Step 5. Finish", "<p>Keep <strong>Open TCD CAD</strong> ticked and click <strong>Finish</strong> to start the software. If Windows keeps your old app instead of TCD CAD, tick the second box to open the Windows default-apps page.</p>" + fig(5, 590, 460, "Setup complete screen")),
+        ("Need help?", "<p>See the <a href=\"/en/guide.html\">Guide</a> or send a message in the <a href=\"/en/#contact\">Contact</a> section and tell us which screen you are on.</p>"),
+    ]),
+}
+
+
+def install_page(lang):
+    a = I[lang]
+    secs = "".join(f"<h2>{h}</h2>\n{b}\n" for h, b in a["secs"])
+    body = f"""<div class="page-head"><div class="wrap"><h1>{a['h1']}</h1><p class="muted">{a['lead']}</p></div></div>
+<div class="wrap"><div class="prose">
+{secs}</div></div>"""
+    return shell(lang, "install.html", a["title"], a["desc"], body)
