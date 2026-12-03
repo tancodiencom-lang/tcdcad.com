@@ -68,7 +68,7 @@ T = {
     ],
     steps_h="Bắt đầu trong 3 bước",
     steps=[
-        ("1", "Tải bộ cài", "Bấm “Tải bản miễn phí” ở mục Tải về. Kiểm tra mã SHA-256 nếu muốn chắc tệp nguyên vẹn."),
+        ("1", "Tải bộ cài", "Bấm “Tải bản miễn phí” ở mục Tải về."),
         ("2", "Cài đặt", "Chạy bộ cài (dưới 100 MB) và làm theo các bước trên màn hình."),
         ("3", "Mở bản vẽ", "Mở tệp .dwg hoặc .dxf của bạn, chỉnh sửa và lưu lại. Gõ lệnh theo thói quen của người dùng CAD."),
     ],
@@ -94,9 +94,8 @@ T = {
     d_h="Xem phần mềm làm việc", d_lead="Video và ảnh chụp màn hình thật sẽ được cập nhật tại đây.",
     d_video="[Chỗ đặt video demo]", d_video_cap="Video giới thiệu TCD CAD (sẽ cập nhật).",
     d_shot="[Chỗ đặt ảnh chụp phần mềm]", d_shot_cap="Ảnh chụp màn hình (sẽ cập nhật).",
-    dl_h="Tải TCD CAD", dl_lead="Bản miễn phí cho Windows. Kiểm tra mã SHA-256 để chắc tệp tải về nguyên vẹn.",
-    dl_btn="Tải bản miễn phí", dl_ver="Phiên bản", dl_date="Ngày phát hành", dl_size="Dung lượng", dl_sha="Mã SHA-256",
-    dl_how="Cách kiểm tra mã trên Windows: mở PowerShell và gõ <span class=\"code\">Get-FileHash tên-tệp.exe</span>, rồi so với mã ở trên. Hai mã phải giống hệt nhau. Xem thêm ở <a href=\"/guide.html\">Hướng dẫn</a>.",
+    dl_h="Tải TCD CAD", dl_lead="Bản miễn phí cho Windows.",
+    dl_btn="Tải bản miễn phí", dl_ver="Phiên bản", dl_date="Ngày phát hành", dl_size="Dung lượng",
     dl_terms="Khi tải và dùng, bạn đồng ý với <a href=\"/terms.html\">Điều khoản sử dụng</a>.",
     dl_soon_h="Chưa có bản tải", dl_soon_t="Bộ cài đang được chuẩn bị. Để lại email, chúng tôi sẽ báo khi có bản tải.",
     faq_h="Hỏi đáp",
@@ -109,7 +108,7 @@ T = {
         ("Trợ lý AI có bắt buộc không, có tốn phí không?", "<p>Không bắt buộc. Trợ lý không bị khoá tính năng; bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu. Chi phí dùng khoá do nhà cung cấp AI tính theo tài khoản của bạn. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI, không qua máy chủ của chúng tôi.</p>"),
         ("Tôi có cần mã kích hoạt (key) không?", "<p>Không cần để bắt đầu; tải về là dùng được ngay. Bản miễn phí có giới hạn in/xuất PDF; khi đạt giới hạn, phần mềm sẽ hỏi mã kích hoạt để tiếp tục. Chi tiết trong <a href=\"/terms.html\">Điều khoản sử dụng</a>.</p>"),
         ("Tôi có thể tin hoàn toàn vào kết quả phần mềm tạo ra không?", "<p>TCD CAD là công cụ hỗ trợ. Người hành nghề cần tự kiểm tra bản vẽ, kích thước, kết cấu và khối lượng trước khi thi công.</p>"),
-        ("Làm sao biết tệp tải về đúng bản gốc?", '<p>So mã SHA-256 hiển thị ở mục Tải về với mã của tệp bạn đã tải. Xem cách làm ở <a href="/guide.html">Hướng dẫn</a>.</p>'),
+        ("Làm sao biết tệp tải về đúng bản gốc?", '<p>So mã SHA-256 của tệp bạn đã tải với mã ghi trong <a href="/guide.html">Hướng dẫn</a>, mục 2.</p>'),
         ("Tôi xem phiên bản mới và thay đổi ở đâu?", '<p>Phiên bản mới và nội dung thay đổi được đăng ở <a href="/changelog.html">Nhật ký cập nhật</a>, kèm ngày phát hành.</p>'),
         ("Gặp lỗi hoặc muốn góp ý thì làm thế nào?", "<p>Liên hệ qua email hoặc Zalo ở mục Liên hệ. Mô tả việc bạn đang làm và lỗi gặp phải. Chỉ gửi bản vẽ khi bạn muốn và đồng ý.</p>"),
         ("TCD CAD có liên quan tới Autodesk không?", "<p>Không. AutoCAD và DWG là nhãn hiệu của Autodesk, Inc.</p>"),
@@ -140,7 +139,7 @@ T = {
     ],
     steps_h="Get started in 3 steps",
     steps=[
-        ("1", "Download the installer", "Press “Download free version” in the Download section. Check the SHA-256 hash if you want to confirm the file is intact."),
+        ("1", "Download the installer", "Press “Download free version” in the Download section."),
         ("2", "Install", "Run the installer (under 100 MB) and follow the on-screen steps."),
         ("3", "Open a drawing", "Open your .dwg or .dxf file, edit and save. Type commands the way CAD users are used to."),
     ],
@@ -166,9 +165,8 @@ T = {
     d_h="See it at work", d_lead="Real video and screenshots will be added here.",
     d_video="[Demo video placeholder]", d_video_cap="TCD CAD intro video (coming).",
     d_shot="[Screenshot placeholder]", d_shot_cap="Screenshot (coming).",
-    dl_h="Download TCD CAD", dl_lead="Free edition for Windows. Check the SHA-256 hash to make sure the file arrived intact.",
-    dl_btn="Download free version", dl_ver="Version", dl_date="Release date", dl_size="Size", dl_sha="SHA-256",
-    dl_how="To check on Windows: open PowerShell and type <span class=\"code\">Get-FileHash file-name.exe</span>, then compare with the hash above. They must be identical. More in the <a href=\"/en/guide.html\">Guide</a>.",
+    dl_h="Download TCD CAD", dl_lead="Free edition for Windows.",
+    dl_btn="Download free version", dl_ver="Version", dl_date="Release date", dl_size="Size",
     dl_terms="By downloading and using it you agree to the <a href=\"/en/terms.html\">Terms of Use</a>.",
     dl_soon_h="Download not available yet", dl_soon_t="The installer is being prepared. Leave your email and we will tell you when it is ready.",
     faq_h="FAQ",
@@ -181,7 +179,7 @@ T = {
         ("Is the AI assistant required, and does it cost anything?", "<p>It is not required. The assistant is not feature-locked; you enter your own Claude API key and use it as needed. The cost of using the key is charged by the AI provider to your own account. What you ask goes from your computer to the AI provider, not through our servers.</p>"),
         ("Do I need an activation code (key)?", "<p>Not to get started; download and use it right away. The free edition has a print/PDF export limit; when you reach it, the software asks for an activation code to continue. Details in the <a href=\"/en/terms.html\">Terms of Use</a>.</p>"),
         ("Can I fully rely on the results the software produces?", "<p>TCD CAD is a support tool. Professionals must check drawings, dimensions, structure and quantities themselves before construction.</p>"),
-        ("How do I know the download is genuine?", '<p>Compare the SHA-256 hash shown in the Download section with the hash of the file you downloaded. See the <a href="/en/guide.html">Guide</a>.</p>'),
+        ("How do I know the download is genuine?", '<p>Compare the SHA-256 hash of the file you downloaded with the hash given in the <a href="/en/guide.html">Guide</a>, step 2.</p>'),
         ("Where do I see new versions and changes?", '<p>New versions and their changes are posted in the <a href="/en/changelog.html">Changelog</a> with release dates.</p>'),
         ("What if I hit a bug or want to give feedback?", "<p>Contact us by email or Zalo in the Contact section. Describe what you were doing and the problem. Send a drawing only if you want to and agree.</p>"),
         ("Is TCD CAD affiliated with Autodesk?", "<p>No. AutoCAD and DWG are trademarks of Autodesk, Inc.</p>"),
@@ -277,8 +275,6 @@ def home(lang):
           <li><span class="k">{t['dl_date']}</span><strong data-v="date">—</strong></li>
           <li><span class="k">{t['dl_size']}</span><strong data-v="size">—</strong></li>
         </ul>
-        <p><span class="k muted small">{t['dl_sha']}</span><span class="hash" data-v="sha256">—</span></p>
-        <p class="small muted">{t['dl_how']}</p>
         <a class="btn btn-block" href="#download" data-download>{t['dl_btn']}</a>
         <p class="small muted center">{t['dl_terms']}</p>
       </div>
@@ -319,7 +315,7 @@ G = {
     h1="Hướng dẫn", lead="Từ tải bộ cài đến lúc mở bản vẽ đầu tiên.",
     secs=[
         ("1. Tải bộ cài", "<p>Vào mục <a href=\"/#download\">Tải về</a> trên trang chủ và bấm “Tải bản miễn phí”. Nếu nút ghi “Sắp có” nghĩa là bộ cài chưa phát hành; hãy để lại email ở cùng mục để được báo.</p>"),
-        ("2. Kiểm tra tệp tải về (nên làm)", "<p>Mỗi phiên bản có một mã SHA-256 ghi ở mục Tải về. Mã này giống như dấu vân tay của tệp: nếu tệp bị lỗi khi tải hoặc bị thay đổi, mã sẽ khác.</p><ol><li>Mở thư mục chứa tệp vừa tải, bấm chuột phải vào khoảng trống trong khi giữ phím Shift, chọn “Open PowerShell window here” (hoặc mở PowerShell rồi chuyển tới thư mục đó).</li><li>Gõ: <span class=\"code\">Get-FileHash tên-tệp.exe -Algorithm SHA256</span> rồi Enter.</li><li>So dãy ký tự hiện ra với mã trên website. Hai dãy phải giống hệt nhau.</li></ol><p>Nếu hai mã khác nhau, hãy xoá tệp, tải lại từ trang này. Nếu vẫn khác, đừng cài và liên hệ chúng tôi.</p>"),
+        ("2. Kiểm tra tệp tải về (nên làm)", "<p>Mỗi phiên bản có một mã SHA-256. Mã này giống như dấu vân tay của tệp: nếu tệp bị lỗi khi tải hoặc bị thay đổi, mã sẽ khác.</p><p>Mã của bản hiện tại: <span class=\"hash\" data-v=\"sha256\">—</span></p><ol><li>Mở thư mục chứa tệp vừa tải, bấm chuột phải vào khoảng trống trong khi giữ phím Shift, chọn “Open PowerShell window here” (hoặc mở PowerShell rồi chuyển tới thư mục đó).</li><li>Gõ: <span class=\"code\">Get-FileHash tên-tệp.exe -Algorithm SHA256</span> rồi Enter.</li><li>So dãy ký tự hiện ra với mã trên website. Hai dãy phải giống hệt nhau.</li></ol><p>Nếu hai mã khác nhau, hãy xoá tệp, tải lại từ trang này. Nếu vẫn khác, đừng cài và liên hệ chúng tôi.</p>"),
         ("3. Cài đặt", "<p>Chạy bộ cài và làm theo các bước trên màn hình. Bộ cài nhẹ (dưới 100 MB) nên thường hoàn tất nhanh.</p><p>Bộ cài hiện chưa có chữ ký số của nhà phát hành, nên Windows có thể hiện hộp xanh “Windows protected your PC”. Khi đó:</p><ol><li>Chắc chắn bạn đã tải bộ cài từ tcdcad.com và làm bước 2.</li><li>Hai mã khác nhau: đừng chạy, hãy xoá tệp.</li><li>Hai mã giống hệt nhau: bấm “Thông tin thêm” (More info), rồi “Vẫn chạy” (Run anyway).</li></ol><p>Không cần tắt tính năng bảo vệ nào của Windows. Nếu máy do cơ quan quản lý, hãy hỏi người phụ trách máy trước.</p>"),
         ("4. Mở bản vẽ đầu tiên", "<p>Mở TCD CAD, chọn mở tệp .dwg hoặc .dxf. Nên thử trên một <strong>bản sao</strong> của bản vẽ thật trong lần đầu; luôn giữ bản gốc.</p>"),
         ("Định dạng hỗ trợ", "<p>Dựa trên kiểm tra nội bộ với các bản vẽ mẫu.</p><div class=\"tablewrap\"><table><thead><tr><th>Hạng mục</th><th>Hỗ trợ</th></tr></thead><tbody><tr><td>Mở DWG</td><td>Các đời R14, 2000, 2004, 2007, 2010, 2013 và 2018 (đời 2018 dùng chung cho các phiên bản CAD từ 2018 trở đi).</td></tr><tr><td>Mở DXF</td><td>DXF 2000 và 2018. DXF đời R12 mở được, với giới hạn của chính định dạng R12.</td></tr><tr><td>Lưu DWG</td><td>Bản vẽ gốc từ đời 2007 trở lên được lưu giữ nguyên đời. Bản vẽ gốc đời R14, 2000 hoặc 2004 được lưu ở đời 2004.</td></tr><tr><td>Lưu DXF</td><td>Có.</td></tr><tr><td>Xuất PDF</td><td>Có, nét vector.</td></tr><tr><td>Chưa hỗ trợ</td><td>Đối tượng 3D (khối, mặt), tạo block động mới, nhập PDF thành nét vẽ.</td></tr></tbody></table></div><p class=\"small muted\">Tệp phức tạp có thể có đối tượng chưa hiển thị đầy đủ. Hãy thử trên một bản sao và luôn giữ bản gốc.</p>"),
@@ -335,7 +331,7 @@ G = {
     h1="Guide", lead="From downloading the installer to opening your first drawing.",
     secs=[
         ("1. Download the installer", "<p>Go to the <a href=\"/en/#download\">Download</a> section on the home page and press “Download free version”. If the button says “Coming soon” the installer is not released yet; leave your email in the same section to be notified.</p>"),
-        ("2. Verify the file (recommended)", "<p>Each version has a SHA-256 hash shown in the Download section. It works like a fingerprint of the file: if the file is damaged in transit or altered, the hash changes.</p><ol><li>Open the folder with the downloaded file, Shift + right-click in empty space and choose “Open PowerShell window here” (or open PowerShell and go to that folder).</li><li>Type: <span class=\"code\">Get-FileHash file-name.exe -Algorithm SHA256</span> and press Enter.</li><li>Compare the string shown with the hash on the website. They must be identical.</li></ol><p>If they differ, delete the file and download again from this site. If they still differ, do not install and contact us.</p>"),
+        ("2. Verify the file (recommended)", "<p>Each version has a SHA-256 hash. It works like a fingerprint of the file: if the file is damaged in transit or altered, the hash changes.</p><p>Hash of the current version: <span class=\"hash\" data-v=\"sha256\">—</span></p><ol><li>Open the folder with the downloaded file, Shift + right-click in empty space and choose “Open PowerShell window here” (or open PowerShell and go to that folder).</li><li>Type: <span class=\"code\">Get-FileHash file-name.exe -Algorithm SHA256</span> and press Enter.</li><li>Compare the string shown with the hash on the website. They must be identical.</li></ol><p>If they differ, delete the file and download again from this site. If they still differ, do not install and contact us.</p>"),
         ("3. Install", "<p>Run the installer and follow the on-screen steps. The installer is small (under 100 MB) so it is usually quick.</p><p>The installer does not yet carry a publisher digital signature, so Windows may show a blue box saying “Windows protected your PC”. If it does:</p><ol><li>Make sure you downloaded the installer from tcdcad.com and completed step 2.</li><li>If the two hashes differ: do not run the file, delete it.</li><li>If they are identical: choose “More info”, then “Run anyway”.</li></ol><p>You do not need to turn off any Windows protection. If your organization manages the computer, ask the person in charge first.</p>"),
         ("4. Open your first drawing", "<p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>"),
         ("Supported formats", "<p>Based on internal checks with sample drawings.</p><div class=\"tablewrap\"><table><thead><tr><th>Item</th><th>Support</th></tr></thead><tbody><tr><td>Open DWG</td><td>Generations R14, 2000, 2004, 2007, 2010, 2013 and 2018 (the 2018 generation is shared by CAD versions from 2018 onward).</td></tr><tr><td>Open DXF</td><td>DXF 2000 and 2018. R12 DXF opens, within the limits of the R12 format itself.</td></tr><tr><td>Save DWG</td><td>Drawings that start in generation 2007 or later are saved in the same generation. Drawings that start as R14, 2000 or 2004 are saved as generation 2004.</td></tr><tr><td>Save DXF</td><td>Yes.</td></tr><tr><td>Export PDF</td><td>Yes, vector lines.</td></tr><tr><td>Not supported yet</td><td>3D objects (solids, surfaces), creating new dynamic blocks, converting PDF into line work.</td></tr></tbody></table></div><p class=\"small muted\">Complex files may contain objects that are not fully displayed yet. Try a copy first and always keep the original.</p>"),
