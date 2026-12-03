@@ -26,7 +26,7 @@ window.TCD_CONFIG = {
 
   // Thông tin doanh nghiệp (chân trang và trang pháp lý)
   company: {
-    name: "",     // tên công ty đầy đủ; để trống = hiện "Công ty Tân Cổ Điển (NEW ROMA)"
+    name: "",     // tên công ty đầy đủ; để trống = hiện "TCD software"
     taxId: "",    // mã số thuế
     address: "",  // địa chỉ trụ sở
     phone: "",    // điện thoại

@@ -1,6 +1,6 @@
 from common import *
 
-CO = '<strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong>'
+CO = '<strong data-cfg="company.name">TCD software</strong>'
 # Kênh liên hệ tạm thời: biểu mẫu trên website (khi có email thì điền config.js, dòng email tự hiện ở chân trang)
 FORM = {"vi": '<a href="/#contact">biểu mẫu liên hệ trên website</a>', "en": '<a href="/en/#contact">contact form on the website</a>'}
 MAIL = FORM["vi"]
