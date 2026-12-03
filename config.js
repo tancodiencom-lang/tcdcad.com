@@ -10,7 +10,7 @@ window.TCD_CONFIG = {
 
   // Video giới thiệu trên YouTube: dán MÃ VIDEO (11 ký tự sau v= trong link), để trống "" thì ẩn khung video.
   // Ví dụ link https://www.youtube.com/watch?v=AbCdEfGhIjK  ->  vi: "AbCdEfGhIjK"
-  demoVideo: { vi: "", en: "" },
+  demoVideo: { vi: "scuRnOrPIhQ", en: "WkGRFgrTk6g" },
 
   // Số lượt in/xuất PDF tối đa của gói Free (hiển thị trên trang chủ).
   freePrintLimit: 1000,
