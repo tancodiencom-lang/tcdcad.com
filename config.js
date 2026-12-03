@@ -6,7 +6,7 @@
 window.TCD_CONFIG = {
   // Đường dẫn tải bộ cài. Để trống "" thì nút hiện "Sắp có".
   // Khi có tệp, điền:  https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe
-  downloadUrl: "",
+  downloadUrl: "https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe",
 
   // Số lượt in/xuất PDF tối đa của gói Free (hiển thị trên trang chủ).
   freePrintLimit: 1000,
@@ -37,5 +37,5 @@ window.TCD_CONFIG = {
   },
 
   // Nơi công bố mã nguồn đã sửa của thư viện acadrust (MPL-2.0)
-  openSourceLink: "[LINK – chờ]"
+  openSourceLink: "https://dl.tcdcad.com/acadrust-tcd-1.0.0.zip"
 };

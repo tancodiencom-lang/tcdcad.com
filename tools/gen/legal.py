@@ -159,7 +159,7 @@ def privacy(lang):
 def oss(lang):
     global MAIL
     MAIL = FORM[lang]
-    link = '<a data-cfg-href="openSourceLink"><span>' + ('sẽ công bố cùng bản phát hành đầu tiên' if lang == 'vi' else 'to be published with the first release') + '</span></a>'
+    link = '<a data-cfg-href="openSourceLink"><span>' + ('tải gói mã nguồn acadrust-tcd-1.0.0.zip' if lang == 'vi' else 'download acadrust-tcd-1.0.0.zip') + '</span></a>'
     if lang == "vi":
         intro = "<p>TCD CAD sử dụng phần mềm nguồn mở. Chúng tôi trân trọng các tác giả và tuân thủ giấy phép của từng thành phần.</p>"
         rows = [("CADCraft", "MIT hoặc Apache-2.0", "Theo giấy phép, kèm thông báo bản quyền trong thư mục <span class=\"code\">licenses</span> của bộ cài."),
