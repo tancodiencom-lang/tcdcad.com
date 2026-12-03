@@ -109,6 +109,7 @@ def privacy(lang):
             "Website không dùng cookie theo dõi và không dùng công cụ phân tích của bên thứ ba."]))
         rows = [
             ("Website", "Lựa chọn ngôn ngữ (lưu trong trình duyệt của bạn, không gửi cho chúng tôi). Nhà cung cấp hạ tầng (Cloudflare) có thể ghi nhật ký kỹ thuật như địa chỉ IP, thời gian truy cập.", "Hiển thị đúng ngôn ngữ; vận hành và bảo mật website.", "Theo nhật ký của nhà cung cấp hạ tầng."),
+            ("Đếm lượt tải bộ cài trên website", "Ngày, phiên bản, ngôn ngữ trang và số lượt. Không lưu địa chỉ IP, cookie hay thông tin máy.", "Biết số lượt tải để cải thiện phần mềm.", "Không thời hạn (chỉ là số tổng hợp)."),
             ("Đăng ký email (Báo tôi khi mở bán / có bản tải)", "Email, gói quan tâm, ngôn ngữ, việc bạn đã tick đồng ý, thời gian, mã băm của địa chỉ IP (để chống spam).", "Gửi mã, thông báo về phần mềm và gói.", "Đến khi bạn huỷ đăng ký hoặc rút đồng ý."),
             ("Xác nhận không phải máy tự động (Cloudflare Turnstile)", "Tín hiệu trình duyệt do Cloudflare xử lý theo chính sách của họ.", "Chống spam.", "Do Cloudflare quy định."),
             ("Gửi góp ý/báo lỗi trong phần mềm (chỉ khi bạn bấm gửi)", "Ảnh chụp màn hình, bản sao bản vẽ, nhật ký lỗi, nội dung bạn viết.", "Chỉ để tìm và sửa lỗi.", "Xoá tối đa sau 12 tháng."),
@@ -135,6 +136,7 @@ def privacy(lang):
         "The website uses no tracking cookies and no third-party analytics."]))
     rows = [
         ("Website", "Your language choice (stored in your browser and not sent to us). Our infrastructure provider (Cloudflare) may keep technical logs such as IP address and access time.", "Show the right language; run and secure the website.", "Per the infrastructure provider’s logs."),
+        ("Installer download count on the website", "Date, version, page language and a count. No IP address, cookie or device information is stored.", "Know how many downloads there are, to improve the software.", "Indefinitely (totals only)."),
         ("Email sign-up (notify me when on sale / available)", "Email, plan of interest, language, that you ticked consent, time, and a hash of your IP address (anti-spam).", "Send keys and notices about the software and plans.", "Until you unsubscribe or withdraw consent."),
         ("Human check (Cloudflare Turnstile)", "Browser signals processed by Cloudflare under its own policy.", "Spam prevention.", "Set by Cloudflare."),
         ("Feedback/bug report in the software (only when you press send)", "Screenshots, a copy of the drawing, error logs, what you write.", "Only to find and fix bugs.", "Deleted after 12 months at most."),

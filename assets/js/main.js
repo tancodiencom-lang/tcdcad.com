@@ -82,8 +82,13 @@
 
   /* 3. Nút tải */
   var hasDl = filled(cfg.downloadUrl) && /^https:\/\//.test(String(cfg.downloadUrl));
+  /* Bộ cài chính thức đi qua /tai để đếm lượt tải (không lưu thông tin cá nhân) */
+  var dlHref = String(cfg.downloadUrl);
+  if (dlHref === 'https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe') {
+    dlHref = '/tai?l=' + ((document.documentElement.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi');
+  }
   $all('[data-download]').forEach(function (a) {
-    if (hasDl) { a.setAttribute('href', String(cfg.downloadUrl)); a.textContent = MSG.dl; a.removeAttribute('aria-disabled'); }
+    if (hasDl) { a.setAttribute('href', dlHref); a.textContent = MSG.dl; a.removeAttribute('aria-disabled'); }
     else { a.setAttribute('href', '#download'); a.setAttribute('aria-disabled', 'true'); a.textContent = MSG.soon; }
   });
   $all('[data-when="no-download"]').forEach(function (el) { el.hidden = hasDl; });
