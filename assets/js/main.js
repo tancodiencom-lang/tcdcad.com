@@ -89,6 +89,23 @@
   $all('[data-when="no-download"]').forEach(function (el) { el.hidden = hasDl; });
   $all('[data-when="has-download"]').forEach(function (el) { el.hidden = !hasDl; });
 
+  /* 3b. Video giới thiệu: chỉ nạp khung YouTube (không cookie) khi người xem bấm phát */
+  var dv = (cfg.demoVideo || {})[lang];
+  $all('[data-video]').forEach(function (fig) {
+    if (!dv || !/^[A-Za-z0-9_-]{11}$/.test(String(dv))) return;
+    fig.hidden = false;
+    var btn = fig.querySelector('button');
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + dv + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('data-title') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      fig.querySelector('.vbox').innerHTML = '';
+      fig.querySelector('.vbox').appendChild(f);
+    });
+  });
+
   /* 4. Thông tin phiên bản */
   function fmtSize(n) { return (n / 1048576).toLocaleString(locale, { maximumFractionDigits: 1 }) + ' MB'; }
   function fmtDate(s) {

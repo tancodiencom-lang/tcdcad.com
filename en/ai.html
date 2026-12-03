@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assistant guide – TCD CAD</title>
+<meta name="description" content="How to use the AI assistant in TCD CAD: enter your Claude key, choose a model, write requests, read the cost estimate, set a limit and undo.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/en/ai">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/ai">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/ai">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/ai">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="AI assistant guide – TCD CAD">
+<meta property="og:description" content="How to use the AI assistant in TCD CAD: enter your Claude key, choose a model, write requests, read the cost estimate, set a limit and undo.">
+<meta property="og:url" content="https://tcdcad.com/en/ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=2">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/" aria-label="TCD CAD home"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/en/#ai">AI assistant</a><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/ai.html" data-lang="vi" hreflang="vi" lang="vi">VI</a><a href="/en/ai.html" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/en/#ai">AI assistant</a><a href="/en/#features">Features</a><a href="/en/#download">Download</a><a href="/en/guide.html">Guide</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>AI assistant guide</h1><p class="muted">From entering your key to your first request, and how to keep the cost under control.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>1. Prepare your Claude API key</h2>
+<p>The AI assistant needs an API key from the AI provider (Claude). You create the key in your own account and add a small amount of credit; the key and the cost are yours. TCD CAD does not sell keys and does not keep your key.</p><ol><li>Open TCD CAD and open the <strong>AI Assistant</strong> panel (F6).</li><li>Press the gear icon at the top of the panel to open the assistant settings.</li><li>Paste the API key into the “Claude API key” box. The key is encrypted and stored only on your computer.</li><li>Choose a model and set a monthly spending limit (see sections 2 and 4).</li><li>Press “Save Settings”.</li></ol><p>Do not share your key. If you think it has leaked, delete it in your provider account and create a new one.</p>
+<h2>2. Choose the AI model</h2>
+<p>The model decides quality and cost. You can change it at any time in the assistant settings.</p><div class="tablewrap"><table><thead><tr><th>Model</th><th>Best for</th></tr></thead><tbody><tr><td>Opus</td><td>The most capable; for complex or multi-step jobs. Highest cost.</td></tr><tr><td>Sonnet</td><td>Fast and cheaper. For questions and moderate jobs.</td></tr><tr><td>Haiku</td><td>Cheapest. For simple, clear jobs.</td></tr><tr><td>Automatic</td><td>The software uses a light model for questions and a strong model for drawing and editing.</td></tr></tbody></table></div><p>A cheaper model may get complex jobs wrong more often. If the result is not good enough, try a stronger model.</p>
+<h2>3. Write a request</h2>
+<p>Type your request in the box at the bottom of the panel and press Enter (Shift + Enter for a new line). Give <strong>sizes, units, layers and positions</strong> when you have them. Not sure where to start? Press a built-in suggestion.</p><div class="tablewrap"><table><thead><tr><th>You type</th><th>The assistant does</th></tr></thead><tbody><tr><td>Draw a 4 x 5 m room with 110 mm walls</td><td>Draws 110 mm walls around a 4000 x 5000 room, plus the floor outline.</td></tr><tr><td>Add a 900 mm door on the bottom wall and a 1200 mm window on the right wall</td><td>Draws the door and window openings on their own layer with a code label.</td></tr><tr><td>Add overall dimensions around the room</td><td>Adds overall dimensions on all four sides.</td></tr><tr><td>Write the room name BEDROOM in the middle of the room, text height 250</td><td>Adds the room name text at the centre at the given height.</td></tr><tr><td>Draw a 1800 x 2000 bed and a 1200 x 600 wardrobe inside the room</td><td>Draws both pieces of furniture at the exact sizes, on their own layer.</td></tr><tr><td>What is in this drawing?</td><td>Reads the open drawing and lists layers, objects, size and blocks.</td></tr><tr><td>Count blocks by type</td><td>Counts the blocks in the drawing and reports each type.</td></tr></tbody></table></div><p><strong>Tips:</strong></p><ul><li>Split big jobs into small steps; check each step before the next.</li><li>Opened an unfamiliar drawing? Ask “What is in this drawing?” before asking for edits.</li><li>The assistant understands Vietnamese and English.</li></ul>
+<h2>4. Cost and limit</h2>
+<ul><li><strong>Estimate before it runs:</strong> every request shows a line with the approximate cost and the model in use.</li><li><strong>Asks again when costly:</strong> if the estimate is large compared with your monthly limit, the software asks whether to go ahead; you press “Proceed” or “Cancel”.</li><li><strong>Compared with the actual:</strong> when the job is done, the software shows the actual cost and how far it was from the estimate.</li><li><strong>Monthly limit:</strong> you set the most you want to spend each month (300,000 dong by default). The top of the panel always shows what you have used against the limit.</li></ul><p>Amounts are shown in dong, converted at a built-in rate, for reference only. The real amount is on your AI provider's invoice.</p>
+<h2>5. Undo and check</h2>
+<p>Not what you wanted? Type <strong>undo</strong> or press <strong>U</strong>. The assistant goes back exactly one step and tells you what is left; type again to go back further. You can edit the drawing by hand at any time.</p><p>After each job, look at the drawing and at what the assistant reports, especially dimensions and positions. Always keep the original and try important work on a copy.</p>
+<h2>6. Limits to know</h2>
+<ul><li>The AI can misread a request or leave something out. The assistant is a support tool and does not replace a professional.</li><li>Results are for reference; check drawings, dimensions, structure and quantities before construction.</li><li>What you ask and the information about the drawing that the assistant needs to answer go from your computer to the AI provider using your own key, not through our servers. Read the <a href="/en/privacy.html">Privacy Policy</a>.</li><li>Do not use the assistant on drawings you are not allowed to send to a third party.</li></ul>
+<h2>7. Bugs or feedback</h2>
+<p>Press the “Feedback” button in the AI Assistant panel, or use the form in the <a href="/en/#contact">Contact</a> section. Tell us what you typed and how the assistant answered.</p>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Company & legal</h3>
+        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p>
+        <span data-needs="company.taxId" hidden>Tax code: <span data-cfg="company.taxId"></span><br></span>
+        <span data-needs="company.address" hidden>Address: <span data-cfg="company.address"></span><br></span>
+        <span data-needs="company.phone" hidden>Phone: <a data-cfg-href="company.phone" data-cfg-kind="tel"></a><br></span>
+        <span data-needs="company.email" hidden>Email: <a data-cfg-href="company.email" data-cfg-kind="mail"></a></span></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="foot-links">
+          <li><a href="/en/terms.html">Terms of Use</a></li>
+          <li><a href="/en/privacy.html">Privacy</a></li>
+          <li><a href="/en/open-source.html">Open-source notices</a></li>
+          <li><a href="/en/changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD and DWG are trademarks of Autodesk, Inc. Claude is a trademark of Anthropic, PBC. TCD CAD is not affiliated with Autodesk or Anthropic.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js?v=2"></script>
+<script src="/assets/js/main.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn Trợ lý AI – TCD CAD</title>
+<meta name="description" content="Cách dùng Trợ lý AI trong TCD CAD: nhập khoá Claude, chọn mô hình, viết yêu cầu, xem dự toán chi phí, đặt hạn mức và hoàn tác.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://tcdcad.com/ai">
+<link rel="alternate" hreflang="vi" href="https://tcdcad.com/ai">
+<link rel="alternate" hreflang="en" href="https://tcdcad.com/en/ai">
+<link rel="alternate" hreflang="x-default" href="https://tcdcad.com/ai">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TCD CAD">
+<meta property="og:title" content="Hướng dẫn Trợ lý AI – TCD CAD">
+<meta property="og:description" content="Cách dùng Trợ lý AI trong TCD CAD: nhập khoá Claude, chọn mô hình, viết yêu cầu, xem dự toán chi phí, đặt hạn mức và hoàn tác.">
+<meta property="og:url" content="https://tcdcad.com/ai">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://tcdcad.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=2">
+<script src="/assets/js/lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, đến nội dung</a>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="Trang chủ TCD CAD"><img src="/assets/img/logo.svg" width="34" height="34" alt="">TCD CAD</a>
+      <nav class="nav" aria-label="Menu"><a href="/#ai">Trợ lý AI</a><a href="/#features">Tính năng</a><a href="/#download">Tải về</a><a href="/guide.html">Hướng dẫn</a><a href="/#faq">Hỏi đáp</a><a href="/#contact">Liên hệ</a></nav>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><a href="/ai.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true">VI</a><a href="/en/ai.html" data-lang="en" hreflang="en" lang="en">EN</a></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span></span><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu"><a href="/#ai">Trợ lý AI</a><a href="/#features">Tính năng</a><a href="/#download">Tải về</a><a href="/guide.html">Hướng dẫn</a><a href="/#faq">Hỏi đáp</a><a href="/#contact">Liên hệ</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap"><h1>Hướng dẫn Trợ lý AI</h1><p class="muted">Từ nhập khoá đến yêu cầu đầu tiên, và cách giữ chi phí trong tầm kiểm soát.</p></div></div>
+<div class="wrap"><div class="prose">
+<h2>1. Chuẩn bị khoá API Claude</h2>
+<p>Trợ lý AI cần một khoá API của nhà cung cấp AI (Claude). Bạn tự tạo khoá ở tài khoản của mình và nạp một khoản nhỏ để dùng; khoá và chi phí là của bạn. TCD CAD không bán khoá và không giữ khoá của bạn.</p><ol><li>Mở TCD CAD, mở khung <strong>Trợ lý AI</strong> (phím F6).</li><li>Bấm biểu tượng bánh răng ở đầu khung để mở phần cài đặt của trợ lý.</li><li>Dán khoá API vào ô “Mã khoá Claude”. Khoá được mã hoá và chỉ lưu trên máy của bạn.</li><li>Chọn mô hình và đặt hạn mức chi mỗi tháng (xem mục 2 và mục 4).</li><li>Bấm “Lưu cài đặt”.</li></ol><p>Không chia sẻ khoá cho người khác. Nếu nghi khoá bị lộ, hãy xoá khoá đó ở tài khoản nhà cung cấp rồi tạo khoá mới.</p>
+<h2>2. Chọn mô hình AI</h2>
+<p>Mô hình quyết định chất lượng và chi phí. Bạn đổi được bất cứ lúc nào trong cài đặt của trợ lý.</p><div class="tablewrap"><table><thead><tr><th>Mô hình</th><th>Phù hợp với</th></tr></thead><tbody><tr><td>Opus</td><td>Giỏi nhất, hợp việc phức tạp hoặc nhiều bước. Chi phí cao nhất.</td></tr><tr><td>Sonnet</td><td>Nhanh và rẻ hơn. Hợp câu hỏi và việc vừa phải.</td></tr><tr><td>Haiku</td><td>Rẻ nhất. Hợp việc đơn giản, rõ ràng.</td></tr><tr><td>Tự động</td><td>Phần mềm dùng mô hình nhẹ cho câu hỏi và mô hình mạnh cho việc vẽ, sửa.</td></tr></tbody></table></div><p>Mô hình rẻ hơn có thể làm sai nhiều hơn ở việc phức tạp. Nếu kết quả chưa ổn, hãy thử mô hình mạnh hơn.</p>
+<h2>3. Viết yêu cầu</h2>
+<p>Gõ yêu cầu vào ô ở cuối khung rồi bấm Enter (Shift + Enter để xuống dòng). Nêu rõ <strong>kích thước, đơn vị, layer, vị trí</strong> nếu có. Chưa biết bắt đầu từ đâu thì bấm một gợi ý có sẵn.</p><div class="tablewrap"><table><thead><tr><th>Bạn gõ</th><th>Trợ lý làm</th></tr></thead><tbody><tr><td>Vẽ phòng 4 x 5 m, tường dày 110</td><td>Vẽ tường bao dày 110 quanh phòng 4000 x 5000 và đường sàn.</td></tr><tr><td>Thêm cửa đi rộng 900 ở tường dưới và cửa sổ rộng 1200 ở tường bên phải</td><td>Vẽ ô cửa đi và cửa sổ trên layer riêng, ghi mã cửa.</td></tr><tr><td>Ghi kích thước bao quanh phòng</td><td>Ghi kích thước tổng thể bốn cạnh.</td></tr><tr><td>Ghi tên phòng PHÒNG NGỦ vào giữa phòng, chữ cao 250</td><td>Thêm chữ tên phòng ở giữa với chiều cao đã nêu.</td></tr><tr><td>Vẽ giường 1800 x 2000 và tủ quần áo 1200 x 600 trong phòng</td><td>Vẽ hai món nội thất đúng kích thước, trên layer riêng.</td></tr><tr><td>Bản vẽ này có những gì?</td><td>Đọc bản vẽ đang mở và liệt kê layer, đối tượng, kích thước, block.</td></tr><tr><td>Đếm block theo loại</td><td>Đếm các block trong bản vẽ và báo số lượng từng loại.</td></tr></tbody></table></div><p><strong>Mẹo:</strong></p><ul><li>Chia việc lớn thành các bước nhỏ; mỗi bước kiểm tra xong rồi làm bước tiếp.</li><li>Mở một bản vẽ lạ? Hỏi “Bản vẽ này có những gì?” trước khi nhờ sửa.</li><li>Trợ lý đọc được tiếng Việt và tiếng Anh.</li></ul>
+<h2>4. Chi phí và hạn mức</h2>
+<ul><li><strong>Dự toán trước khi chạy:</strong> mỗi yêu cầu hiện một dòng khoảng chi phí và mô hình đang dùng.</li><li><strong>Hỏi lại khi tốn kém:</strong> nếu dự toán lớn so với hạn mức tháng, phần mềm hỏi bạn có chạy tiếp không; bạn bấm “Thực hiện” hoặc “Hủy”.</li><li><strong>So với thực tế:</strong> xong việc, phần mềm hiện chi phí thực tế và độ chênh so với dự toán.</li><li><strong>Hạn mức hằng tháng:</strong> bạn đặt số tiền tối đa mỗi tháng (mặc định 300.000 đồng). Đầu khung luôn hiện số đã dùng so với hạn mức.</li></ul><p>Số tiền hiển thị bằng đồng, quy đổi theo tỷ giá cài sẵn, chỉ để tham khảo. Số tiền thật theo hoá đơn của nhà cung cấp AI.</p>
+<h2>5. Hoàn tác và kiểm tra</h2>
+<p>Chưa đúng ý? Gõ <strong>hoàn tác</strong> hoặc bấm <strong>U</strong>. Trợ lý quay lại đúng bước vừa làm và báo phần còn lại; gõ tiếp nếu muốn lùi thêm. Bản vẽ vẫn có thể chỉnh tay bất cứ lúc nào.</p><p>Sau mỗi lần làm, hãy xem lại bản vẽ và lời trợ lý báo, nhất là kích thước và vị trí. Luôn giữ bản gốc và thử trên bản sao khi làm việc quan trọng.</p>
+<h2>6. Giới hạn cần biết</h2>
+<ul><li>AI có thể hiểu sai yêu cầu hoặc làm thiếu. Trợ lý là công cụ hỗ trợ, không thay người hành nghề.</li><li>Kết quả chỉ để tham khảo; hãy kiểm tra bản vẽ, kích thước, kết cấu và khối lượng trước khi thi công.</li><li>Nội dung bạn hỏi và thông tin về bản vẽ mà trợ lý cần để trả lời được gửi từ máy bạn tới nhà cung cấp AI bằng khoá của bạn, không qua máy chủ của chúng tôi. Đọc <a href="/privacy.html">Chính sách quyền riêng tư</a>.</li><li>Không dùng trợ lý với bản vẽ bạn không được phép gửi cho bên thứ ba.</li></ul>
+<h2>7. Gặp lỗi hoặc muốn góp ý</h2>
+<p>Bấm nút “Góp ý” ngay trong khung Trợ lý AI, hoặc dùng biểu mẫu ở mục <a href="/#contact">Liên hệ</a>. Cho chúng tôi biết bạn đã gõ gì và trợ lý trả lời ra sao.</p>
+</div></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Thông tin & pháp lý</h3>
+        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p>
+        <span data-needs="company.taxId" hidden>Mã số thuế: <span data-cfg="company.taxId"></span><br></span>
+        <span data-needs="company.address" hidden>Địa chỉ: <span data-cfg="company.address"></span><br></span>
+        <span data-needs="company.phone" hidden>Điện thoại: <a data-cfg-href="company.phone" data-cfg-kind="tel"></a><br></span>
+        <span data-needs="company.email" hidden>Email: <a data-cfg-href="company.email" data-cfg-kind="mail"></a></span></p>
+        <div class="moit-slot" data-moit></div>
+      </div>
+      <div>
+        <h3>Liên kết</h3>
+        <ul class="foot-links">
+          <li><a href="/terms.html">Điều khoản sử dụng</a></li>
+          <li><a href="/privacy.html">Quyền riêng tư</a></li>
+          <li><a href="/open-source.html">Thông báo mã nguồn mở</a></li>
+          <li><a href="/changelog.html">Nhật ký cập nhật</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal-note">AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. Claude là nhãn hiệu của Anthropic, PBC. TCD CAD không liên quan tới Autodesk hay Anthropic.</p>
+    <p class="small">© 2026 TCD CAD</p>
+  </div>
+</footer>
+<script src="/config.js?v=2"></script>
+<script src="/assets/js/main.js?v=2" defer></script>
+</body>
+</html>
