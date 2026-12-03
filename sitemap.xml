@@ -71,6 +71,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/chuyen-ma-chu"/>
   </url>
   <url>
+    <loc>https://tcdcad.com/install</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/install"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/install"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/install"/>
+  </url>
+  <url>
     <loc>https://tcdcad.com/ai</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/ai"/>
