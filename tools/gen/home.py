@@ -124,7 +124,7 @@ T = {
     dl_soon_h="Chưa có bản tải", dl_soon_t="Bộ cài đang được chuẩn bị. Để lại email, chúng tôi sẽ báo khi có bản tải.",
     faq_h="Hỏi đáp",
     faq=[
-        ("TCD CAD là gì?", "<p>TCD CAD là phần mềm vẽ 2D tích hợp trợ lý AI của Công ty Tân Cổ Điển (NEW ROMA). Phần mềm mở và lưu tệp .dwg, .dxf, và có thêm công cụ cho công việc bản vẽ xây dựng tại Việt Nam.</p>"),
+        ("TCD CAD là gì?", "<p>TCD CAD là phần mềm vẽ 2D tích hợp trợ lý AI của TCD software. Phần mềm mở và lưu tệp .dwg, .dxf, và có thêm công cụ cho công việc bản vẽ xây dựng tại Việt Nam.</p>"),
         ("Trợ lý AI làm được những gì?", "<p>Trợ lý nhận yêu cầu bằng tiếng Việt hoặc tiếng Anh và thực hiện bằng các lệnh CAD của phần mềm: vẽ, thêm cửa, ghi tên phòng và kích thước, tạo layer, đếm đối tượng, đọc và mô tả bản vẽ đang mở. Xem <a href=\"/ai.html\">hướng dẫn Trợ lý AI</a>.</p>"),
         ("Dùng trợ lý AI tốn bao nhiêu?", "<p>Tuỳ mô hình và độ dài yêu cầu. Trong thử nghiệm của chúng tôi, một yêu cầu vẽ đơn giản thường chỉ vài nghìn đồng. Phần mềm báo dự toán trước khi chạy, hỏi lại khi việc tốn kém, và bạn đặt hạn mức chi mỗi tháng (mặc định 300.000 đồng). Chi phí do nhà cung cấp AI tính vào tài khoản của bạn.</p>"),
         ("Trợ lý AI có bắt buộc không?", "<p>Không bắt buộc. Trợ lý không bị khoá tính năng; bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu. Không dùng trợ lý thì phần mềm vẫn vẽ, mở, lưu và in như một phần mềm CAD bình thường.</p>"),
@@ -221,7 +221,7 @@ T = {
     dl_soon_h="Download not available yet", dl_soon_t="The installer is being prepared. Leave your email and we will tell you when it is ready.",
     faq_h="FAQ",
     faq=[
-        ("What is TCD CAD?", "<p>TCD CAD is 2D drafting software with a built-in AI assistant, from Tan Co Dien Company (NEW ROMA). It opens and saves .dwg and .dxf files and adds tools for construction drawing work in Vietnam.</p>"),
+        ("What is TCD CAD?", "<p>TCD CAD is 2D drafting software with a built-in AI assistant, from TCD software. It opens and saves .dwg and .dxf files and adds tools for construction drawing work in Vietnam.</p>"),
         ("What can the AI assistant do?", "<p>It takes requests in Vietnamese or English and carries them out with the software's CAD commands: drawing, adding doors, room names and dimensions, creating layers, counting objects, and reading and describing the open drawing. See the <a href=\"/en/ai.html\">AI assistant guide</a>.</p>"),
         ("How much does the AI assistant cost to use?", "<p>It depends on the model and the length of the request. In our own tests a simple drawing request usually costs only a few thousand dong. The software shows an estimate before it runs, asks again for costly jobs, and you set a monthly spending limit (300,000 dong by default). The AI provider charges the cost to your own account.</p>"),
         ("Is the AI assistant required?", "<p>No. The assistant is not feature-locked; you enter your own Claude API key and use it as needed. Without it the software still draws, opens, saves and prints like ordinary CAD software.</p>"),

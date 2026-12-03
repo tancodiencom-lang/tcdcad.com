@@ -120,7 +120,7 @@ def footer(lang):
     <div class="foot-grid">
       <div>
         <h3>{u["legal_h"]}</h3>
-        <p><strong data-cfg="company.name">Công ty Tân Cổ Điển (NEW ROMA)</strong></p>
+        <p><strong data-cfg="company.name">TCD software</strong></p>
         <p>
         <span data-needs="company.taxId" hidden>{u["tax"]}: <span data-cfg="company.taxId"></span><br></span>
         <span data-needs="company.address" hidden>{u["addr"]}: <span data-cfg="company.address"></span><br></span>
