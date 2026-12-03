@@ -45,34 +45,62 @@ def feedback_form(lang):
 
 T = {
 "vi": dict(
-    title="TCD CAD – Phần mềm vẽ 2D mở và lưu tệp .dwg, .dxf",
-    desc="TCD CAD: phần mềm vẽ 2D mở và lưu tệp .dwg, .dxf. Khởi động nhanh, mở bản vẽ nặng mượt, bộ cài nhẹ, có công cụ riêng cho nghề xây dựng Việt Nam.",
-    eyebrow="Phần mềm vẽ 2D · Bản miễn phí",
-    h1="TCD CAD – phần mềm vẽ 2D cho người làm bản vẽ",
-    lead="Mở và lưu tệp <strong>.dwg</strong>, <strong>.dxf</strong>. Khởi động nhanh, mở bản vẽ nặng mượt, bộ cài nhẹ (dưới 100 MB), lệnh quen thuộc với người dùng CAD, cùng công cụ riêng cho nghề xây dựng Việt Nam.",
-    cta2="Xem tính năng", meta="Dành cho Windows · Có bản miễn phí",
-    art_alt="Hình minh hoạ một bản vẽ mặt bằng 2D",
-    why_h="Vì sao có TCD CAD",
-    why_lead="Phần lớn thời gian, người làm bản vẽ chỉ cần một số việc cơ bản làm cho thật tốt.",
+    title="TCD CAD – Phần mềm vẽ CAD tích hợp trợ lý AI, mở và lưu .dwg, .dxf",
+    desc="TCD CAD là phần mềm vẽ CAD 2D có trợ lý AI ngay trong khung vẽ: gõ yêu cầu bằng tiếng Việt, trợ lý vẽ, sửa và đọc bản vẽ. Chọn mô hình AI, xem dự toán chi phí trước khi chạy, hoàn tác bất cứ lúc nào. Mở và lưu tệp .dwg, .dxf.",
+    eyebrow="Phần mềm CAD tích hợp AI · Bản miễn phí",
+    h1="Vẽ CAD bằng cách nói chuyện với trợ lý AI",
+    lead="TCD CAD là phần mềm vẽ 2D có <strong>trợ lý AI ngay trong khung vẽ</strong>. Gõ yêu cầu bằng tiếng Việt, trợ lý gõ lệnh CAD thật để vẽ, sửa và đọc bản vẽ giúp bạn. Bạn chọn mô hình AI, xem dự toán chi phí trước khi chạy và hoàn tác bất cứ lúc nào. Vẫn mở và lưu <strong>.dwg</strong>, <strong>.dxf</strong>.",
+    cta2="Xem AI làm việc", meta="Dành cho Windows · Có bản miễn phí · Dùng khoá Claude của riêng bạn",
+    art="ai-hero-vi", art_alt="Trợ lý AI trong TCD CAD vừa vẽ xong một căn phòng theo yêu cầu bằng tiếng Việt",
+    ai_h="Trợ lý AI làm việc cùng bạn trong khung vẽ",
+    ai_lead="Không phải một cửa sổ chat rời rạc: trợ lý nằm cạnh bản vẽ, nhìn thấy bản vẽ đang mở và làm việc bằng chính các lệnh CAD của phần mềm.",
+    ai=[
+        ("→", "Nói là vẽ", "Gõ “Vẽ phòng 4 x 5 m, tường dày 110”. Trợ lý gõ từng lệnh CAD thật; bạn thấy bản vẽ hiện ra và từng lệnh trên khung lệnh."),
+        ("?", "Hiểu bản vẽ đang mở", "Hỏi “Bản vẽ này có những gì?”. Trợ lý đọc bản vẽ rồi trả lời: layer nào, bao nhiêu đối tượng, kích thước ngoài, có block hay không."),
+        ("+", "Thêm, sửa, ghi kích thước", "Nhờ thêm cửa đi và cửa sổ, ghi tên phòng, ghi kích thước bao quanh, tạo layer, đặt nội thất đúng kích thước. Nói tiếp để chỉnh."),
+        ("#", "Đếm và thống kê", "Nhờ đếm block theo loại hoặc đếm đối tượng trên một layer, khỏi đếm tay."),
+        ("⇄", "Chọn mô hình AI", "Opus giỏi nhất, Sonnet nhanh và rẻ hơn, Haiku rẻ nhất, hoặc Tự động: mô hình nhẹ cho câu hỏi, mô hình mạnh cho việc vẽ và sửa."),
+        ("đ", "Dự toán trước khi chạy", "Mỗi yêu cầu có dòng dự toán chi phí. Việc tốn kém thì phần mềm hỏi lại bạn trước khi chạy. Xong có so dự toán với thực tế."),
+        ("▮", "Hạn mức hằng tháng", "Đặt số tiền tối đa mỗi tháng. Đầu khung luôn hiện số đã dùng so với hạn mức."),
+        ("↶", "Hoàn tác bằng lời", "Chưa đúng ý? Gõ “hoàn tác” hoặc bấm U. Trợ lý quay lại đúng bước vừa làm và báo phần còn lại."),
+    ],
+    ai_note="Trợ lý là công cụ hỗ trợ và có thể hiểu sai yêu cầu. Hãy kiểm tra bản vẽ sau mỗi lần làm, nhất là kích thước và vị trí; luôn giữ bản gốc.",
+    ai_more="Xem hướng dẫn Trợ lý AI chi tiết",
+    how_h="Cách làm việc: ba bước",
+    how=[
+        ("1", "Gõ yêu cầu", "Nêu việc cần làm bằng lời thường, kèm kích thước, layer, vị trí nếu có. Chưa biết bắt đầu từ đâu thì bấm gợi ý có sẵn."),
+        ("2", "Xem dự toán", "Phần mềm báo khoảng chi phí và mô hình đang dùng. Việc lớn thì hỏi bạn có chạy tiếp không."),
+        ("3", "Kiểm tra, chỉnh hoặc hoàn tác", "Xem bản vẽ và câu trả lời của trợ lý. Nói tiếp để chỉnh, hoặc hoàn tác."),
+    ],
+    d_h="Xem trợ lý AI làm việc", d_lead="Ảnh chụp thật từ phần mềm.",
+    d_video="Phát video: trợ lý AI trong TCD CAD", d_video_cap="Video: trợ lý AI trong TCD CAD.",
+    shots=[
+        ("dutoan", "Dự toán chi phí hiện ngay khi gửi yêu cầu, kèm mô hình được chọn.", "Khung Trợ lý AI đang xử lý yêu cầu vẽ phòng, hiện dòng dự toán chi phí"),
+        ("mohinh", "Chọn mô hình AI và hạn mức hằng tháng trong phần cài đặt của trợ lý.", "Danh sách chọn mô hình AI trong cài đặt của trợ lý"),
+        ("traloi", "Hỏi về bản vẽ và nhận câu trả lời ngay trong khung bên cạnh.", "Trợ lý AI trả lời câu hỏi về nội dung bản vẽ đang mở"),
+        ("hoantac", "Hoàn tác bằng lời: trợ lý quay lại đúng bước vừa làm.", "Trợ lý AI hoàn tác bước vừa làm theo yêu cầu bằng lời"),
+    ],
+    why_h="Vì sao chọn TCD CAD",
+    why_lead="AI hữu ích khi bạn kiểm soát được nó.",
     why=[
-        ("◔", "Dùng không nhiều, sao phải trả nhiều", "Nhiều người chỉ cần mở, vẽ, sửa và in bản vẽ 2D mỗi ngày, nhưng phải bỏ nhiều tiền cho cả bộ tính năng đồ sộ mà không bao giờ dùng hết. TCD CAD tập trung vào đúng những việc đó: gọn, nhanh, có bản miễn phí để bắt đầu."),
-        ("✔", "Miễn phí cũng phải ổn định", "Phần mềm vẽ là công cụ làm việc hằng ngày; treo máy hay mất tệp là mất giờ công. TCD CAD có kiểm thử tự động, nhật ký cập nhật công khai có ngày, và đội ngũ công ty đứng sau hỗ trợ trực tiếp."),
-        ("AI", "Trợ lý AI tiết kiệm thời gian", "Hỏi bằng tiếng Việt và nhờ làm những việc lặp lại ngay trong phần mềm, bớt thao tác tay."),
+        ("AI", "AI trong tầm kiểm soát của bạn", "Bạn chọn mô hình, thấy dự toán trước khi chạy, đặt hạn mức tháng và hoàn tác được. Dùng khoá API Claude của chính bạn; trợ lý không bị khoá tính năng."),
+        ("DWG", "Vẫn là phần mềm CAD thật", "Mở và lưu .dwg, .dxf, xuất PDF, gõ lệnh quen thuộc. Trợ lý chỉ là một cách làm việc thêm; bạn vẫn vẽ bằng tay bất cứ lúc nào."),
+        ("✔", "Miễn phí cũng phải ổn định", "Phần mềm vẽ là công cụ làm việc hằng ngày; treo máy hay mất tệp là mất giờ công. TCD CAD có kiểm thử tự động, nhật ký cập nhật công khai có ngày, và đội ngũ công ty đứng sau hỗ trợ."),
     ],
     who_h="Dành cho ai", who_lead="Bất kỳ ai làm việc hằng ngày với bản vẽ 2D.",
     who=[
-        ("▦", "Kiến trúc sư, thiết kế", "Vẽ và chỉnh mặt bằng, mặt đứng, mặt cắt; in ra nhiều tờ theo đúng khung tên."),
-        ("✚", "Kỹ sư kết cấu, cơ điện", "Mở bản vẽ do bên khác gửi, xem, chỉnh sửa và lưu lại thành tệp .dwg, .dxf."),
-        ("▣", "Thiết kế nội thất", "Làm việc nhanh trên bản vẽ nhiều lớp, nhiều block, rồi xuất PDF gửi khách."),
-        ("Σ", "Nhà thầu, đội thi công", "Mở bản vẽ nhận từ thiết kế, xem, chỉnh nhanh và in ra nhiều tờ cho công trường."),
+        ("▦", "Kiến trúc sư, thiết kế", "Dựng nhanh mặt bằng, thêm cửa, ghi kích thước bằng lời; in ra nhiều tờ theo đúng khung tên."),
+        ("✚", "Kỹ sư kết cấu, cơ điện", "Mở bản vẽ do bên khác gửi, hỏi trợ lý bản vẽ có gì, chỉnh sửa và lưu lại thành tệp .dwg, .dxf."),
+        ("▣", "Thiết kế nội thất", "Đặt nội thất đúng kích thước, làm việc nhanh trên bản vẽ nhiều lớp, rồi xuất PDF gửi khách."),
+        ("Σ", "Nhà thầu, đội thi công", "Mở bản vẽ nhận từ thiết kế, đếm nhanh, chỉnh nhanh và in ra nhiều tờ cho công trường."),
     ],
     steps_h="Bắt đầu trong 3 bước",
     steps=[
         ("1", "Tải bộ cài", "Bấm “Tải bản miễn phí” ở mục Tải về."),
-        ("2", "Cài đặt", "Chạy bộ cài (dưới 100 MB) và làm theo các bước trên màn hình."),
-        ("3", "Mở bản vẽ", "Mở tệp .dwg hoặc .dxf của bạn, chỉnh sửa và lưu lại. Gõ lệnh theo thói quen của người dùng CAD."),
+        ("2", "Cài đặt và nhập khoá Claude", "Chạy bộ cài (dưới 100 MB). Mở Trợ lý AI, dán khoá API Claude của bạn, chọn mô hình, đặt hạn mức."),
+        ("3", "Vẽ hoặc hỏi", "Gõ yêu cầu cho trợ lý, hoặc mở tệp .dwg, .dxf của bạn và làm việc như thường."),
     ],
-    f_h="Tính năng", f_lead="Những điều bạn dùng hằng ngày, làm gọn và nhanh.",
+    f_h="Nền tảng CAD", f_lead="Những điều bạn dùng hằng ngày, làm gọn và nhanh.",
     f_core="Nền tảng vẽ",
     core=[
         ("DWG", "Mở và lưu .dwg, .dxf", "Làm việc trực tiếp với tệp bản vẽ bạn đang có, không cần chuyển đổi trung gian."),
@@ -87,63 +115,89 @@ T = {
     vn=[
         ("🖨", "In hàng loạt theo khung tên", "Bản vẽ có nhiều khung tên? Gõ lệnh INKHUNG để in hoặc xuất PDF cả loạt một lần, một tệp cho cả bộ hoặc mỗi tờ một tệp."),
         ("Aa", "Chuyển mã chữ TCVN3/VNI sang Unicode", "Bản vẽ cũ hiện chữ tiếng Việt thành ký tự lạ? Chuyển sang Unicode để đọc, tìm kiếm và in đúng."),
-        ("AI", "Trợ lý AI tiết kiệm thời gian", "Hỏi bằng tiếng Việt và nhờ làm những việc lặp lại ngay trong phần mềm, bớt thao tác tay. Không bị khoá tính năng: bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu."),
     ],
     priv_h="Bản vẽ của bạn ở trên máy của bạn",
-    priv_t="Bản vẽ được xử lý ngay trên máy tính của bạn. Chúng tôi không tải bản vẽ lên máy chủ. Chỉ khi chính bạn bấm gửi góp ý hoặc báo lỗi thì mới có dữ liệu được gửi đi, và chỉ để sửa lỗi. Website không dùng cookie theo dõi. Chi tiết trong <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.",
-    d_h="Xem phần mềm làm việc", d_lead="Video và ảnh chụp màn hình thật sẽ được cập nhật tại đây.",
-    d_video="[Chỗ đặt video demo]", d_video_cap="Video giới thiệu TCD CAD (sẽ cập nhật).",
-    d_shot="[Chỗ đặt ảnh chụp phần mềm]", d_shot_cap="Ảnh chụp màn hình (sẽ cập nhật).",
-    dl_h="Tải TCD CAD", dl_lead="Bản miễn phí cho Windows.",
+    priv_t="Bản vẽ được xử lý ngay trên máy tính của bạn và chúng tôi không tải bản vẽ lên máy chủ. Khi bạn dùng trợ lý AI, nội dung bạn hỏi và thông tin về bản vẽ mà trợ lý cần để trả lời được gửi trực tiếp từ máy bạn tới nhà cung cấp AI bằng khoá của bạn, không qua máy chủ của chúng tôi. Website không dùng cookie theo dõi. Chi tiết trong <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.",
+    dl_h="Tải TCD CAD", dl_lead="Bản miễn phí cho Windows, đã có sẵn trợ lý AI.",
     dl_btn="Tải bản miễn phí", dl_ver="Phiên bản", dl_date="Ngày phát hành", dl_size="Dung lượng",
     dl_terms="Khi tải và dùng, bạn đồng ý với <a href=\"/terms.html\">Điều khoản sử dụng</a>.",
     dl_soon_h="Chưa có bản tải", dl_soon_t="Bộ cài đang được chuẩn bị. Để lại email, chúng tôi sẽ báo khi có bản tải.",
     faq_h="Hỏi đáp",
     faq=[
-        ("TCD CAD là gì?", "<p>TCD CAD là phần mềm vẽ 2D của Công ty Tân Cổ Điển (NEW ROMA), mở và lưu tệp .dwg, .dxf, có thêm công cụ cho công việc bản vẽ xây dựng tại Việt Nam.</p>"),
+        ("TCD CAD là gì?", "<p>TCD CAD là phần mềm vẽ 2D tích hợp trợ lý AI của Công ty Tân Cổ Điển (NEW ROMA). Phần mềm mở và lưu tệp .dwg, .dxf, và có thêm công cụ cho công việc bản vẽ xây dựng tại Việt Nam.</p>"),
+        ("Trợ lý AI làm được những gì?", "<p>Trợ lý nhận yêu cầu bằng tiếng Việt hoặc tiếng Anh và thực hiện bằng các lệnh CAD của phần mềm: vẽ, thêm cửa, ghi tên phòng và kích thước, tạo layer, đếm đối tượng, đọc và mô tả bản vẽ đang mở. Xem <a href=\"/ai.html\">hướng dẫn Trợ lý AI</a>.</p>"),
+        ("Dùng trợ lý AI tốn bao nhiêu?", "<p>Tuỳ mô hình và độ dài yêu cầu. Trong thử nghiệm của chúng tôi, một yêu cầu vẽ đơn giản thường chỉ vài nghìn đồng. Phần mềm báo dự toán trước khi chạy, hỏi lại khi việc tốn kém, và bạn đặt hạn mức chi mỗi tháng (mặc định 300.000 đồng). Chi phí do nhà cung cấp AI tính vào tài khoản của bạn.</p>"),
+        ("Trợ lý AI có bắt buộc không?", "<p>Không bắt buộc. Trợ lý không bị khoá tính năng; bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu. Không dùng trợ lý thì phần mềm vẫn vẽ, mở, lưu và in như một phần mềm CAD bình thường.</p>"),
         ("TCD CAD mở và lưu được những phiên bản tệp nào?", "<p>Mở DWG các đời từ R14 đến 2018, mở và lưu DXF, xuất PDF. Xem bảng chi tiết ở trang <a href=\"/guide.html\">Hướng dẫn</a>.</p>"),
         ("TCD CAD chạy trên hệ điều hành nào?", "<p>Hiện có bản cho Windows.</p>"),
-        ("Bản miễn phí có tốn tiền không?", '<p>Không. Bản miễn phí tải và dùng không cần thanh toán. Quy định của bản miễn phí nằm trong <a href="/terms.html">Điều khoản sử dụng</a> và có thể thay đổi, chúng tôi sẽ báo trước.</p>'),
-        ("Bản vẽ của tôi có bị tải lên máy chủ không?", '<p>Không. Bản vẽ được xử lý ngay trên máy của bạn. Chỉ khi bạn tự bấm gửi góp ý/báo lỗi thì mới có dữ liệu được gửi đi. Chi tiết ở <a href="/privacy.html">Quyền riêng tư</a>.</p>'),
-        ("Trợ lý AI có bắt buộc không, có tốn phí không?", "<p>Không bắt buộc. Trợ lý không bị khoá tính năng; bạn nhập khoá API Claude của chính mình và dùng theo nhu cầu. Chi phí dùng khoá do nhà cung cấp AI tính theo tài khoản của bạn. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI, không qua máy chủ của chúng tôi.</p>"),
+        ("Bản miễn phí có tốn tiền không?", '<p>Không. Bản miễn phí tải và dùng không cần thanh toán (riêng chi phí dùng trợ lý AI do nhà cung cấp AI tính theo khoá của bạn). Quy định của bản miễn phí nằm trong <a href="/terms.html">Điều khoản sử dụng</a> và có thể thay đổi, chúng tôi sẽ báo trước.</p>'),
+        ("Bản vẽ của tôi có bị tải lên máy chủ không?", '<p>Không tải lên máy chủ của chúng tôi. Khi dùng trợ lý AI, nội dung bạn hỏi và thông tin về bản vẽ mà trợ lý cần để trả lời được gửi từ máy bạn tới nhà cung cấp AI. Chi tiết ở <a href="/privacy.html">Quyền riêng tư</a>.</p>'),
         ("Tôi có cần mã kích hoạt (key) không?", "<p>Không cần để bắt đầu; tải về là dùng được ngay. Bản miễn phí có giới hạn in/xuất PDF; khi đạt giới hạn, phần mềm sẽ hỏi mã kích hoạt để tiếp tục. Chi tiết trong <a href=\"/terms.html\">Điều khoản sử dụng</a>.</p>"),
-        ("Tôi có thể tin hoàn toàn vào kết quả phần mềm tạo ra không?", "<p>TCD CAD là công cụ hỗ trợ. Người hành nghề cần tự kiểm tra bản vẽ, kích thước, kết cấu và khối lượng trước khi thi công.</p>"),
+        ("Tôi có thể tin hoàn toàn vào kết quả phần mềm tạo ra không?", "<p>Không. TCD CAD và trợ lý AI là công cụ hỗ trợ, AI có thể hiểu sai yêu cầu. Người hành nghề cần tự kiểm tra bản vẽ, kích thước, kết cấu và khối lượng trước khi thi công.</p>"),
         ("Làm sao biết tệp tải về đúng bản gốc?", '<p>So mã SHA-256 của tệp bạn đã tải với mã ghi trong <a href="/guide.html">Hướng dẫn</a>, mục 2.</p>'),
         ("Tôi xem phiên bản mới và thay đổi ở đâu?", '<p>Phiên bản mới và nội dung thay đổi được đăng ở <a href="/changelog.html">Nhật ký cập nhật</a>, kèm ngày phát hành.</p>'),
         ("Gặp lỗi hoặc muốn góp ý thì làm thế nào?", "<p>Liên hệ qua email hoặc Zalo ở mục Liên hệ. Mô tả việc bạn đang làm và lỗi gặp phải. Chỉ gửi bản vẽ khi bạn muốn và đồng ý.</p>"),
-        ("TCD CAD có liên quan tới Autodesk không?", "<p>Không. AutoCAD và DWG là nhãn hiệu của Autodesk, Inc.</p>"),
+        ("TCD CAD có liên quan tới Autodesk hay Anthropic không?", "<p>Không. AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. Claude là nhãn hiệu của Anthropic, PBC.</p>"),
     ],
     c_h="Góp ý và liên hệ", c_lead="Phần mềm đang ở giai đoạn thử nghiệm, phản hồi của bạn rất quan trọng. Gửi góp ý hoặc báo lỗi cho chúng tôi:",
 ),
 "en": dict(
-    title="TCD CAD – 2D drafting software that opens and saves .dwg and .dxf files",
-    desc="TCD CAD: 2D drafting software that opens and saves .dwg and .dxf files. Fast start-up, smooth with heavy drawings, small installer, with tools for Vietnamese construction work.",
-    eyebrow="2D drafting software · Free edition",
-    h1="TCD CAD – 2D drafting software for drawing professionals",
-    lead="Open and save <strong>.dwg</strong> and <strong>.dxf</strong> files. Fast start-up, smooth with heavy drawings, a small installer (under 100 MB), familiar commands for CAD users, plus tools made for Vietnamese construction work.",
-    cta2="See features", meta="For Windows · Free edition available",
-    art_alt="Illustration of a 2D floor plan drawing",
+    title="TCD CAD – CAD software with a built-in AI assistant, opens and saves .dwg and .dxf",
+    desc="TCD CAD is 2D CAD software with an AI assistant inside the drawing window: type a request in plain language and it draws, edits and reads your drawing. Choose the AI model, see a cost estimate before it runs, undo any time. Opens and saves .dwg and .dxf.",
+    eyebrow="CAD software with built-in AI · Free edition",
+    h1="Draw CAD by talking to an AI assistant",
+    lead="TCD CAD is 2D drafting software with an <strong>AI assistant inside the drawing window</strong>. Type a request in plain language and the assistant runs real CAD commands to draw, edit and read your drawing. You choose the AI model, see a cost estimate before it runs, and can undo at any time. It still opens and saves <strong>.dwg</strong> and <strong>.dxf</strong>.",
+    cta2="See the AI at work", meta="For Windows · Free edition available · Uses your own Claude key",
+    art="ai-hero-en", art_alt="The AI assistant in TCD CAD after drawing and dimensioning a room from a plain-language request",
+    ai_h="An AI assistant that works with you in the drawing window",
+    ai_lead="Not a separate chat window: the assistant sits next to your drawing, sees the drawing you have open and works through the software's own CAD commands.",
+    ai=[
+        ("→", "Say it, get it drawn", "Type “Draw a 4 x 5 m room with 110 mm walls”. The assistant types real CAD commands; you watch the drawing appear and every command on the command line."),
+        ("?", "Understands the open drawing", "Ask “What is in this drawing?”. The assistant reads it and answers: which layers, how many objects, overall size, whether there are blocks."),
+        ("+", "Add, edit, dimension", "Ask for doors and windows, room names, overall dimensions, new layers, furniture at exact sizes. Keep talking to refine."),
+        ("#", "Count and summarise", "Ask it to count blocks by type or objects on a layer instead of counting by hand."),
+        ("⇄", "Choose the AI model", "Opus is the most capable, Sonnet faster and cheaper, Haiku cheapest, or Automatic: a light model for questions, a strong one for drawing and editing."),
+        ("đ", "Estimate before it runs", "Every request shows an estimated cost. For a costly job the software asks you to confirm first. Afterwards it compares the estimate with the actual cost."),
+        ("▮", "Monthly limit", "Set the most you want to spend each month. The top of the panel always shows what you have used against the limit."),
+        ("↶", "Undo by voice", "Not what you wanted? Type “undo” or press U. The assistant goes back exactly one step and tells you what is left."),
+    ],
+    ai_note="The assistant is a support tool and can misread a request. Check the drawing after each job, especially dimensions and positions, and always keep the original.",
+    ai_more="Read the detailed AI assistant guide",
+    how_h="How it works: three steps",
+    how=[
+        ("1", "Type a request", "Say what you need in plain language, with sizes, layers and positions if you have them. Not sure where to start? Press one of the built-in suggestions."),
+        ("2", "See the estimate", "The software shows the approximate cost and the model in use. For a big job it asks whether to go ahead."),
+        ("3", "Check, refine or undo", "Look at the drawing and the assistant's answer. Keep talking to refine it, or undo."),
+    ],
+    d_h="See the AI assistant at work", d_lead="Real screenshots from the software.",
+    d_video="Play video: the AI assistant in TCD CAD", d_video_cap="Video: the AI assistant in TCD CAD.",
+    shots=[
+        ("dutoan", "The cost estimate appears as soon as you send a request, with the model in use.", "The AI Assistant panel working on a room request and showing a cost estimate"),
+        ("mohinh", "Choose the AI model and the monthly limit in the assistant settings.", "The model drop-down in the assistant settings"),
+        ("traloi", "Ask about the drawing and get the answer in the panel beside it.", "The AI assistant describing what it added to the open drawing"),
+        ("hoantac", "Undo by voice: the assistant goes back exactly one step.", "The AI assistant undoing the last step on request"),
+    ],
     why_h="Why TCD CAD",
-    why_lead="Most of the time, drawing professionals need a handful of basic jobs done really well.",
+    why_lead="AI is useful when you stay in control of it.",
     why=[
-        ("◔", "You use little, so why pay a lot", "Many people only need to open, draw, edit and print 2D drawings every day, yet pay a lot for a huge feature set they never fully use. TCD CAD focuses on exactly those jobs: lean, fast, with a free edition to start."),
-        ("✔", "Free should still be stable", "Drawing software is a daily work tool; a freeze or lost file costs working hours. TCD CAD has automated testing, a public dated changelog, and a company behind it offering direct support."),
-        ("AI", "An AI assistant that saves time", "Ask in plain language and hand off repetitive tasks inside the software, with fewer manual steps."),
+        ("AI", "AI under your control", "You choose the model, see the estimate before it runs, set a monthly limit and can undo. It uses your own Claude API key; the assistant is not feature-locked."),
+        ("DWG", "Still real CAD software", "Open and save .dwg and .dxf, export PDF, type familiar commands. The assistant is one more way to work; you can still draw by hand at any moment."),
+        ("✔", "Free should still be stable", "Drawing software is a daily work tool; a freeze or lost file costs working hours. TCD CAD has automated testing, a public dated changelog, and a company behind it offering support."),
     ],
     who_h="Who it is for", who_lead="Anyone who works with 2D drawings every day.",
     who=[
-        ("▦", "Architects and designers", "Draw and edit plans, elevations and sections; print many sheets with the right title blocks."),
-        ("✚", "Structural and MEP engineers", "Open drawings sent by others, review, edit and save them as .dwg or .dxf files."),
-        ("▣", "Interior designers", "Work quickly on drawings with many layers and blocks, then export PDFs for clients."),
-        ("Σ", "Contractors and site teams", "Open drawings received from designers, review, adjust quickly and print many sheets for the site."),
+        ("▦", "Architects and designers", "Block out plans quickly, add doors and dimensions by voice; print many sheets with the right title blocks."),
+        ("✚", "Structural and MEP engineers", "Open drawings sent by others, ask the assistant what is in them, edit and save as .dwg or .dxf."),
+        ("▣", "Interior designers", "Place furniture at exact sizes, work fast on drawings with many layers, then export PDFs for clients."),
+        ("Σ", "Contractors and site teams", "Open drawings received from designers, count quickly, adjust quickly and print many sheets for the site."),
     ],
     steps_h="Get started in 3 steps",
     steps=[
         ("1", "Download the installer", "Press “Download free version” in the Download section."),
-        ("2", "Install", "Run the installer (under 100 MB) and follow the on-screen steps."),
-        ("3", "Open a drawing", "Open your .dwg or .dxf file, edit and save. Type commands the way CAD users are used to."),
+        ("2", "Install and enter your Claude key", "Run the installer (under 100 MB). Open the AI Assistant, paste your Claude API key, choose a model and set a limit."),
+        ("3", "Draw or ask", "Type a request to the assistant, or open your .dwg or .dxf file and work as usual."),
     ],
-    f_h="Features", f_lead="What you use every day, made lean and fast.",
+    f_h="The CAD foundation", f_lead="What you use every day, made lean and fast.",
     f_core="Drafting core",
     core=[
         ("DWG", "Open and save .dwg, .dxf", "Work directly with the drawing files you already have, with no intermediate conversion."),
@@ -151,38 +205,36 @@ T = {
         ("▤", "Heavy drawings stay smooth", "Zoom and pan large drawings comfortably."),
         ("↓", "Small installer", "Under 100 MB, quick to download and install on office PCs."),
         ("⌨", "Familiar commands", "Type commands the way CAD users are used to; less relearning."),
-        ("VI", "Vietnamese interface", "Interface and guides in Vietnamese, made for drafting work in Vietnam."),
+        ("VI", "Vietnamese interface", "Interface and guides in Vietnamese, plus English, made for drafting work in Vietnam."),
     ],
     f_vn="Tools for Vietnamese construction work",
     f_vn_lead="Tasks repeated every day in design offices and on site, packaged so you do them once.",
     vn=[
         ("🖨", "Batch printing by title block", "A drawing with many title blocks? Type INKHUNG to print or export PDF in one go: one file for the whole set or one per sheet."),
         ("Aa", "TCVN3/VNI to Unicode text conversion", "Old drawings showing strange characters instead of Vietnamese text? Convert to Unicode to read, search and print correctly."),
-        ("AI", "AI assistant that saves time", "Ask in plain language and hand off repetitive tasks inside the software, with fewer manual steps. Not feature-locked: enter your own Claude API key and use it as much as you need."),
     ],
     priv_h="Your drawings stay on your computer",
-    priv_t="Drawings are processed on your own computer. We do not upload drawings to a server. Data is sent only if you press the feedback or bug-report button yourself, and only to fix bugs. This website uses no tracking cookies. Details in the <a href=\"/en/privacy.html\">Privacy Policy</a>.",
-    d_h="See it at work", d_lead="Real video and screenshots will be added here.",
-    d_video="[Demo video placeholder]", d_video_cap="TCD CAD intro video (coming).",
-    d_shot="[Screenshot placeholder]", d_shot_cap="Screenshot (coming).",
-    dl_h="Download TCD CAD", dl_lead="Free edition for Windows.",
+    priv_t="Drawings are processed on your own computer and we do not upload them to a server. When you use the AI assistant, what you ask and the information about the drawing that the assistant needs to answer go directly from your computer to the AI provider using your own key, not through our servers. This website uses no tracking cookies. Details in the <a href=\"/en/privacy.html\">Privacy Policy</a>.",
+    dl_h="Download TCD CAD", dl_lead="Free edition for Windows, with the AI assistant included.",
     dl_btn="Download free version", dl_ver="Version", dl_date="Release date", dl_size="Size",
     dl_terms="By downloading and using it you agree to the <a href=\"/en/terms.html\">Terms of Use</a>.",
     dl_soon_h="Download not available yet", dl_soon_t="The installer is being prepared. Leave your email and we will tell you when it is ready.",
     faq_h="FAQ",
     faq=[
-        ("What is TCD CAD?", "<p>TCD CAD is 2D drafting software from Tan Co Dien Company (NEW ROMA). It opens and saves .dwg and .dxf files and adds tools for construction drawing work in Vietnam.</p>"),
+        ("What is TCD CAD?", "<p>TCD CAD is 2D drafting software with a built-in AI assistant, from Tan Co Dien Company (NEW ROMA). It opens and saves .dwg and .dxf files and adds tools for construction drawing work in Vietnam.</p>"),
+        ("What can the AI assistant do?", "<p>It takes requests in Vietnamese or English and carries them out with the software's CAD commands: drawing, adding doors, room names and dimensions, creating layers, counting objects, and reading and describing the open drawing. See the <a href=\"/en/ai.html\">AI assistant guide</a>.</p>"),
+        ("How much does the AI assistant cost to use?", "<p>It depends on the model and the length of the request. In our own tests a simple drawing request usually costs only a few thousand dong. The software shows an estimate before it runs, asks again for costly jobs, and you set a monthly spending limit (300,000 dong by default). The AI provider charges the cost to your own account.</p>"),
+        ("Is the AI assistant required?", "<p>No. The assistant is not feature-locked; you enter your own Claude API key and use it as needed. Without it the software still draws, opens, saves and prints like ordinary CAD software.</p>"),
         ("Which file versions can TCD CAD open and save?", "<p>It opens DWG generations R14 to 2018, opens and saves DXF, and exports PDF. See the detailed table in the <a href=\"/en/guide.html\">Guide</a>.</p>"),
         ("Which operating system does it run on?", "<p>There is a Windows version.</p>"),
-        ("Does the free edition cost anything?", '<p>No. The free edition can be downloaded and used without payment. Its rules are in the <a href="/en/terms.html">Terms of Use</a> and may change with advance notice.</p>'),
-        ("Are my drawings uploaded to a server?", '<p>No. Drawings are processed on your own computer. Data is sent only if you press the feedback/bug-report button yourself. See <a href="/en/privacy.html">Privacy</a>.</p>'),
-        ("Is the AI assistant required, and does it cost anything?", "<p>It is not required. The assistant is not feature-locked; you enter your own Claude API key and use it as needed. The cost of using the key is charged by the AI provider to your own account. What you ask goes from your computer to the AI provider, not through our servers.</p>"),
+        ("Does the free edition cost anything?", '<p>No. The free edition can be downloaded and used without payment (only the cost of using the AI assistant is charged by the AI provider to your key). Its rules are in the <a href="/en/terms.html">Terms of Use</a> and may change with advance notice.</p>'),
+        ("Are my drawings uploaded to a server?", '<p>Not to our servers. When you use the AI assistant, what you ask and the information about the drawing that the assistant needs to answer go from your computer to the AI provider. See <a href="/en/privacy.html">Privacy</a>.</p>'),
         ("Do I need an activation code (key)?", "<p>Not to get started; download and use it right away. The free edition has a print/PDF export limit; when you reach it, the software asks for an activation code to continue. Details in the <a href=\"/en/terms.html\">Terms of Use</a>.</p>"),
-        ("Can I fully rely on the results the software produces?", "<p>TCD CAD is a support tool. Professionals must check drawings, dimensions, structure and quantities themselves before construction.</p>"),
+        ("Can I fully rely on the results the software produces?", "<p>No. TCD CAD and the AI assistant are support tools, and the AI can misread a request. Professionals must check drawings, dimensions, structure and quantities themselves before construction.</p>"),
         ("How do I know the download is genuine?", '<p>Compare the SHA-256 hash of the file you downloaded with the hash given in the <a href="/en/guide.html">Guide</a>, step 2.</p>'),
         ("Where do I see new versions and changes?", '<p>New versions and their changes are posted in the <a href="/en/changelog.html">Changelog</a> with release dates.</p>'),
         ("What if I hit a bug or want to give feedback?", "<p>Contact us by email or Zalo in the Contact section. Describe what you were doing and the problem. Send a drawing only if you want to and agree.</p>"),
-        ("Is TCD CAD affiliated with Autodesk?", "<p>No. AutoCAD and DWG are trademarks of Autodesk, Inc.</p>"),
+        ("Is TCD CAD affiliated with Autodesk or Anthropic?", "<p>No. AutoCAD and DWG are trademarks of Autodesk, Inc. Claude is a trademark of Anthropic, PBC.</p>"),
     ],
     c_h="Feedback and contact", c_lead="The software is in a testing phase and your feedback matters. Send us feedback or a bug report:",
 ),
@@ -193,14 +245,33 @@ def card(ic, t, d):
     return f'<div class="card"><div class="ico" aria-hidden="true">{ic}</div><h3>{t}</h3><p>{d}</p></div>'
 
 
+def steps_html(items):
+    return "".join(f'<li class="step"><span class="num" aria-hidden="true">{n}</span><div><h3>{h}</h3><p>{d}</p></div></li>' for n, h, d in items)
+
+
+def shots_html(lang, t):
+    out = ""
+    for k, cap, alt in t["shots"]:
+        out += (f'<figure class="shot"><img src="/assets/img/ai-{k}-{lang}.webp" width="1400" height="846" loading="lazy" decoding="async" alt="{esc(alt)}">'
+                f'<figcaption>{cap}</figcaption></figure>')
+    return out
+
+
+def video_html(lang, t):
+    return (f'<figure class="vid" data-video hidden><div class="vbox"><button type="button" data-title="{esc(t["d_video"])}">'
+            f'<img src="/assets/img/ai-dutoan-{lang}.webp" width="1400" height="846" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span>'
+            f'<span class="sr">{t["d_video"]}</span></button></div><figcaption>{t["d_video_cap"]}</figcaption></figure>')
+
+
 def home(lang):
     t = T[lang]
+    ai = "".join(card(*c) for c in t["ai"])
     core = "".join(card(*c) for c in t["core"])
     vn = "".join(card(*c) for c in t["vn"])
     who = "".join(card(*c) for c in t["who"])
     why = "".join(card(*c) for c in t["why"])
-    steps = "".join(f'<li class="step"><span class="num" aria-hidden="true">{n}</span><div><h3>{h}</h3><p>{d}</p></div></li>' for n, h, d in t["steps"])
     faq = "".join(f"<details><summary>{q}</summary><div class=\"ans\">{a}</div></details>" for q, a in t["faq"])
+    ai_url = url(lang, "ai.html")
     body = f"""<section class="hero">
   <div class="wrap">
     <div>
@@ -209,32 +280,55 @@ def home(lang):
       <p class="lead">{t['lead']}</p>
       <div class="hero-actions">
         <a class="btn btn-accent" href="#download" data-download>{t['dl_btn']}</a>
-        <a class="btn btn-ghost" href="#features">{t['cta2']}</a>
+        <a class="btn btn-ghost" href="#ai">{t['cta2']}</a>
       </div>
       <p class="hero-meta">{t['meta']}</p>
     </div>
-    <div class="hero-art"><img src="/assets/img/hero.svg" width="640" height="440" alt="{esc(t['art_alt'])}" fetchpriority="high"></div>
+    <div class="hero-art"><img src="/assets/img/{t['art']}.webp" width="1400" height="879" alt="{esc(t['art_alt'])}" fetchpriority="high"></div>
   </div>
 </section>
 
-<section id="why">
+<section id="ai">
+  <div class="wrap">
+    <div class="section-head"><h2>{t['ai_h']}</h2><p class="lead">{t['ai_lead']}</p></div>
+    <div class="grid c4">{ai}</div>
+    <p class="muted ai-note">{t['ai_note']} <a href="{ai_url}">{t['ai_more']}</a></p>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="section-head"><h2>{t['how_h']}</h2></div>
+    <ol class="steps">{steps_html(t['how'])}</ol>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="section-head"><h2>{t['d_h']}</h2><p class="lead">{t['d_lead']}</p></div>
+    {video_html(lang, t)}
+    <div class="grid c2">{shots_html(lang, t)}</div>
+  </div>
+</section>
+
+<section id="why" class="alt">
   <div class="wrap">
     <div class="section-head"><h2>{t['why_h']}</h2><p class="lead">{t['why_lead']}</p></div>
     <div class="grid c3">{why}</div>
   </div>
 </section>
 
-<section id="who" class="alt">
+<section id="who">
   <div class="wrap">
     <div class="section-head"><h2>{t['who_h']}</h2><p class="lead">{t['who_lead']}</p></div>
     <div class="grid c4">{who}</div>
   </div>
 </section>
 
-<section id="steps">
+<section id="steps" class="alt">
   <div class="wrap">
     <div class="section-head"><h2>{t['steps_h']}</h2></div>
-    <ol class="steps">{steps}</ol>
+    <ol class="steps">{steps_html(t['steps'])}</ol>
   </div>
 </section>
 
@@ -245,7 +339,7 @@ def home(lang):
     <div class="grid c3">{core}</div>
     <h3 class="sub">{t['f_vn']}</h3>
     <p class="muted narrow">{t['f_vn_lead']}</p>
-    <div class="grid c3">{vn}</div>
+    <div class="grid c2">{vn}</div>
   </div>
 </section>
 
@@ -255,17 +349,7 @@ def home(lang):
   </div>
 </section>
 
-<section id="demo">
-  <div class="wrap">
-    <div class="section-head"><h2>{t['d_h']}</h2><p class="lead">{t['d_lead']}</p></div>
-    <div class="grid c2">
-      <figure><div class="ph video" role="img" aria-label="{esc(t['d_video'])}">{t['d_video']}</div><figcaption>{t['d_video_cap']}</figcaption></figure>
-      <figure><div class="ph shot" role="img" aria-label="{esc(t['d_shot'])}">{t['d_shot']}</div><figcaption>{t['d_shot_cap']}</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="download" class="alt">
+<section id="download">
   <div class="wrap">
     <div class="section-head"><h2>{t['dl_h']}</h2><p class="lead">{t['dl_lead']}</p></div>
     <div class="dl">
@@ -287,14 +371,14 @@ def home(lang):
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="alt">
   <div class="wrap">
     <div class="section-head"><h2>{t['faq_h']}</h2></div>
     <div class="narrow">{faq}</div>
   </div>
 </section>
 
-<section id="contact" class="alt">
+<section id="contact">
   <div class="wrap">
     <div class="section-head"><h2>{t['c_h']}</h2><p class="lead">{t['c_lead']}</p></div>
     <div class="narrow-sm">{feedback_form(lang)}</div>
@@ -320,7 +404,7 @@ G = {
         ("4. Mở bản vẽ đầu tiên", "<p>Mở TCD CAD, chọn mở tệp .dwg hoặc .dxf. Nên thử trên một <strong>bản sao</strong> của bản vẽ thật trong lần đầu; luôn giữ bản gốc.</p>"),
         ("Định dạng hỗ trợ", "<p>Dựa trên kiểm tra nội bộ với các bản vẽ mẫu.</p><div class=\"tablewrap\"><table><thead><tr><th>Hạng mục</th><th>Hỗ trợ</th></tr></thead><tbody><tr><td>Mở DWG</td><td>Các đời R14, 2000, 2004, 2007, 2010, 2013 và 2018 (đời 2018 dùng chung cho các phiên bản CAD từ 2018 trở đi).</td></tr><tr><td>Mở DXF</td><td>DXF 2000 và 2018. DXF đời R12 mở được, với giới hạn của chính định dạng R12.</td></tr><tr><td>Lưu DWG</td><td>Bản vẽ gốc từ đời 2007 trở lên được lưu giữ nguyên đời. Bản vẽ gốc đời R14, 2000 hoặc 2004 được lưu ở đời 2004.</td></tr><tr><td>Lưu DXF</td><td>Có.</td></tr><tr><td>Xuất PDF</td><td>Có, nét vector.</td></tr><tr><td>Chưa hỗ trợ</td><td>Đối tượng 3D (khối, mặt), tạo block động mới, nhập PDF thành nét vẽ.</td></tr></tbody></table></div><p class=\"small muted\">Tệp phức tạp có thể có đối tượng chưa hiển thị đầy đủ. Hãy thử trên một bản sao và luôn giữ bản gốc.</p>"),
         ("5. Dùng thử công cụ riêng", "<p>Phần mềm có các công cụ cho nghề xây dựng: in hàng loạt theo khung tên, chuyển mã chữ TCVN3/VNI sang Unicode. Hướng dẫn riêng từng công cụ ở danh sách bên dưới. Kết quả do phần mềm tạo ra chỉ để tham khảo; hãy kiểm tra lại trước khi thi công.</p>"),
-        ("Dùng Trợ lý AI", "<p>Trợ lý AI không bị khoá tính năng nhưng cần khoá API của nhà cung cấp AI (Claude). Bạn tự tạo khoá ở tài khoản của mình, nhập vào phần cài đặt của trợ lý trong phần mềm và tự chịu chi phí theo nhà cung cấp. Không chia sẻ khoá cho người khác. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI.</p>"),
+        ("Dùng Trợ lý AI", "<p>Trợ lý AI không bị khoá tính năng nhưng cần khoá API của nhà cung cấp AI (Claude). Bạn tự tạo khoá ở tài khoản của mình, nhập vào phần cài đặt của trợ lý trong phần mềm và tự chịu chi phí theo nhà cung cấp. Không chia sẻ khoá cho người khác. Nội dung bạn hỏi được gửi từ máy bạn tới nhà cung cấp AI. Xem <a href=\"/ai.html\">hướng dẫn Trợ lý AI chi tiết</a>.</p>"),
         ("6. Gỡ cài đặt", "<p>Vào Cài đặt của Windows, mục Ứng dụng, chọn TCD CAD và gỡ cài đặt. Bản vẽ của bạn là các tệp riêng trên máy và không bị xoá.</p>"),
         ("7. Gặp lỗi hoặc cần hỗ trợ", "<p>Liên hệ qua email hoặc Zalo ở mục <a href=\"/#contact\">Liên hệ</a>. Cho chúng tôi biết phiên bản (ghi trong phần mềm), việc bạn đang làm và lỗi gặp phải. Chỉ gửi bản vẽ khi bạn muốn; trước khi gửi, hãy đọc <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.</p>"),
     ],
@@ -336,7 +420,7 @@ G = {
         ("4. Open your first drawing", "<p>Open TCD CAD and choose to open a .dwg or .dxf file. For the first try, use a <strong>copy</strong> of a real drawing and always keep the original.</p>"),
         ("Supported formats", "<p>Based on internal checks with sample drawings.</p><div class=\"tablewrap\"><table><thead><tr><th>Item</th><th>Support</th></tr></thead><tbody><tr><td>Open DWG</td><td>Generations R14, 2000, 2004, 2007, 2010, 2013 and 2018 (the 2018 generation is shared by CAD versions from 2018 onward).</td></tr><tr><td>Open DXF</td><td>DXF 2000 and 2018. R12 DXF opens, within the limits of the R12 format itself.</td></tr><tr><td>Save DWG</td><td>Drawings that start in generation 2007 or later are saved in the same generation. Drawings that start as R14, 2000 or 2004 are saved as generation 2004.</td></tr><tr><td>Save DXF</td><td>Yes.</td></tr><tr><td>Export PDF</td><td>Yes, vector lines.</td></tr><tr><td>Not supported yet</td><td>3D objects (solids, surfaces), creating new dynamic blocks, converting PDF into line work.</td></tr></tbody></table></div><p class=\"small muted\">Complex files may contain objects that are not fully displayed yet. Try a copy first and always keep the original.</p>"),
         ("5. Try the dedicated tools", "<p>The software includes tools for construction work: batch printing by title block, TCVN3/VNI to Unicode conversion. Each tool has its own guide in the list below. Results produced by the software are for reference only; check them before construction.</p>"),
-        ("Using the AI assistant", "<p>The AI assistant is not feature-locked but needs an API key from the AI provider (Claude). You create the key in your own account, enter it in the assistant settings inside the software and pay the provider yourself. Do not share your key. What you ask goes from your computer to the AI provider.</p>"),
+        ("Using the AI assistant", "<p>The AI assistant is not feature-locked but needs an API key from the AI provider (Claude). You create the key in your own account, enter it in the assistant settings inside the software and pay the provider yourself. Do not share your key. What you ask goes from your computer to the AI provider. See the <a href=\"/en/ai.html\">detailed AI assistant guide</a>.</p>"),
         ("6. Uninstall", "<p>Open Windows Settings, go to Apps, select TCD CAD and uninstall. Your drawings are separate files on your computer and are not deleted.</p>"),
         ("7. Bugs or support", "<p>Contact us by email or Zalo in the <a href=\"/en/#contact\">Contact</a> section. Tell us the version (shown in the software), what you were doing and the problem. Send a drawing only if you want to; before sending, read the <a href=\"/en/privacy.html\">Privacy Policy</a>.</p>"),
     ],

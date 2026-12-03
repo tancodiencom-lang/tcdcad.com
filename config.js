@@ -8,6 +8,10 @@ window.TCD_CONFIG = {
   // Khi có tệp, điền:  https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe
   downloadUrl: "https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe",
 
+  // Video giới thiệu trên YouTube: dán MÃ VIDEO (11 ký tự sau v= trong link), để trống "" thì ẩn khung video.
+  // Ví dụ link https://www.youtube.com/watch?v=AbCdEfGhIjK  ->  vi: "AbCdEfGhIjK"
+  demoVideo: { vi: "", en: "" },
+
   // Số lượt in/xuất PDF tối đa của gói Free (hiển thị trên trang chủ).
   freePrintLimit: 1000,
 

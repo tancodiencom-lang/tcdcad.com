@@ -4,11 +4,11 @@ Chỉ dùng thư viện chuẩn của Python. Sửa NỘI DUNG trong home.py / t
 import os, sys
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import home, tools, legal
+import home, tools, legal, ai
 from common import write, prefix
 
 write("index.html", home.home("vi")); write("en/index.html", home.home("en"))
-write("guide.html", home.guide("vi")); write("en/guide.html", home.guide("en"))
+write("guide.html", home.guide("vi")); write("ai.html", ai.ai_page("vi")); write("en/ai.html", ai.ai_page("en")); write("en/guide.html", home.guide("en"))
 for lg in ("vi", "en"):
     p = prefix(lg)
     for s in tools.PUBLIC:

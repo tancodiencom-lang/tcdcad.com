@@ -8,8 +8,8 @@ def esc(s):
     return _h.escape(s, quote=True)
 
 NAV = {
-    "vi": [("features", "Tính năng"), ("download", "Tải về"), ("@guide.html", "Hướng dẫn"), ("faq", "Hỏi đáp"), ("contact", "Liên hệ")],
-    "en": [("features", "Features"), ("download", "Download"), ("@guide.html", "Guide"), ("faq", "FAQ"), ("contact", "Contact")],
+    "vi": [("ai", "Trợ lý AI"), ("features", "Tính năng"), ("download", "Tải về"), ("@guide.html", "Hướng dẫn"), ("faq", "Hỏi đáp"), ("contact", "Liên hệ")],
+    "en": [("ai", "AI assistant"), ("features", "Features"), ("download", "Download"), ("@guide.html", "Guide"), ("faq", "FAQ"), ("contact", "Contact")],
 }
 
 UI = {

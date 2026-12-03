@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tcdcad.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/"/>
   </url>
   <url>
     <loc>https://tcdcad.com/en/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/"/>
@@ -69,5 +69,19 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/tools/chuyen-ma-chu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/tools/chuyen-ma-chu"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/tools/chuyen-ma-chu"/>
+  </url>
+  <url>
+    <loc>https://tcdcad.com/ai</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/ai"/>
+  </url>
+  <url>
+    <loc>https://tcdcad.com/en/ai</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://tcdcad.com/ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tcdcad.com/en/ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tcdcad.com/ai"/>
   </url>
 </urlset>
