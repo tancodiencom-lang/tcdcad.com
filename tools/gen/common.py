@@ -113,6 +113,11 @@ def shell(lang, page, title, desc, body, robots=None, og_image=True, extra_head=
 """
 
 
+FB = "https://www.facebook.com/tcdcadsoftware"
+YT = "https://www.youtube.com/channel/UCisd63kvL4A4lZr1groFISg"
+SOC = 'target="_blank" rel="noopener noreferrer"'
+
+
 def footer(lang):
     u = UI[lang]
     return f"""<footer class="site-footer">
@@ -135,6 +140,8 @@ def footer(lang):
           <li><a href="{url(lang, "privacy.html")}">{u["privacy"]}</a></li>
           <li><a href="{url(lang, "open-source.html")}">{u["oss"]}</a></li>
           <li><a href="{url(lang, "changelog.html")}">{u["changelog"]}</a></li>
+          <li><a href="{FB}" {SOC}>Facebook</a></li>
+          <li><a href="{YT}" {SOC}>YouTube</a></li>
         </ul>
       </div>
     </div>
