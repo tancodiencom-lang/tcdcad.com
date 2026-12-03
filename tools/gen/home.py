@@ -385,6 +385,8 @@ def home(lang):
     <ul class="facts narrow-sm">
       <li data-needs="contact.email" hidden><span class="k">Email</span><a data-cfg-href="contact.email" data-cfg-kind="mail"></a></li>
       <li data-needs="contact.zalo" hidden><span class="k">Zalo</span><a data-cfg-href="contact.zalo" data-cfg-kind="zalo"></a></li>
+      <li><span class="k">Facebook</span><a href="{FB}" {SOC}>facebook.com/tcdcadsoftware</a></li>
+      <li><span class="k">YouTube</span><a href="{YT}" {SOC}>TCD CAD</a></li>
     </ul>
   </div>
 </section>"""
