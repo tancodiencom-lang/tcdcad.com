@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: GET /api/luot-tai
 // Trả số lượt tải tổng hợp cho bảng tính báo cáo. Bắt buộc có mật khẩu:
 // biến bí mật MA_BAO_CAO (đặt trên Cloudflare, không ghi vào kho) gửi qua header Authorization: Bearer ...
-// Chỉ đọc, chỉ số tổng hợp (ngày, phiên bản, ngôn ngữ, số lượt).
+// Chỉ đọc: số tổng theo ngày và danh sách từng lượt (không có IP hay thông tin cá nhân).
 
 const HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 const tra = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: HEADERS });
@@ -20,13 +20,21 @@ export async function onRequestGet({ request, env }) {
   for (let i = 0; i < a.length; i++) khac |= a[i] ^ b[i];
   if (khac !== 0) return tra({ ok: false, error: 'unauthorized' }, 401);
 
+  const doc = async (sql) => {
+    try {
+      return (await env.DB.prepare(sql).all()).results;
+    } catch (e) {
+      if (String(e).includes('no such table')) return []; // chưa có lượt nào
+      throw e;
+    }
+  };
   try {
-    const { results } = await env.DB.prepare(
-      'SELECT ngay, phien_ban, ngon_ngu, so FROM luot_tai ORDER BY ngay DESC, phien_ban, ngon_ngu LIMIT 5000'
-    ).all();
-    return tra({ ok: true, dong: results });
+    const dong = await doc('SELECT ngay, phien_ban, ngon_ngu, so FROM luot_tai ORDER BY ngay DESC, phien_ban, ngon_ngu LIMIT 5000');
+    const chiTiet = await doc(
+      'SELECT thoi_gian, phien_ban, ngon_ngu, quoc_gia, tinh, thanh_pho, nguon FROM luot_tai_chi_tiet ORDER BY id DESC LIMIT 20000'
+    );
+    return tra({ ok: true, dong, chi_tiet: chiTiet });
   } catch (e) {
-    if (String(e).includes('no such table')) return tra({ ok: true, dong: [] }); // chưa có lượt nào
     console.error('luot-tai', e);
     return tra({ ok: false, error: 'server' }, 500);
   }
