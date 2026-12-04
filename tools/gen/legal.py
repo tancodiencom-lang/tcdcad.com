@@ -60,7 +60,7 @@ def terms(lang):
         s += sec("6. Hoàn tiền", ul([
             "Đối với người tiêu dùng: việc đổi, trả, hoàn tiền thực hiện theo quy định của pháp luật.",
             "Hiện chưa có gói trả phí. Khi bán, chính sách hoàn tiền sẽ được công bố cùng điều kiện bán, gồm việc hoàn lại khoản đã trả cho kỳ sử dụng bị ảnh hưởng nếu Phần mềm có lỗi kỹ thuật nghiêm trọng mà Chúng tôi không khắc phục được trong vòng <strong>7 ngày</strong> kể từ khi nhận được thông báo lỗi của bạn."]))
-        s += sec("7. Dữ liệu cá nhân", "<p>Việc xử lý dữ liệu cá nhân được nêu tại <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.</p>")
+        s += sec("7. Dữ liệu cá nhân", "<p>Việc xử lý dữ liệu cá nhân được nêu tại <a href=\"/privacy.html\">Chính sách quyền riêng tư</a>.</p><p>Khi bạn tải bộ cài từ website, Chúng tôi ghi lại thời điểm tải, vị trí ước lượng (quốc gia, tỉnh/thành phố) và trang web đã dẫn bạn tới để thống kê và phân tích; không lưu địa chỉ IP.</p>")
         s += sec("8. Chấm dứt", "<p>Bạn có thể gỡ cài đặt Phần mềm bất cứ lúc nào. Chúng tôi có thể thu hồi quyền sử dụng nếu bạn vi phạm Điều khoản này, sau khi thông báo hợp lý trừ trường hợp vi phạm nghiêm trọng.</p>")
         s += sec("9. Nhãn hiệu", "<p>AutoCAD và DWG là nhãn hiệu của Autodesk, Inc. TCD CAD không liên quan tới Autodesk.</p>")
         s += sec("10. Thay đổi Điều khoản", "<p>Chúng tôi có thể cập nhật Điều khoản và đăng bản mới trên website, nêu ngày cập nhật. Thay đổi quan trọng sẽ được báo trước. Việc tiếp tục sử dụng sau ngày có hiệu lực nghĩa là bạn chấp nhận bản mới, nhưng không làm mất các quyền mà pháp luật dành cho người tiêu dùng.</p>")
@@ -87,7 +87,7 @@ def terms(lang):
     s += sec("6. Refunds", ul([
         "For consumers: exchanges, returns and refunds follow applicable law.",
         "There is currently no paid plan. When sales begin, the refund policy will be published with the terms of sale, including refunding what you paid for the affected period if the Software has a serious technical defect that we cannot fix within <strong>7 days</strong> of receiving your report."]))
-    s += sec("7. Personal data", "<p>Personal-data handling is described in the <a href=\"/en/privacy.html\">Privacy Policy</a>.</p>")
+    s += sec("7. Personal data", "<p>Personal-data handling is described in the <a href=\"/en/privacy.html\">Privacy Policy</a>.</p><p>When you download the installer from the website we record the time, an estimated location (country, city/province) and the website that led you here, for statistics and analysis; we do not store your IP address.</p>")
     s += sec("8. Termination", "<p>You may uninstall the Software at any time. We may revoke your right to use it if you breach these terms, after reasonable notice except for serious breaches.</p>")
     s += sec("9. Trademarks", "<p>AutoCAD and DWG are trademarks of Autodesk, Inc. TCD CAD is not affiliated with Autodesk.</p>")
     s += sec("10. Changes to these terms", "<p>We may update these terms and publish the new version on the website with its date. Important changes will be announced in advance. Continuing to use the Software after the effective date means you accept the new version, without affecting consumer rights granted by law.</p>")
@@ -109,7 +109,7 @@ def privacy(lang):
             "Website không dùng cookie theo dõi và không dùng công cụ phân tích của bên thứ ba."]))
         rows = [
             ("Website", "Lựa chọn ngôn ngữ (lưu trong trình duyệt của bạn, không gửi cho chúng tôi). Nhà cung cấp hạ tầng (Cloudflare) có thể ghi nhật ký kỹ thuật như địa chỉ IP, thời gian truy cập.", "Hiển thị đúng ngôn ngữ; vận hành và bảo mật website.", "Theo nhật ký của nhà cung cấp hạ tầng."),
-            ("Đếm lượt tải bộ cài trên website", "Ngày, phiên bản, ngôn ngữ trang và số lượt. Không lưu địa chỉ IP, cookie hay thông tin máy.", "Biết số lượt tải để cải thiện phần mềm.", "Không thời hạn (chỉ là số tổng hợp)."),
+            ("Tải bộ cài trên website", "Ngày giờ tải, phiên bản, ngôn ngữ trang; quốc gia, tỉnh/thành phố ước lượng từ kết nối (từ 04/12/2026); tên trang web đã dẫn bạn tới (nhớ tạm trong phiên trình duyệt). Không lưu địa chỉ IP, cookie hay thông tin máy.", "Đếm và phân tích lượt tải để cải thiện phần mềm và việc giới thiệu.", "Lưu lâu dài để phân tích; không gắn với danh tính người tải."),
             ("Đăng ký email (Báo tôi khi mở bán / có bản tải)", "Email, gói quan tâm, ngôn ngữ, việc bạn đã tick đồng ý, thời gian, mã băm của địa chỉ IP (để chống spam).", "Gửi mã, thông báo về phần mềm và gói.", "Đến khi bạn huỷ đăng ký hoặc rút đồng ý."),
             ("Xác nhận không phải máy tự động (Cloudflare Turnstile)", "Tín hiệu trình duyệt do Cloudflare xử lý theo chính sách của họ.", "Chống spam.", "Do Cloudflare quy định."),
             ("Gửi góp ý/báo lỗi trong phần mềm (chỉ khi bạn bấm gửi)", "Ảnh chụp màn hình, bản sao bản vẽ, nhật ký lỗi, nội dung bạn viết.", "Chỉ để tìm và sửa lỗi.", "Xoá tối đa sau 12 tháng."),
@@ -136,7 +136,7 @@ def privacy(lang):
         "The website uses no tracking cookies and no third-party analytics."]))
     rows = [
         ("Website", "Your language choice (stored in your browser and not sent to us). Our infrastructure provider (Cloudflare) may keep technical logs such as IP address and access time.", "Show the right language; run and secure the website.", "Per the infrastructure provider’s logs."),
-        ("Installer download count on the website", "Date, version, page language and a count. No IP address, cookie or device information is stored.", "Know how many downloads there are, to improve the software.", "Indefinitely (totals only)."),
+        ("Installer download on the website", "Date and time, version, page language; country and city/province estimated from the connection (from 4 December 2026); the name of the website that led you here (kept for the browser session). No IP address, cookie or device information is stored.", "Count and analyse downloads to improve the software and how we present it.", "Kept long term for analysis; not linked to your identity."),
         ("Email sign-up (notify me when on sale / available)", "Email, plan of interest, language, that you ticked consent, time, and a hash of your IP address (anti-spam).", "Send keys and notices about the software and plans.", "Until you unsubscribe or withdraw consent."),
         ("Human check (Cloudflare Turnstile)", "Browser signals processed by Cloudflare under its own policy.", "Spam prevention.", "Set by Cloudflare."),
         ("Feedback/bug report in the software (only when you press send)", "Screenshots, a copy of the drawing, error logs, what you write.", "Only to find and fix bugs.", "Deleted after 12 months at most."),

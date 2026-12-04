@@ -86,6 +86,18 @@
   var dlHref = String(cfg.downloadUrl);
   if (dlHref === 'https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe') {
     dlHref = '/tai?l=' + ((document.documentElement.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi');
+    /* Trang web dẫn khách tới (chỉ tên miền hoặc utm_source), nhớ trong phiên duyệt web này */
+    var nguon = '';
+    try {
+      nguon = new URLSearchParams(location.search).get('utm_source') || '';
+      if (!nguon && document.referrer) {
+        var h = new URL(document.referrer).hostname;
+        if (h !== location.hostname) nguon = h;
+      }
+      if (nguon) sessionStorage.setItem('tcd_nguon', nguon);
+      else nguon = sessionStorage.getItem('tcd_nguon') || '';
+    } catch (e) { /* trình duyệt chặn: bỏ qua */ }
+    if (nguon) dlHref += '&r=' + encodeURIComponent(nguon.slice(0, 60));
   }
   $all('[data-download]').forEach(function (a) {
     if (hasDl) { a.setAttribute('href', dlHref); a.textContent = MSG.dl; a.removeAttribute('aria-disabled'); }
