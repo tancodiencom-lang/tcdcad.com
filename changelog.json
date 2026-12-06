@@ -1,5 +1,37 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-06",
+    "vi": [
+      "Lưu DWG sang đời khác (2004 đến 2018): AutoCAD mở được, giữ đủ kích thước, bảng, REGION, block và xref lồng.",
+      "Lưu DXF: AutoCAD mở được nhiều bản vẽ trước đây bị từ chối. Một số bản vẽ vẫn còn lỗi khi lưu DXF; nên lưu DWG.",
+      "Lưu thành (Save As) gợi ý tệp DWG đời AutoCAD 2018 như AutoCAD; đổi đời tệp mặc định trong Options (Mở và lưu).",
+      "Mở bản vẽ ra đúng trang đang mở lúc lưu (Model hoặc trang in).",
+      "Đọc đúng tệp 2000, 2004, 2007: cờ cho phép phá khối, phóng đều của block; polyline có mã đỉnh.",
+      "Hộp Options thêm mục như AutoCAD: ưu tiên nhập toạ độ, tay nắm trong block, chú thích tay nắm.",
+      "Kích thước cung (DIMARC) vẽ được đường dẫn; GEOMCLEANUP xử lý cung.",
+      "Hộp báo lỗi theo ngôn ngữ giao diện; chọn ngôn ngữ còn tiếng Việt và tiếng Anh.",
+      "Dán ảnh từ khay nhớ tạm bằng Ctrl+V. Ảnh lưu thành tệp PNG cạnh bản vẽ; gửi bản vẽ thì gửi kèm tệp ảnh.",
+      "Bắt điểm được góc và cạnh ảnh dán vào, để SCALE, MOVE từ góc ảnh.",
+      "Đang vẽ SPLINE bắt được điểm đầu để khép kín đường.",
+      "Lần đầu mở TCD tự phóng to vừa màn hình; laptop màn hình nhỏ không còn bị che thanh dưới cùng."
+    ],
+    "en": [
+      "Saving DWG to another version (2004 to 2018): AutoCAD opens the file, with all dimensions, tables, regions, blocks and nested xrefs.",
+      "Saving DXF: AutoCAD now opens many drawings it used to reject. Some drawings still have problems when saved as DXF; saving as DWG is recommended.",
+      "Save As suggests a DWG file in AutoCAD 2018 format, as AutoCAD does; the default file version can be changed in Options (Open and Save).",
+      "A drawing opens on the tab that was current when it was saved (Model or a layout).",
+      "Files of 2000, 2004 and 2007 read correctly: blocks' explode and uniform scale settings; polylines with vertex ids.",
+      "Options dialog: more AutoCAD settings (coordinate entry priority, grips within blocks, grip tips).",
+      "Arc length dimensions (DIMARC) can have a leader; GEOMCLEANUP handles arcs.",
+      "Error dialogs follow the interface language; the language list is now Vietnamese and English.",
+      "Paste an image from the clipboard with Ctrl+V. The image is saved as a PNG file next to the drawing; send it along with the drawing.",
+      "Object snap finds the corners and edges of a pasted image, so SCALE and MOVE can start from an image corner.",
+      "While drawing a SPLINE, its first point can be snapped to close the curve.",
+      "On first start TCD opens maximized; on small laptop screens the bottom bar is no longer covered."
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-03",
     "vi": ["Bản phát hành đầu tiên."],
