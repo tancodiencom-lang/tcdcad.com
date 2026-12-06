@@ -4,7 +4,7 @@
 // Đếm lỗi thì vẫn cho tải: không bao giờ chặn người dùng vì bộ đếm.
 // Xem số: Google Sheet (xem /api/luot-tai) hoặc D1 Console, bảng luot_tai và luot_tai_chi_tiet.
 
-const TEP = 'https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe'; // cố định, không nhận địa chỉ từ người gọi
+const TEP_MOI_NHAT = 'https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe'; // dự phòng khi không đọc được version.json
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|curl|wget|python|monitor/i;
 
 async function dem({ request, env }) {
@@ -48,7 +48,18 @@ async function dem({ request, env }) {
   ).bind(thoiGian, phienBan, ngonNgu, chu(cf.country), chu(cf.region), chu(cf.city), nguon).run();
 }
 
-export function onRequest(context) {
+// Chuyển tới bộ cài đúng số bản trong version.json. Tệp có số bản không bao giờ bị ghi đè, nên bộ đệm Cloudflare
+// luôn đúng, và trang tải (số bản, SHA-256) đổi cùng lúc với tệp khách nhận. Không nhận địa chỉ từ người gọi.
+async function tepTheoBan(request, env) {
+  try {
+    const r = await env.ASSETS.fetch(new URL('/version.json', request.url));
+    const v = String((await r.json()).version || '');
+    if (/^\d+\.\d+\.\d+$/.test(v)) return `https://dl.tcdcad.com/TCD_CAD_Setup_${v}.exe`;
+  } catch (_) { /* dùng tệp mới nhất */ }
+  return TEP_MOI_NHAT;
+}
+
+export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
@@ -57,5 +68,6 @@ export function onRequest(context) {
   if (request.method === 'GET' && env.DB && ua && !BOT.test(ua)) {
     context.waitUntil(dem(context).catch((e) => console.error('luot_tai', e)));
   }
-  return new Response(null, { status: 302, headers: { Location: TEP, 'Cache-Control': 'no-store' } });
+  const tep = await tepTheoBan(request, env);
+  return new Response(null, { status: 302, headers: { Location: tep, 'Cache-Control': 'no-store' } });
 }
