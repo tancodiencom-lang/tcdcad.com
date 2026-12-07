@@ -3,7 +3,7 @@
 // POST: đặt hàng → máy chủ ghi đơn chờ chuyển khoản, trả số tiền, tài khoản, nội dung chuyển khoản (mã đơn), ảnh QR.
 // Chống phá như /api/subscribe: Turnstile + giới hạn tốc độ theo IP (băm) + ô bẫy + kiểm tra nguồn gửi.
 // Biến môi trường: MAY_CHU_URL (Secret: địa chỉ máy chủ giấy phép), TURNSTILE_SECRET, DB (D1), IP_SALT (tuỳ chọn),
-// KHOA_WEB (Secret, nên đặt: trùng Thuộc tính KHOA_WEB của máy chủ). D1 chỉ giữ IP đã băm và giờ, không giữ email.
+// KHOA_WEB (Secret, bắt buộc để máy chủ nhận đơn: trùng Thuộc tính KHOA_WEB của máy chủ). D1 chỉ giữ IP đã băm và giờ, không giữ email.
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
 const GOI_RE = /^[a-z0-9_-]{1,20}$/;
@@ -124,8 +124,9 @@ export async function onRequestPost({ request, env }) {
   }
   if (!verdict || verdict.success !== true) return json({ ok: false, error: 'turnstile_failed' }, 400);
 
-  // Ghi lượt trước khi hỏi máy chủ: lượt lỗi cũng tính vào giới hạn.
+  // Ghi lượt trước khi hỏi máy chủ: lượt lỗi cũng tính vào giới hạn. Dọn lượt cũ hơn 1 ngày (chỉ cần cho giới hạn).
   await env.DB.prepare('INSERT INTO dat_mua_luot (ip_bam, thoi_gian) VALUES (?, ?)').bind(ipHash, new Date().toISOString()).run();
+  await env.DB.prepare('DELETE FROM dat_mua_luot WHERE thoi_gian < ?').bind(new Date(Date.now() - 86400000).toISOString()).run();
 
   const v = { hanh_dong: 'dat_hang', goi, email, ten, dien_thoai: dienThoai, ngon_ngu: lang };
   if (env.KHOA_WEB) v.khoa_web = env.KHOA_WEB;

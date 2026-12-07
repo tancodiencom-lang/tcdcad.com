@@ -56,7 +56,7 @@ Xem `docs/HUONG-DAN-CLOUDFLARE.md`. Khi chưa bật, biểu mẫu báo "đang đ
 
 Khách chọn gói, điền email, nhận số tiền, tài khoản, nội dung chuyển khoản (mã đơn) và mã QR (ảnh từ `img.vietqr.io`, đã mở trong CSP `img-src`). Gói, giá và tài khoản ngân hàng **không nằm trong kho này**: hàm `functions/api/dat-mua.js` hỏi máy chủ giấy phép của công ty lúc mở trang; máy chủ chưa có gói đang bán hoặc chưa có tài khoản thì trang chỉ báo «chưa mở bán», không hiện giá.
 - Trang để `noindex`, chưa có trong menu và `sitemap.xml`: mở bán thì thêm liên kết và sitemap.
-- Biến Cloudflare Pages (Settings → Variables and Secrets, loại **Secret**): `MAY_CHU_URL` (địa chỉ máy chủ giấy phép), `KHOA_WEB` (chuỗi ngẫu nhiên dài, trùng thuộc tính `KHOA_WEB` của máy chủ); dùng chung `DB`, `TURNSTILE_SECRET`, `IP_SALT` với phần nhận email. Thiếu `MAY_CHU_URL` thì trang báo chưa mở bán.
+- Biến Cloudflare Pages (Settings → Variables and Secrets, loại **Secret**): `MAY_CHU_URL` (địa chỉ máy chủ giấy phép), `KHOA_WEB` (bắt buộc; chuỗi ngẫu nhiên dài, trùng thuộc tính `KHOA_WEB` của máy chủ); dùng chung `DB`, `TURNSTILE_SECRET`, `IP_SALT` với phần nhận email. Thiếu `MAY_CHU_URL` thì trang báo chưa mở bán.
 - Chống phá: Turnstile, tối đa 5 lượt đặt mỗi 10 phút một IP (bảng D1 `dat_mua_luot` chỉ giữ IP đã băm và giờ, tự tạo), ô bẫy, chỉ nhận từ chính trang này.
 - Bài thử: `python -X utf8 tools/thu/thu_dat_mua.py` (Edge không giao diện; giả fetch, D1, bộ nhớ đệm).
 
