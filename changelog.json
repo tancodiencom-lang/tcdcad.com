@@ -1,5 +1,33 @@
 [
   {
+    "version": "1.0.2",
+    "date": "2026-12-07",
+    "vi": [
+      "Tên phần mềm kèm số bản («TCD CAD 1.0.2») trên thanh tiêu đề, thanh tác vụ và danh sách phần mềm đã cài của Windows, để khi gọi hỗ trợ biết ngay đang dùng bản nào.",
+      "Logo mới, giống logo trên tcdcad.com: nút ứng dụng, biểu tượng trên màn hình và thanh tác vụ, bộ cài.",
+      "Lưu DXF đời 2013, 2018 giữ vùng REGION của bản vẽ cũ (trước đây bị bỏ, TCD có báo).",
+      "Lưu DWG đời 2013, 2018 không còn báo nhầm «không lưu được REGION» (vùng vẫn được giữ); hộp cảnh báo trước khi lưu thôi tính block, đường tròn, cung đã lật là «đổi».",
+      "Số đo thật của kích thước (LISP đọc được) lưu ra giống AutoCAD khi kiểu kích thước có hệ số tỉ lệ đo (DIMLFAC).",
+      "Thuộc tính của block nằm trên layer 0 giữ nguyên layer 0 khi lưu (trước đây chuyển sang layer của block).",
+      "Chữ căn đáy dùng phông TrueType tiếng Việt (VnAvantH, VnArialH…) nằm đúng chỗ như AutoCAD; lưu DWG giữ nguyên vị trí các chữ đó như AutoCAD đã ghi.",
+      "Từ bản 1.0.2, cài bản mới ngay trong phần mềm thay đủ các tệp kể cả khi công cụ dòng lệnh tcd_cad_cli đang chạy. Lần cập nhật lên 1.0.2: nếu có chương trình đang dùng tcd_cad_cli (ví dụ Claude Desktop), hãy đóng chương trình đó trước khi bấm «Cài và mở lại».",
+      "Kiểm tra bản quyền chặt hơn.",
+      "Hướng dẫn sử dụng (phím F1) viết lại cho bản 1.0: cài đặt, bản quyền, cập nhật trong phần mềm."
+    ],
+    "en": [
+      "The program name shows its version («TCD CAD 1.0.2») in the title bar, the taskbar and the Windows list of installed programs, so you know which version you use when you call for support.",
+      "New logo, matching the logo on tcdcad.com: application button, desktop and taskbar icon, installer.",
+      "Saving DXF 2013 or 2018 keeps the regions of older drawings (they used to be left out, with a warning).",
+      "Saving DWG 2013 or 2018 no longer warns by mistake that regions are not saved (they are kept); the check before saving no longer counts mirrored blocks, circles and arcs as changed.",
+      "A dimension's stored measurement (the one LISP reads) is saved as AutoCAD saves it when the dimension style has a linear scale factor (DIMLFAC).",
+      "Block attributes on layer 0 stay on layer 0 when saved (they used to move to the block's layer).",
+      "Bottom-aligned text in Vietnamese TrueType fonts (VnAvantH, VnArialH…) sits where AutoCAD puts it; saving DWG keeps that text where AutoCAD wrote it.",
+      "From version 1.0.2, installing an update from inside the program replaces every file even while the tcd_cad_cli command-line tool is running. When updating to 1.0.2: if a program is using tcd_cad_cli (for example Claude Desktop), close it before clicking «Install and Reopen».",
+      "Stricter license checks.",
+      "The user guide (F1 key) is rewritten for version 1.0: installation, licensing, updating from inside the program."
+    ]
+  },
+  {
     "version": "1.0.1",
     "date": "2026-12-06",
     "vi": [
