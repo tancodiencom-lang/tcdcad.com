@@ -80,6 +80,6 @@ Các trang `.html` (VI + EN) được **sinh ra từ mã Python trong `tools/gen
 ## Nhận báo có (`/api/bao-co`, B-06)
 
 Dịch vụ báo có SePay gửi mỗi khoản tiền vào tài khoản công ty tới `functions/api/bao-co.js`; hàm kiểm khoá ở đầu `Authorization: Apikey …`, bỏ qua tiền ra và tài khoản khác, rồi chuyển cho máy chủ giấy phép. Máy chủ khớp mã đơn trong nội dung chuyển khoản, cấp mã và gửi thư cho khách khi đúng đơn, đúng tiền; lệch thì giữ lại cho người xem. Không trang nào gọi hàm này, và hàm không ghi nội dung chuyển khoản.
-- Biến Cloudflare Pages (loại **Secret**): `KHOA_SEPAY` (khoá API đặt ở webhook SePay), `KHOA_BAO_CO` (chuỗi ngẫu nhiên từ 32 ký tự, trùng thuộc tính `KHOA_BAO_CO` của máy chủ), `MAY_CHU_URL`; tuỳ chọn `TAI_KHOAN_NHAN` (số tài khoản công ty). Thiếu thì hàm trả 503, không chuyển gì.
+- Biến Cloudflare Pages (loại **Secret**): `KHOA_SEPAY` (khoá API đặt ở webhook SePay), `KHOA_BAO_CO` (chuỗi ngẫu nhiên từ 32 ký tự, trùng thuộc tính `KHOA_BAO_CO` của máy chủ), `MAY_CHU_URL`, `TAI_KHOAN_NHAN` (số tài khoản nhận tiền bán; tiền vào tài khoản khác bị bỏ qua). Thiếu biến nào thì hàm trả 503, không chuyển gì.
 - Trả lời theo SePay: 200 kèm `{"success": true}` là đã nhận; máy chủ lỗi thì 500 để SePay gửi lại (máy chủ chống trùng theo mã giao dịch).
 - Bài thử: `python -X utf8 tools/thu/thu_bao_co.py` (Edge không giao diện, giả fetch; không cần Node, Cloudflare). Các bước bật: `docs/HUONG-DAN-CLOUDFLARE.md` Phần F.

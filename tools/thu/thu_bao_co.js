@@ -16,7 +16,7 @@ window.fetch = async function (url, o) {
   if (typeof r === 'number') return new Response('lỗi', { status: r });
   return new Response(JSON.stringify(r), { status: 200 });
 };
-function env(them) { var e = { KHOA_SEPAY: KHOA, KHOA_BAO_CO: 'kbc', MAY_CHU_URL: MAY_CHU }; for (var k in them) e[k] = them[k]; return e; }
+function env(them) { var e = { KHOA_SEPAY: KHOA, KHOA_BAO_CO: 'kbc', MAY_CHU_URL: MAY_CHU, TAI_KHOAN_NHAN: '0123456789' }; for (var k in them) e[k] = them[k]; return e; }
 // Thân mẫu theo tài liệu webhook SePay.
 function than(o) {
   var b = { id: 92704, gateway: 'Vietcombank', transactionDate: '2026-12-15 11:08:33', accountNumber: '0123456789', code: null,
@@ -46,6 +46,8 @@ function dung(x, ghi) { if (!x) throw new Error(ghi || 'sai'); }
     bang_((await gui({}, env({ KHOA_SEPAY: 'ngan' }))).s, 503, 'khoá SePay quá ngắn');
     bang_((await gui({}, env({ KHOA_BAO_CO: '' }))).s, 503);
     bang_((await gui({}, env({ MAY_CHU_URL: '' }))).s, 503);
+    bang_((await gui({}, env({ TAI_KHOAN_NHAN: undefined }))).s, 503, 'thiếu tài khoản nhận');
+    bang_((await gui({}, env({ TAI_KHOAN_NHAN: ' - ' }))).s, 503, 'tài khoản nhận không có số');
     bang_(GUI.length, 0);
   });
   await thu('Sai, thiếu khoá SePay thì 401, không gửi máy chủ', async function () {
@@ -78,6 +80,8 @@ function dung(x, ghi) { if (!x) throw new Error(ghi || 'sai'); }
     bang_((await gui({ transferType: undefined })).s, 200); bang_(GUI.length, 0);
     r = await gui({ accountNumber: '9999999999' }, env({ TAI_KHOAN_NHAN: '0123 456 789' }));
     bang_(r.s, 200); bang_(GUI.length, 0);
+    r = await gui({ accountNumber: null });
+    bang_(r.s, 200); bang_(GUI.length, 0, 'không có số tài khoản thì bỏ qua');
     r = await gui({}, env({ TAI_KHOAN_NHAN: '0123 456 789' }));
     bang_(r.s, 200); bang_(GUI.length, 1, 'đúng tài khoản (khác dấu cách) thì gửi');
   });

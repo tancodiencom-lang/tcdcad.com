@@ -5,7 +5,8 @@
 //   KHOA_SEPAY      khoá API đặt ở mục Webhook của SePay (kiểu xác thực «API Key»: đầu `Authorization: Apikey <khoá>`)
 //   KHOA_BAO_CO     khoá chung với máy chủ (Thuộc tính KHOA_BAO_CO của máy chủ, từ 32 ký tự)
 //   MAY_CHU_URL     địa chỉ máy chủ giấy phép (như /api/dat-mua)
-//   TAI_KHOAN_NHAN  (tuỳ chọn) số tài khoản công ty: giao dịch vào tài khoản khác thì bỏ qua
+//   TAI_KHOAN_NHAN  số tài khoản nhận tiền bán của công ty: giao dịch vào tài khoản khác (SePay nối nhiều tài khoản) thì
+//                   bỏ qua, không cấp mã
 // Trả lời theo SePay: 200 kèm {"success": true} là đã nhận (cả khi bỏ qua hay máy chủ giữ lại cho người xem); máy chủ
 // lỗi thì 500 để SePay gửi lại (bật «Tự động gửi lại khi server trả lỗi»). Gửi lại cùng giao dịch không sao: máy chủ
 // chống trùng theo mã giao dịch.
@@ -40,7 +41,7 @@ async function hoiMayChu(env, v) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.KHOA_SEPAY || env.KHOA_SEPAY.length < 16 || !env.KHOA_BAO_CO || !env.MAY_CHU_URL) {
+  if (!env.KHOA_SEPAY || env.KHOA_SEPAY.length < 16 || !env.KHOA_BAO_CO || !env.MAY_CHU_URL || !chiSo(env.TAI_KHOAN_NHAN)) {
     return json({ success: false, error: 'not_configured' }, 503);
   }
   const m = /^Apikey\s+(\S+)\s*$/i.exec(request.headers.get('Authorization') || '');
@@ -56,7 +57,7 @@ export async function onRequestPost({ request, env }) {
 
   // Tiền ra, hay tiền vào tài khoản khác của công ty: không phải tiền bán mã, báo đã nhận để SePay không gửi lại.
   if (b.transferType !== 'in') return json({ success: true, bo_qua: 'not_incoming' });
-  if (env.TAI_KHOAN_NHAN && chiSo(b.accountNumber) !== chiSo(env.TAI_KHOAN_NHAN)) {
+  if (chiSo(b.accountNumber) !== chiSo(env.TAI_KHOAN_NHAN)) {
     return json({ success: true, bo_qua: 'other_account' });
   }
   const id = String(b.id ?? '');

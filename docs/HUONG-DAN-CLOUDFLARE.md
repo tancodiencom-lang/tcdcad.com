@@ -63,6 +63,6 @@ Khoảng 15 phút. **Không gửi các khoá qua chat**: tự tạo, dán thẳn
    - `KHOA_SEPAY`: đúng khoá SePay ở bước 2.
    - `KHOA_BAO_CO`: một chuỗi ngẫu nhiên khác, từ 32 ký tự.
    - `MAY_CHU_URL`: địa chỉ máy chủ giấy phép (đã có nếu làm Phần E).
-   - Tuỳ chọn `TAI_KHOAN_NHAN`: số tài khoản nhận tiền (khoản vào tài khoản khác bị bỏ qua).
+   - `TAI_KHOAN_NHAN`: số tài khoản nhận tiền bán (bắt buộc: SePay nối nhiều tài khoản thì khoản vào tài khoản khác bị bỏ qua, không cấp mã).
 4. Máy chủ giấy phép (Apps Script → Cài đặt dự án → Thuộc tính tập lệnh): `KHOA_BAO_CO` = đúng chuỗi ở bước 3. Khi đã cấp quyền gửi thư cho máy chủ: thêm `TU_GUI_THU` = `co` (tự cấp mã, gửi thư cho khách) và `EMAIL_BAO` (email nhận báo khoản cần xem). Chưa có `TU_GUI_THU` thì máy chủ chỉ khớp đơn, người cấp mã bằng menu.
 5. Triển khai lại trang (Deployments → Retry deployment). Thử: ghi một đơn nhỏ bằng menu của bảng tính, chuyển đúng số tiền với nội dung là mã đơn; trang `TienVe` của bảng tính có dòng mới.
