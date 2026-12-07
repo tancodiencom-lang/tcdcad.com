@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0.3",
+    "date": "2026-12-07",
+    "vi": [
+      "Máy kích hoạt mã mua (mã có quyền in): bản in ra PDF và ảnh xuất từ TCD CAD không còn viền «bản dùng thử beta – không dùng cho mục đích thương mại». Bản miễn phí chưa kích hoạt vẫn có viền.",
+      "Máy chủ giấy phép của công ty trục trặc tạm thời thì máy đã kích hoạt vẫn giữ mã, như khi mất mạng (trước đây có thể phải nhập lại mã).",
+      "Một số bản vẽ có ô chữ tự cập nhật (FIELD) hoặc nhóm đối tượng, mở ra chưa sửa gì mà đóng vẫn hỏi lưu: đã sửa, như AutoCAD. Lệnh REGEN cũng không còn làm bản vẽ bị coi là đã sửa.",
+      "Sau khi tự cập nhật, dòng báo «đã cập nhật» trên dòng lệnh hiện theo ngôn ngữ giao diện (trước đây luôn tiếng Anh)."
+    ],
+    "en": [
+      "On a computer activated with a purchased code (one with the print right), PDF prints and exported images from TCD CAD no longer carry the «beta – not for commercial use» border. The free edition without a code still prints it.",
+      "If the company license server has a temporary fault, an activated computer keeps its code, as when offline (before, the code could be lost and had to be entered again).",
+      "Some drawings with fields or groups asked to save when closed right after opening, with no change: fixed, as in AutoCAD. REGEN also no longer marks the drawing as changed.",
+      "After an automatic update, the «updated» message on the command line follows the interface language (it used to be always English)."
+    ]
+  },
+  {
     "version": "1.0.2",
     "date": "2026-12-07",
     "vi": [
