@@ -14,6 +14,8 @@ Chỉ phần nhận email dùng Cloudflare Pages Functions + D1.
 | `version.json`, `changelog.json` | Thông tin bản cài và nhật ký cập nhật |
 | `assets/css`, `assets/js`, `assets/img`, `assets/fonts` | Giao diện, mã, hình, phông Be Vietnam Pro (OFL) |
 | `functions/api/subscribe.js` | Hàm nhận email (chạy trên Cloudflare) |
+| `mua.html`, `en/mua.html`, `functions/api/dat-mua.js`, `assets/js/mua.js` | Trang Đặt mua và hàm nhận đơn (xem mục «Trang Đặt mua») |
+| `tools/thu/` | Bài thử hàm Cloudflare chạy bằng Edge trên máy (không cần Node) |
 | `schema.sql` | Lệnh tạo bảng D1 |
 | `docs/HUONG-DAN-CLOUDFLARE.md` | Hướng dẫn bật D1 + Turnstile từng bước |
 | `_headers` | Bảo mật (CSP…) và bộ nhớ đệm |
@@ -49,6 +51,14 @@ Mở `config.js` trên GitHub, bấm biểu tượng bút chì, sửa giá trị
 ## Nhận email (D1, Turnstile)
 
 Xem `docs/HUONG-DAN-CLOUDFLARE.md`. Khi chưa bật, biểu mẫu báo "đang được thiết lập", không mất dữ liệu.
+
+## Trang Đặt mua (`/mua`)
+
+Khách chọn gói, điền email, nhận số tiền, tài khoản, nội dung chuyển khoản (mã đơn) và mã QR (ảnh từ `img.vietqr.io`, đã mở trong CSP `img-src`). Gói, giá và tài khoản ngân hàng **không nằm trong kho này**: hàm `functions/api/dat-mua.js` hỏi máy chủ giấy phép của công ty lúc mở trang; máy chủ chưa có gói đang bán hoặc chưa có tài khoản thì trang chỉ báo «chưa mở bán», không hiện giá.
+- Trang để `noindex`, chưa có trong menu và `sitemap.xml`: mở bán thì thêm liên kết và sitemap.
+- Biến Cloudflare Pages (Settings → Variables and Secrets, loại **Secret**): `MAY_CHU_URL` (địa chỉ máy chủ giấy phép), `KHOA_WEB` (chuỗi ngẫu nhiên dài, trùng thuộc tính `KHOA_WEB` của máy chủ); dùng chung `DB`, `TURNSTILE_SECRET`, `IP_SALT` với phần nhận email. Thiếu `MAY_CHU_URL` thì trang báo chưa mở bán.
+- Chống phá: Turnstile, tối đa 5 lượt đặt mỗi 10 phút một IP (bảng D1 `dat_mua_luot` chỉ giữ IP đã băm và giờ, tự tạo), ô bẫy, chỉ nhận từ chính trang này.
+- Bài thử: `python -X utf8 tools/thu/thu_dat_mua.py` (Edge không giao diện; giả fetch, D1, bộ nhớ đệm).
 
 ## Xem thử trên máy
 

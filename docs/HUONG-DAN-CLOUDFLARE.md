@@ -38,6 +38,11 @@ Tên menu có thể hơi khác khi Cloudflare đổi giao diện; mô tả "Bạ
    *Bạn sẽ thấy:* dòng xanh "Đã ghi nhận".
 3. Vào D1 → **Console**, chạy `SELECT * FROM waitlist ORDER BY id DESC LIMIT 20;` để xem email vừa gửi.
 
+## Phần E. Trang Đặt mua (khi mở bán)
+1. Pages → dự án → **Settings** → **Variables and Secrets** → **Add** → loại **Secret**, tên `MAY_CHU_URL`, dán địa chỉ máy chủ giấy phép (Web app của Apps Script). Làm cho Production và Preview.
+2. Thêm Secret `KHOA_WEB`: một chuỗi chữ-số ngẫu nhiên dài (ví dụ 40 ký tự). Dán **đúng chuỗi đó** vào Thuộc tính tập lệnh `KHOA_WEB` của máy chủ giấy phép (Apps Script → Cài đặt dự án → Thuộc tính tập lệnh). **Không gửi chuỗi này qua chat.**
+3. Triển khai lại (Deployments → Retry deployment). Mở `/mua`: chưa điền gói và tài khoản ở bảng tính của máy chủ thì trang báo «chưa mở bán» là đúng.
+
 ## Việc thường làm
 
 - Xem danh sách: `SELECT email, goi, ngon_ngu, thoi_gian FROM waitlist;`

@@ -177,6 +177,20 @@ th{background:var(--soft)}
 .waitlist textarea{resize:vertical;min-height:120px}
 .waitlist.fb{border-top:0;padding-top:0}
 .waitlist.fb.done .lbl,.waitlist.fb.done select,.waitlist.fb.done textarea{display:none}
+/* B-05: trang Đặt mua */
+.waitlist.mua{border-top:0;padding-top:0;max-width:560px}
+.waitlist.mua input[type=text],.waitlist.mua input[type=tel]{width:100%;font:inherit;padding:11px 12px;border:1px solid #9db7bf;border-radius:10px;margin-bottom:10px}
+.goi-list{border:0;padding:0;margin:0 0 12px}
+.goi-item{display:flex;gap:10px;align-items:center;border:1px solid #9db7bf;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.goi-item:has(input:checked){border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-l)}
+.goi-item input{width:18px;height:18px;flex:none}
+.goi-gia{margin-left:auto;font-weight:700;white-space:nowrap}
+.ck{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:8px;max-width:620px}
+.ck h2{margin-top:0}
+.ck dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px}
+.ck dt{color:var(--muted)}
+.ck dd{margin:0;font-weight:600;word-break:break-all}
+.ck img{display:block;max-width:280px;width:100%;height:auto;margin:8px 0 12px}
 .verbox{background:var(--brand-l);border:1px solid #b9d6dc;color:var(--brand-d);border-radius:12px;padding:12px 16px;font-weight:600;margin:20px 0}
 
 /* Trợ lý AI: ảnh chụp, video, ghi chú */
