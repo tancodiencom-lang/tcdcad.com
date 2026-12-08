@@ -10,12 +10,14 @@ DRAFT = {
     "en": "Version 1.0 – in effect from 2 December 2026.",
 }
 UPD = {"vi": "Cập nhật lần cuối: 02/12/2026", "en": "Last updated: 2 December 2026"}
+# B-05: chính sách quyền riêng tư thêm đặt mua, thanh toán (Google, SePay, VietQR)
+UPD_PRIVACY = {"vi": "Cập nhật lần cuối: 08/12/2026", "en": "Last updated: 8 December 2026"}
 
 
-def page(lang, name, title, intro, sections_html, desc):
+def page(lang, name, title, intro, sections_html, desc, upd=None):
     body = f"""<div class="page-head"><div class="wrap">
   <h1>{title}</h1>
-  <p class="muted">{UPD[lang]}</p>
+  <p class="muted">{(upd or UPD)[lang]}</p>
 </div></div>
 <div class="wrap">
   <div class="verbox" role="note">{DRAFT[lang]}</div>
@@ -114,20 +116,21 @@ def privacy(lang):
             ("Xác nhận không phải máy tự động (Cloudflare Turnstile)", "Tín hiệu trình duyệt do Cloudflare xử lý theo chính sách của họ.", "Chống spam.", "Do Cloudflare quy định."),
             ("Gửi góp ý/báo lỗi trong phần mềm (chỉ khi bạn bấm gửi)", "Ảnh chụp màn hình, bản sao bản vẽ, nhật ký lỗi, nội dung bạn viết.", "Chỉ để tìm và sửa lỗi.", "Xoá tối đa sau 12 tháng."),
             ("Kích hoạt phần mềm", "Mã kích hoạt, mã máy dạng băm, tên máy tính, phiên bản phần mềm.", "Kiểm tra bản quyền và gói sử dụng.", "Trong thời gian bạn còn sử dụng và theo quy định pháp luật."),
+            ("Đặt mua và thanh toán", "Email, tên công ty hoặc người mua và điện thoại (nếu bạn điền), gói, số tiền, mã đơn, ngôn ngữ trang, thời gian đặt; thông tin xuất hoá đơn nếu bạn cung cấp; thông tin giao dịch chuyển khoản vào tài khoản công ty (số tiền, nội dung chuyển khoản, mã giao dịch, thời gian) do ngân hàng và dịch vụ báo có gửi cho chúng tôi.", "Ghi đơn, đối chiếu tiền về, gửi mã kích hoạt, xuất hoá đơn, hoàn tiền, hỗ trợ.", "Theo thời hạn lưu chứng từ kế toán do pháp luật quy định."),
             ("Biểu mẫu góp ý/liên hệ trên website", "Nội dung bạn viết, loại phản hồi, email (nếu bạn điền), ngôn ngữ, thời gian, mã băm của địa chỉ IP (chống spam).", "Xử lý góp ý, báo lỗi, yêu cầu về dữ liệu cá nhân.", "Đến khi xử lý xong và tối đa 12 tháng."),
             ("Trợ lý AI (chỉ khi bạn bật và nhập khoá API của bạn)", "Câu hỏi và nội dung bạn chọn gửi được gửi từ máy bạn trực tiếp tới nhà cung cấp AI (Claude của Anthropic) bằng khoá của bạn. Chúng tôi không nhận nội dung này.", "Tạo câu trả lời cho bạn.", "Theo chính sách của nhà cung cấp AI. Đừng nhập thông tin nhạy cảm. Khoá API của bạn lưu trên máy bạn."),
         ]
         tbl = '<div class="tablewrap"><table><thead><tr><th>Trường hợp</th><th>Dữ liệu</th><th>Mục đích</th><th>Thời gian lưu</th></tr></thead><tbody>' + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows) + "</tbody></table></div>"
         s += sec("2. Dữ liệu chúng tôi xử lý", tbl)
         s += sec("3. Căn cứ xử lý", "<p>Sự đồng ý của bạn (ví dụ khi tick đồng ý nhận thông báo, bật trợ lý AI, bấm gửi báo lỗi) và việc thực hiện dịch vụ bạn yêu cầu (kích hoạt, hỗ trợ).</p>")
-        s += sec("4. Chia sẻ và chuyển dữ liệu", "<p>Chúng tôi chỉ chia sẻ dữ liệu với: nhà cung cấp hạ tầng (Cloudflare) để vận hành website và lưu danh sách email; nhà cung cấp AI khi bạn bật trợ lý AI; cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu. Một số nhà cung cấp có thể xử lý dữ liệu ngoài lãnh thổ Việt Nam; việc chuyển dữ liệu ra nước ngoài (nếu có) được thực hiện theo quy định của pháp luật.</p>")
+        s += sec("4. Chia sẻ và chuyển dữ liệu", "<p>Chúng tôi chỉ chia sẻ dữ liệu với: nhà cung cấp hạ tầng (Cloudflare) để vận hành website và lưu danh sách email; Google, nơi chạy máy chủ bản quyền và lưu sổ đơn hàng, kích hoạt; dịch vụ báo có của ngân hàng (SePay) để biết tiền đã về; dịch vụ tạo mã QR VietQR: khi bạn đặt mua, trình duyệt của bạn tải ảnh mã QR từ VietQR kèm số tài khoản công ty, số tiền và mã đơn (không kèm email, tên, điện thoại của bạn); nhà cung cấp AI khi bạn bật trợ lý AI; cơ quan nhà nước có thẩm quyền khi pháp luật yêu cầu. Một số nhà cung cấp có thể xử lý dữ liệu ngoài lãnh thổ Việt Nam; việc chuyển dữ liệu ra nước ngoài (nếu có) được thực hiện theo quy định của pháp luật.</p>")
         s += sec("5. Quyền của bạn", "<p>Theo Nghị định 13/2023/NĐ-CP, bạn có quyền: được biết, đồng ý hoặc không đồng ý, <strong>xem</strong>, <strong>sửa</strong>, <strong>xoá</strong> dữ liệu, hạn chế xử lý, phản đối xử lý, <strong>rút lại sự đồng ý</strong>, khiếu nại và yêu cầu bồi thường theo pháp luật. Để thực hiện, hãy gửi yêu cầu qua " + MAIL + " (chọn loại “Yêu cầu về dữ liệu cá nhân”), nêu rõ email/mã máy liên quan. Chúng tôi sẽ phản hồi trong thời hạn pháp luật quy định.</p>")
         s += sec("6. Huỷ nhận email", "<p>Bạn có thể huỷ bất cứ lúc nào bằng cách gửi yêu cầu qua biểu mẫu liên hệ; chúng tôi sẽ xoá email của bạn khỏi danh sách.</p>")
         s += sec("7. Bảo mật", "<p>Chúng tôi dùng các biện pháp kỹ thuật hợp lý để bảo vệ dữ liệu (kết nối HTTPS, hạn chế người truy cập danh sách email, địa chỉ IP chỉ lưu dạng băm). Không có hệ thống nào an toàn tuyệt đối; nếu xảy ra sự cố, Chúng tôi sẽ thông báo theo quy định pháp luật.</p>")
         s += sec("8. Trẻ em", "<p>Dịch vụ không hướng tới trẻ em dưới 16 tuổi. Nếu bạn là phụ huynh và cho rằng con bạn đã gửi dữ liệu cho chúng tôi, hãy liên hệ để được xoá.</p>")
         s += sec("9. Thay đổi chính sách", "<p>Chúng tôi sẽ đăng bản mới kèm ngày cập nhật. Thay đổi quan trọng sẽ được báo trước.</p>")
         s += sec("10. Liên hệ", f"<p>{CO}<br>{MAIL}</p>")
-        return page(lang, "privacy.html", "Chính sách quyền riêng tư", intro, s, "Chính sách quyền riêng tư của TCD CAD theo Nghị định 13/2023/NĐ-CP .")
+        return page(lang, "privacy.html", "Chính sách quyền riêng tư", intro, s, "Chính sách quyền riêng tư của TCD CAD theo Nghị định 13/2023/NĐ-CP .", upd=UPD_PRIVACY)
     intro = f"<p>This policy explains how {CO} (“we”) handles personal data when you use tcdcad.com and the TCD CAD software, in line with Vietnam’s Decree 13/2023/ND-CP on personal data protection.</p>"
     s = ""
     s += sec("1. Key principles", ul([
@@ -141,20 +144,21 @@ def privacy(lang):
         ("Human check (Cloudflare Turnstile)", "Browser signals processed by Cloudflare under its own policy.", "Spam prevention.", "Set by Cloudflare."),
         ("Feedback/bug report in the software (only when you press send)", "Screenshots, a copy of the drawing, error logs, what you write.", "Only to find and fix bugs.", "Deleted after 12 months at most."),
         ("Software activation", "Activation code, hashed machine ID, computer name, software version.", "Check licence and plan.", "While you use the software and as law requires."),
+        ("Ordering and payment", "Email, company or buyer name and phone (if you give them), plan, amount, order code, page language, order time; invoice details if you provide them; details of the bank transfer into the company account (amount, transfer description, transaction ID, time) sent to us by the bank and the payment notification service.", "Record the order, match the payment, send the activation code, issue the invoice, handle refunds and support.", "For the retention period for accounting records set by law."),
         ("Feedback/contact form on the website", "What you write, the type of feedback, email (if you give it), language, time, and a hash of your IP address (anti-spam).", "Handle feedback, bug reports and personal data requests.", "Until handled and at most 12 months."),
         ("AI assistant (only if you turn it on and enter your API key)", "The questions and content you choose to send go from your computer directly to the AI provider (Anthropic’s Claude) using your key. We do not receive this content.", "Produce an answer for you.", "Per the AI provider’s policy. Do not enter sensitive information. Your API key is stored on your computer."),
     ]
     tbl = '<div class="tablewrap"><table><thead><tr><th>Situation</th><th>Data</th><th>Purpose</th><th>Retention</th></tr></thead><tbody>' + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows) + "</tbody></table></div>"
     s += sec("2. Data we process", tbl)
     s += sec("3. Legal basis", "<p>Your consent (for example ticking the consent box, turning on the AI assistant, pressing send on a bug report) and performing the service you request (activation, support).</p>")
-    s += sec("4. Sharing and transfers", "<p>We share data only with: our infrastructure provider (Cloudflare) to run the website and store the email list; the AI provider if you turn on the AI assistant; and competent authorities when the law requires. Some providers may process data outside Vietnam; any cross-border transfer is carried out as the law requires.</p>")
+    s += sec("4. Sharing and transfers", "<p>We share data only with: our infrastructure provider (Cloudflare) to run the website and store the email list; Google, where the licence server runs and the order and activation records are kept; the bank payment notification service (SePay) so we know a payment has arrived; the VietQR QR-code service: when you order, your browser loads the QR image from VietQR with the company account number, the amount and the order code (not your email, name or phone); the AI provider if you turn on the AI assistant; and competent authorities when the law requires. Some providers may process data outside Vietnam; any cross-border transfer is carried out as the law requires.</p>")
     s += sec("5. Your rights", "<p>Under Decree 13/2023/ND-CP you may: be informed, give or refuse consent, <strong>access</strong>, <strong>correct</strong> and <strong>delete</strong> your data, restrict or object to processing, <strong>withdraw consent</strong>, complain and claim damages as the law provides. To exercise them, send a request through the " + MAIL + " (choose “Personal data request”) stating the relevant email or machine ID. We will respond within the time limit set by law.</p>")
     s += sec("6. Unsubscribing", "<p>You can unsubscribe at any time through the contact form; we will remove your email from the list.</p>")
     s += sec("7. Security", "<p>We use reasonable technical measures (HTTPS, restricted access to the email list, IP addresses stored only as hashes). No system is perfectly secure; if an incident occurs we will notify as the law requires.</p>")
     s += sec("8. Children", "<p>The service is not directed to children under 16. If you are a parent and believe your child has sent us data, contact us for deletion.</p>")
     s += sec("9. Changes", "<p>We will publish new versions with their date. Important changes will be announced in advance.</p>")
     s += sec("10. Contact", f"<p>{CO}<br>{MAIL}</p>")
-    return page(lang, "privacy.html", "Privacy Policy", intro, s, "TCD CAD Privacy Policy under Decree 13/2023/ND-CP .")
+    return page(lang, "privacy.html", "Privacy Policy", intro, s, "TCD CAD Privacy Policy under Decree 13/2023/ND-CP .", upd=UPD_PRIVACY)
 
 
 # ---------------------------------------------------------------- OPEN SOURCE
