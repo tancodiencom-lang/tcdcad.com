@@ -58,3 +58,17 @@ Biểu mẫu "Góp ý và liên hệ" trên website ghi vào bảng `phan_hoi` (
 - Loại: `gop_y` (góp ý), `bao_loi` (báo lỗi), `du_lieu` (yêu cầu về dữ liệu cá nhân: phải xử lý theo Chính sách quyền riêng tư).
 - Đánh dấu đã xử lý: `UPDATE phan_hoi SET trang_thai = 'xong' WHERE id = 12;`
 - Xoá theo yêu cầu của khách: `DELETE FROM phan_hoi WHERE email = 'a@b.vn';`
+
+## Phần F. Tự nhận tiền chuyển khoản (khi bán tự động, B-06)
+
+Khoảng 15 phút. **Không gửi các khoá qua chat**: tự tạo, dán thẳng vào từng chỗ.
+1. **SePay** (sepay.vn): tạo tài khoản, nối tài khoản ngân hàng nhận tiền bán của công ty.
+2. SePay → **Webhooks** → **Thêm webhook**: sự kiện «Có tiền vào»; địa chỉ `https://tcdcad.com/api/bao-co`; kiểu chứng thực **API Key**, dán một chuỗi chữ-số ngẫu nhiên dài (từ 32 ký tự, gọi là khoá SePay); định dạng dữ liệu **JSON**; bật «Tự động gửi lại khi server trả lỗi».
+3. Cloudflare Pages → dự án → **Settings** → **Variables and Secrets** → thêm loại **Secret** (cho Production và Preview):
+   - `KHOA_SEPAY`: đúng khoá SePay ở bước 2.
+   - `KHOA_BAO_CO`: một chuỗi ngẫu nhiên khác, từ 32 ký tự.
+   - `MAY_CHU_URL`: địa chỉ máy chủ giấy phép (đã có nếu làm Phần E).
+   - `TAI_KHOAN_NHAN`: số tài khoản nhận tiền bán (bắt buộc: SePay nối nhiều tài khoản thì khoản vào tài khoản khác bị bỏ qua, không cấp mã).
+   - Nên đặt xong bước 3 và 4 trước khi tạo webhook ở bước 2: webhook gửi tới lúc hàm thiếu biến thì nhận lỗi 503, khoản tiền về lúc đó không vào sổ (phải đối soát tay).
+4. Máy chủ giấy phép (Apps Script → Cài đặt dự án → Thuộc tính tập lệnh): `KHOA_BAO_CO` = đúng chuỗi ở bước 3. Khi đã cấp quyền gửi thư cho máy chủ: thêm `TU_GUI_THU` = `co` (tự cấp mã, gửi thư cho khách) và `EMAIL_BAO` (email nhận báo khoản cần xem). Chưa có `TU_GUI_THU` thì máy chủ chỉ khớp đơn, người cấp mã bằng menu.
+5. Triển khai lại trang (Deployments → Retry deployment). Thử: ghi một đơn nhỏ bằng menu của bảng tính, chuyển đúng số tiền với nội dung là mã đơn; trang `TienVe` của bảng tính có dòng mới.
