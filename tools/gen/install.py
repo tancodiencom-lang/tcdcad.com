@@ -12,12 +12,16 @@ I = {
     desc="Cách cài TCD CAD trên Windows từng bước có ảnh, và cách xử lý khi Windows hiện hộp xanh cảnh báo “Windows protected your PC”.",
     h1="Hướng dẫn cài đặt", lead="Từng bước có ảnh, và cách xử lý khi Windows hiện cảnh báo.",
     secs=[
-        ("Trước khi cài", "<p>Tải bộ cài ở mục <a href=\"/#download\">Tải về</a> trên trang chủ. Nên kiểm tra mã SHA-256 theo <a href=\"/guide.html\">Hướng dẫn</a> trước khi chạy. Ảnh dưới đây chụp bộ cài tiếng Anh của Windows; màn hình của bạn có thể khác đôi chút.</p>"),
+        ("Trước khi cài", "<p>Tải TCD CAD ở mục <a href=\"/#download\">Tải về</a> trên trang chủ. Nên kiểm tra mã SHA-256 của tệp tải về theo <a href=\"/guide.html\">Hướng dẫn</a> trước khi cài. Ảnh dưới đây chụp bộ cài tiếng Anh của Windows; màn hình của bạn có thể khác đôi chút.</p>"),
         ("Nếu Chrome chặn tệp tải về", "<p>Bộ cài còn mới, ít người tải và chưa có chữ ký số, nên Chrome có thể xếp vào loại tệp đáng nghi (tệp ít gặp hoặc lạ) và báo đã chặn tệp thay vì lưu (bản tiếng Anh ghi <strong>Suspicious download blocked</strong>). Chỉ làm tiếp khi bạn tải bộ cài từ tcdcad.com:</p>"
             + ol(["Bấm <strong>Ctrl+J</strong> để mở danh sách tệp đã tải xuống của Chrome.",
-                  "Ở dòng bộ cài TCD CAD, chọn <strong>Tải tệp đáng ngờ xuống</strong> (Download suspicious file).",
-                  "Kiểm tra mã SHA-256 của tệp theo <a href=\"/guide.html\">Hướng dẫn</a>. Khớp thì chạy bộ cài; khác thì xoá tệp và tải lại."])
+                  "Ở dòng tệp TCD CAD, chọn <strong>Tải tệp đáng ngờ xuống</strong> (Download suspicious file).",
+                  "Kiểm tra mã SHA-256 của tệp theo <a href=\"/guide.html\">Hướng dẫn</a>. Khớp thì giải nén và cài; khác thì xoá tệp và tải lại."])
             + "<p>Không cần tắt tính năng bảo vệ nào của Chrome.</p>"),
+        ("Giải nén tệp tải về", "<p>Tệp tải về là một tệp nén <span class=\"code\">TCD_CAD_Setup_…zip</span>. Bên trong có bộ cài và lối tắt <strong>Hướng dẫn cài đặt</strong> mở lại trang này.</p>"
+            + ol(["Bấm chuột phải vào tệp <span class=\"code\">TCD_CAD_Setup_…zip</span> vừa tải, chọn <strong>Extract All</strong> (Giải nén tất cả), rồi bấm <strong>Extract</strong> (Giải nén).",
+                  "Thư mục vừa giải nén mở ra, có hai tệp: bộ cài <span class=\"code\">TCD_CAD_Setup_…exe</span> và lối tắt <strong>Hướng dẫn cài đặt</strong>.",
+                  "Bấm đúp vào bộ cài để cài. Windows có thể hiện cảnh báo: xem các mục dưới đây."])),
         ("Nếu Windows hiện hộp xanh “Windows protected your PC”", "<p>Bộ cài bản beta chưa có chữ ký số của nhà phát hành, nên khi chạy lần đầu Windows có thể hiện hộp xanh cảnh báo và ghi “Unknown publisher”. Đây là cách Windows xử lý mọi phần mềm chưa có chữ ký hoặc còn ít người dùng, không có nghĩa là tệp bị lỗi. Chỉ làm tiếp khi bạn tải bộ cài từ tcdcad.com và mã SHA-256 khớp.</p>"
             + ol(["Ở hộp xanh, <strong>chưa</strong> có nút chạy. Bấm chữ <strong>More info</strong> (Thông tin thêm) ở góc trái, chỗ mũi tên vàng.", "Một nút mới hiện ra. Bấm <strong>Run anyway</strong> (Vẫn chạy) ở góc dưới bên phải.", "Bộ cài mở ra. Làm tiếp các bước bên dưới."])
             + fig(6, 557, 532, "Hộp xanh Windows protected your PC, mũi tên chỉ vào More info") + fig(7, 1000, 836, "Sau khi bấm More info, bấm Run anyway")
@@ -40,12 +44,16 @@ I = {
     desc="How to install TCD CAD on Windows step by step with pictures, and what to do when Windows shows the blue “Windows protected your PC” warning.",
     h1="Installation guide", lead="Step by step with pictures, and what to do if Windows shows a warning.",
     secs=[
-        ("Before you install", "<p>Download the installer in the <a href=\"/en/#download\">Download</a> section on the home page. We recommend checking the SHA-256 hash as described in the <a href=\"/en/guide.html\">Guide</a> before running it. Your screens may differ slightly from the pictures.</p>"),
+        ("Before you install", "<p>Download TCD CAD in the <a href=\"/en/#download\">Download</a> section on the home page. We recommend checking the SHA-256 hash of the download as described in the <a href=\"/en/guide.html\">Guide</a> before installing. Your screens may differ slightly from the pictures.</p>"),
         ("If Chrome blocks the download", "<p>The installer is new, has few downloads and is not yet signed, so Chrome may treat it as a suspicious (uncommon or unfamiliar) file and block it instead of saving it, with the message <strong>Suspicious download blocked</strong>. Continue only if you downloaded the installer from tcdcad.com:</p>"
             + ol(["Press <strong>Ctrl+J</strong> to open Chrome’s list of downloads.",
-                  "On the TCD CAD installer line, choose <strong>Download suspicious file</strong>.",
-                  "Check the file’s SHA-256 hash as described in the <a href=\"/en/guide.html\">Guide</a>. If it matches, run the installer; if not, delete the file and download it again."])
+                  "On the TCD CAD file line, choose <strong>Download suspicious file</strong>.",
+                  "Check the file’s SHA-256 hash as described in the <a href=\"/en/guide.html\">Guide</a>. If it matches, unzip and install; if not, delete the file and download it again."])
             + "<p>You do not need to turn off any Chrome protection.</p>"),
+        ("Unzip the download", "<p>The download is a compressed file <span class=\"code\">TCD_CAD_Setup_…zip</span>. It contains the installer and an <strong>Installation guide</strong> shortcut (named “Hướng dẫn cài đặt”) that opens this page.</p>"
+            + ol(["Right-click the downloaded <span class=\"code\">TCD_CAD_Setup_…zip</span>, choose <strong>Extract All</strong>, then click <strong>Extract</strong>.",
+                  "The extracted folder opens with two files: the installer <span class=\"code\">TCD_CAD_Setup_…exe</span> and the guide shortcut.",
+                  "Double-click the installer to install. Windows may show a warning: see the sections below."])),
         ("If Windows shows the blue “Windows protected your PC” box", "<p>The beta installer is not yet signed with a publisher certificate, so the first time you run it Windows may show a blue warning with “Unknown publisher”. Windows does this for any software that is unsigned or still has few users; it does not mean the file is damaged. Continue only if you downloaded the installer from tcdcad.com and the SHA-256 hash matches.</p>"
             + ol(["On the blue box there is <strong>no</strong> run button yet. Click <strong>More info</strong> at the left, where the yellow arrow points.", "A new button appears. Click <strong>Run anyway</strong> at the bottom right.", "The installer opens. Continue with the steps below."])
             + fig(6, 557, 532, "Blue Windows protected your PC box with an arrow pointing at More info") + fig(7, 1000, 836, "After clicking More info, click Run anyway")

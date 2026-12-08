@@ -36,12 +36,15 @@ Mở `config.js` trên GitHub, bấm biểu tượng bút chì, sửa giá trị
 
 ## Khi có bản cài mới
 
-1. Tải bộ cài lên `dl.tcdcad.com` (tên tệp `TCD_CAD_Setup_Latest.exe`).
-2. Tính SHA-256 (Windows PowerShell): `Get-FileHash TCD_CAD_Setup_Latest.exe -Algorithm SHA256`.
+Kịch bản phát hành của công ty làm các bước này; ghi ở đây để biết dạng tệp.
+
+1. Tải lên `dl.tcdcad.com`: bộ cài `TCD_CAD_Setup_<bản>.exe` và tệp khách tải `TCD_CAD_Setup_<bản>.zip` (bộ cài và lối tắt «Hướng dẫn cài đặt» mở `install.html`).
+2. Tính SHA-256 của tệp khách tải (Windows PowerShell): `Get-FileHash TCD_CAD_Setup_<bản>.zip -Algorithm SHA256`.
 3. Sửa `version.json`:
    ```json
-   { "version": "1.0.0", "date": "2026-12-15", "size_bytes": 48000000, "sha256": "chữ-thường-64-ký-tự" }
+   { "version": "1.0.4", "date": "2026-12-15", "size_bytes": 48000000, "sha256": "chữ-thường-64-ký-tự", "file": "TCD_CAD_Setup_1.0.4.zip" }
    ```
+   `size_bytes`, `sha256` là của tệp trong `file`. Nút tải (`/tai`) chuyển tới `https://dl.tcdcad.com/<file>` khi `file` đúng dạng `TCD_CAD_Setup_<version>.zip` (hoặc `.exe`); thiếu `file` thì tới `TCD_CAD_Setup_<version>.exe`.
 4. Thêm một mục ở ĐẦU `changelog.json` (mới nhất trên cùng):
    ```json
    [ { "version": "1.0.0", "date": "2026-12-15", "vi": ["Bản phát hành đầu tiên"], "en": ["First release"] } ]
