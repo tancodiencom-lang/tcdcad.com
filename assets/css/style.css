@@ -189,8 +189,9 @@ th{background:var(--soft)}
 .ck h2{margin-top:0}
 .ck dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px}
 .ck dt{color:var(--muted)}
-.ck dd{margin:0;font-weight:600;word-break:break-all}
+.ck dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .ck img{display:block;max-width:280px;width:100%;height:auto;margin:8px 0 12px}
+@media (max-width:480px){.ck dl{grid-template-columns:1fr;gap:0}.ck dd{margin-bottom:8px}}
 .verbox{background:var(--brand-l);border:1px solid #b9d6dc;color:var(--brand-d);border-radius:12px;padding:12px 16px;font-weight:600;margin:20px 0}
 
 /* Trợ lý AI: ảnh chụp, video, ghi chú */
