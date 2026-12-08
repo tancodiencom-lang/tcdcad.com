@@ -48,13 +48,20 @@ async function dem({ request, env }) {
   ).bind(thoiGian, phienBan, ngonNgu, chu(cf.country), chu(cf.region), chu(cf.city), nguon).run();
 }
 
-// Chuyển tới bộ cài đúng số bản trong version.json. Tệp có số bản không bao giờ bị ghi đè, nên bộ đệm Cloudflare
+// Chuyển tới tệp đúng số bản trong version.json. Tệp có số bản không bao giờ bị ghi đè, nên bộ đệm Cloudflare
 // luôn đúng, và trang tải (số bản, SHA-256) đổi cùng lúc với tệp khách nhận. Không nhận địa chỉ từ người gọi.
+// Có `file` (tệp nén .zip gồm bộ cài và lối tắt hướng dẫn, hoặc bộ cài .exe) đúng số bản thì chuyển tới tệp đó;
+// không có thì tới bộ cài .exe như trước.
 async function tepTheoBan(request, env) {
   try {
     const r = await env.ASSETS.fetch(new URL('/version.json', request.url));
-    const v = String((await r.json()).version || '');
-    if (/^\d+\.\d+\.\d+$/.test(v)) return `https://dl.tcdcad.com/TCD_CAD_Setup_${v}.exe`;
+    const j = await r.json();
+    const v = String(j.version || '');
+    if (/^\d+\.\d+\.\d+$/.test(v)) {
+      const f = String(j.file || '');
+      if (f === `TCD_CAD_Setup_${v}.zip` || f === `TCD_CAD_Setup_${v}.exe`) return `https://dl.tcdcad.com/${f}`;
+      return `https://dl.tcdcad.com/TCD_CAD_Setup_${v}.exe`;
+    }
   } catch (_) { /* dùng tệp mới nhất */ }
   return TEP_MOI_NHAT;
 }
