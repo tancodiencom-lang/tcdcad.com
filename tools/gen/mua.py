@@ -2,6 +2,7 @@
 Gói và giá lấy từ máy chủ lúc mở trang (/api/dat-mua); chưa mở bán thì chỉ hiện «sắp mở bán», không hiện giá.
 Trang để noindex, chưa vào menu và sitemap cho tới khi giám đốc mở bán (B-13)."""
 from common import *
+from legal import BAN_DONG_Y
 
 M = {
 "vi": dict(
@@ -60,7 +61,7 @@ def mua_page(lang):
   <label class="lbl" for="mua-dt">{a['dt']}</label>
   <input type="tel" id="mua-dt" name="dien_thoai" autocomplete="tel" inputmode="tel" maxlength="30">
   <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label class="check"><input type="checkbox" name="consent" required><span>{a['cons']}</span></label>
+  <label class="check"><input type="checkbox" name="consent" required data-ban="{BAN_DONG_Y}"><span>{a['cons']}</span></label>
   <div class="ts" data-turnstile></div>
   <button class="btn btn-block" type="submit">{a['btn']}</button>
   <p class="form-msg" role="status" aria-live="polite"></p>
@@ -74,4 +75,4 @@ def mua_page(lang):
 </section>
 </div></div>"""
     return shell(lang, "mua.html", a["title"], a["desc"], body, robots="noindex, nofollow",
-                 extra_head='<script src="/assets/js/mua.js?v=1" defer></script>\n')
+                 extra_head='<script src="/assets/js/mua.js?v=2" defer></script>\n')

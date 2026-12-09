@@ -102,7 +102,7 @@
     var btn = form.querySelector('button[type=submit]'); btn.disabled = true; say(MSG.sending);
     var body = {
       goi: chon.value, email: email, ten: form.elements.ten.value.trim(), dien_thoai: form.elements.dien_thoai.value.trim(),
-      lang: lang, consent: true, website: form.elements.website.value, token: token
+      lang: lang, consent: true, ban_dong_y: form.elements.consent.getAttribute('data-ban') || '', website: form.elements.website.value, token: token
     };
     fetch('/api/dat-mua', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })

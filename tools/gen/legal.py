@@ -14,6 +14,16 @@ UPD = {"vi": "Cập nhật lần cuối: 02/12/2026", "en": "Last updated: 2 Dec
 UPD_PRIVACY = {"vi": "Cập nhật lần cuối: 08/12/2026", "en": "Last updated: 8 December 2026"}
 
 
+def _ngay(s):
+    d, m, y = s.rsplit(" ", 1)[1].split("/")
+    return f"{y}-{m}-{d}"
+
+
+# B-29: phiên bản Điều khoản và Quyền riêng tư khách tích đồng ý ở trang Đặt mua; máy chủ ghi vào cột DongY của đơn.
+# Lấy từ ngày cập nhật ở trên nên tự đổi khi sửa hai trang này.
+BAN_DONG_Y = f"dk-{_ngay(UPD['vi'])}_rt-{_ngay(UPD_PRIVACY['vi'])}"
+
+
 def page(lang, name, title, intro, sections_html, desc, upd=None):
     body = f"""<div class="page-head"><div class="wrap">
   <h1>{title}</h1>

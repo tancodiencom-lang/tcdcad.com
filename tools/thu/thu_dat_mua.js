@@ -50,7 +50,7 @@ function yeuCau(body, h) {
   return { url: 'https://tcdcad.com/api/dat-mua', method: 'POST', headers: { get: function (k) { var v = hd[k.toLowerCase()]; return v === undefined ? null : v; } },
     text: async function () { return chu; } };
 }
-function don(o) { var b = { goi: '1nam', email: 'Khach@Vi.Du', ten: 'Công ty A', dien_thoai: '0912', lang: 'vi', consent: true, website: '', token: 'tk' }; for (var k in o) b[k] = o[k]; return b; }
+function don(o) { var b = { goi: '1nam', email: 'Khach@Vi.Du', ten: 'Công ty A', dien_thoai: '0912', lang: 'vi', consent: true, ban_dong_y: 'dk-2026-12-02_rt-2026-12-08', website: '', token: 'tk' }; for (var k in o) b[k] = o[k]; return b; }
 async function guiDon(o, e, h) { var r = await onRequestPost({ request: yeuCau(don(o), h), env: e || env() }); return { s: r.status, j: await r.json() }; }
 async function layGoi(e) { var cho = []; var r = await onRequestGet({ request: new Request('https://tcdcad.com/api/dat-mua'), env: e || env(), waitUntil: function (p) { cho.push(p); } }); await Promise.all(cho); return { s: r.status, j: await r.json(), cc: r.headers.get('Cache-Control') }; }
 
@@ -84,8 +84,11 @@ function dung(x, ghi) { if (!x) throw new Error(ghi || 'sai'); }
     dung(r.j.qr.indexOf('https://img.vietqr.io/image/') === 0, 'qr');
     var v = GUI[1].v;
     bang_(v.hanh_dong, 'dat_hang'); bang_(v.email, 'khach@vi.du'); bang_(v.goi, '1nam'); bang_(v.ten, 'Công ty A'); bang_(v.khoa_web, 'kw');
+    bang_(v.ban_dong_y, 'dk-2026-12-02_rt-2026-12-08', 'B-29: gửi phiên bản đã đồng ý');
     bang_(DONG.length, 1, 'ghi lượt'); dung(DONG[0].ip_bam.length === 64 && DONG[0].ip_bam.indexOf('1.2.3.4') < 0, 'IP băm');
     r = await guiDon({}); bang_(GUI[3].v.khoa_web, undefined, 'không đặt KHOA_WEB thì không gửi');
+    r = await guiDon({ ban_dong_y: '=HYPERLINK("x")' }); bang_(GUI[5].v.ban_dong_y, '', 'B-29: phiên bản sai dạng thì bỏ');
+    r = await guiDon({ ban_dong_y: undefined }); bang_(GUI[7].v.ban_dong_y, '', 'B-29: trang cũ không gửi phiên bản');
   });
   await thu('POST: ảnh QR lạ bị bỏ', async function () {
     var cu = MC; MC = function (v) { var o = cu(v); o.qr = 'https://xau.vn/a.svg'; return o; };
