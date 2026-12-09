@@ -12,6 +12,8 @@ const MAX_BODY = 4096;
 const WINDOW_MIN = 10;
 const MAX_PER_WINDOW = 5;
 const QR_GOC = 'https://img.vietqr.io/image/';
+// B-29: phiên bản Điều khoản và Quyền riêng tư khách đã tích đồng ý (trang Đặt mua gửi); máy chủ ghi vào cột DongY của đơn.
+const BAN_DONG_Y_RE = /^dk-\d{4}-\d{2}-\d{2}_rt-\d{4}-\d{2}-\d{2}$/;
 // Mã lỗi của máy chủ → mã lỗi trang web, mã HTTP.
 const LOI = {
   chua_mo_ban: ['not_open', 409], goi_sai: ['invalid_plan', 400], email_sai: ['invalid_email', 400],
@@ -128,7 +130,8 @@ export async function onRequestPost({ request, env }) {
   await env.DB.prepare('INSERT INTO dat_mua_luot (ip_bam, thoi_gian) VALUES (?, ?)').bind(ipHash, new Date().toISOString()).run();
   await env.DB.prepare('DELETE FROM dat_mua_luot WHERE thoi_gian < ?').bind(new Date(Date.now() - 86400000).toISOString()).run();
 
-  const v = { hanh_dong: 'dat_hang', goi, email, ten, dien_thoai: dienThoai, ngon_ngu: lang };
+  const banDongY = typeof body.ban_dong_y === 'string' && BAN_DONG_Y_RE.test(body.ban_dong_y) ? body.ban_dong_y : '';
+  const v = { hanh_dong: 'dat_hang', goi, email, ten, dien_thoai: dienThoai, ngon_ngu: lang, ban_dong_y: banDongY };
   if (env.KHOA_WEB) v.khoa_web = env.KHOA_WEB;
   let r;
   try { r = await hoiMayChu(env, v); } catch (_) { return json({ ok: false, error: 'server_unavailable' }, 502); }

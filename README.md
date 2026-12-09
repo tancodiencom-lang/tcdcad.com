@@ -61,6 +61,7 @@ Khách chọn gói, điền email, nhận số tiền, tài khoản, nội dung 
 - Trang để `noindex`, chưa có trong menu và `sitemap.xml`: mở bán thì thêm liên kết và sitemap.
 - Biến Cloudflare Pages (Settings → Variables and Secrets, loại **Secret**): `MAY_CHU_URL` (địa chỉ máy chủ giấy phép), `KHOA_WEB` (bắt buộc; chuỗi ngẫu nhiên dài, trùng thuộc tính `KHOA_WEB` của máy chủ); dùng chung `DB`, `TURNSTILE_SECRET`, `IP_SALT` với phần nhận email. Thiếu `MAY_CHU_URL` thì trang báo chưa mở bán.
 - Chống phá: Turnstile, tối đa 5 lượt đặt mỗi 10 phút một IP (bảng D1 `dat_mua_luot` chỉ giữ IP đã băm và giờ, tự tạo), ô bẫy, chỉ nhận từ chính trang này.
+- Bằng chứng đồng ý (B-29): ô đồng ý mang `data-ban` = phiên bản Điều khoản và Quyền riêng tư (`BAN_DONG_Y` trong `tools/gen/legal.py`, lấy từ ngày cập nhật hai trang); trang gửi kèm đơn, hàm kiểm dạng rồi chuyển máy chủ; máy chủ ghi giờ, phiên bản, ngôn ngữ trang vào cột DongY của đơn.
 - Bài thử: `python -X utf8 tools/thu/thu_dat_mua.py` (Edge không giao diện; giả fetch, D1, bộ nhớ đệm).
 
 ## Xem thử trên máy
