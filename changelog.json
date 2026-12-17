@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.5",
+    "date": "2026-12-17",
+    "vi": [
+      "Sửa lỗi đổi tên layer, block làm mất dữ liệu gắn kèm."
+    ],
+    "en": [
+      "Fixed renaming layers and blocks losing the data attached to them."
+    ]
+  },
+  {
     "version": "1.0.4",
     "date": "2026-12-15",
     "vi": [
