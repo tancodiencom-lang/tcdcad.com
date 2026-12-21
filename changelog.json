@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.6",
+    "date": "2026-12-22",
+    "vi": [
+      "Sửa lỗi cửa block động mất tính năng kéo, lật khi chép, chèn tệp, gắn xref, lưu tên mới; ô nhập số khi bật Dynamic Input giống AutoCAD."
+    ],
+    "en": [
+      "Fixed dynamic blocks such as doors losing their stretch and flip actions when copied, inserted from a file, bound from an xref or saved under a new name; number prompts with Dynamic Input on now look like AutoCAD."
+    ]
+  },
+  {
     "version": "1.0.5",
     "date": "2026-12-17",
     "vi": [
