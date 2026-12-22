@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.8",
+    "date": "2026-12-23",
+    "vi": [
+      "Bộ cập nhật tự tải tiếp khi mạng chập chờn và chỉ cho một cửa sổ TCD cập nhật một lúc (có tác dụng từ lần cập nhật sau bản này); giữ khung chữ khi lưu DWG; hộp Options giữ một cỡ khi chuyển tab; bảng Properties của chữ đủ dòng như AutoCAD."
+    ],
+    "en": [
+      "The updater resumes stalled downloads and lets only one TCD window update at a time (from the update after this version); text frames are kept when saving DWG; the Options dialog keeps one size across tabs; the Properties palette shows every text row as in AutoCAD."
+    ]
+  },
+  {
     "version": "1.0.7",
     "date": "2026-12-22",
     "vi": [
