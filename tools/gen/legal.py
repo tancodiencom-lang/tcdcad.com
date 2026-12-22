@@ -11,7 +11,7 @@ DRAFT = {
 }
 UPD = {"vi": "Cập nhật lần cuối: 02/12/2026", "en": "Last updated: 2 December 2026"}
 # B-05: chính sách quyền riêng tư thêm đặt mua, thanh toán (Google, SePay, VietQR)
-UPD_PRIVACY = {"vi": "Cập nhật lần cuối: 08/12/2026", "en": "Last updated: 8 December 2026"}
+UPD_PRIVACY = {"vi": "Cập nhật lần cuối: 22/12/2026", "en": "Last updated: 22 December 2026"}
 
 
 def _ngay(s):
@@ -122,6 +122,7 @@ def privacy(lang):
         rows = [
             ("Website", "Lựa chọn ngôn ngữ (lưu trong trình duyệt của bạn, không gửi cho chúng tôi). Nhà cung cấp hạ tầng (Cloudflare) có thể ghi nhật ký kỹ thuật như địa chỉ IP, thời gian truy cập.", "Hiển thị đúng ngôn ngữ; vận hành và bảo mật website.", "Theo nhật ký của nhà cung cấp hạ tầng."),
             ("Tải bộ cài trên website", "Ngày giờ tải, phiên bản, ngôn ngữ trang; quốc gia, tỉnh/thành phố ước lượng từ kết nối (từ 04/12/2026); tên trang web đã dẫn bạn tới (nhớ tạm trong phiên trình duyệt). Không lưu địa chỉ IP, cookie hay thông tin máy.", "Đếm và phân tích lượt tải để cải thiện phần mềm và việc giới thiệu.", "Lưu lâu dài để phân tích; không gắn với danh tính người tải."),
+            ("Phần mềm tự kiểm tra và tải bản mới", "Phiên bản và gói (Free, Full) đang dùng. Bản 1.0.7 trở về trước gửi kèm mã máy dạng băm; máy chủ không lưu mã này, từ bản 1.0.8 không gửi nữa. Máy chủ chỉ cộng số đếm theo ngày, phiên bản và gói: số lượt hỏi, số máy hỏi lần đầu trong ngày, số máy vừa cài xong bản mới (máy tự đánh dấu hai việc này, không gửi gì để nhận ra máy). Bản cập nhật tải từ dl.tcdcad.com; nhà cung cấp hạ tầng (Cloudflare) có thể ghi nhật ký kỹ thuật như địa chỉ IP, thời gian tải.", "Báo và cài bản mới; đếm số máy đang dùng và đã cập nhật từng phiên bản.", "Số đếm lưu lâu dài, không gắn với máy hay người dùng; nhật ký kỹ thuật theo nhà cung cấp hạ tầng."),
             ("Đăng ký email (Báo tôi khi mở bán / có bản tải)", "Email, gói quan tâm, ngôn ngữ, việc bạn đã tick đồng ý, thời gian, mã băm của địa chỉ IP (để chống spam).", "Gửi mã, thông báo về phần mềm và gói.", "Đến khi bạn huỷ đăng ký hoặc rút đồng ý."),
             ("Xác nhận không phải máy tự động (Cloudflare Turnstile)", "Tín hiệu trình duyệt do Cloudflare xử lý theo chính sách của họ.", "Chống spam.", "Do Cloudflare quy định."),
             ("Gửi góp ý/báo lỗi trong phần mềm (chỉ khi bạn bấm gửi)", "Ảnh chụp màn hình, bản sao bản vẽ, nhật ký lỗi, nội dung bạn viết.", "Chỉ để tìm và sửa lỗi.", "Xoá tối đa sau 12 tháng."),
@@ -150,6 +151,7 @@ def privacy(lang):
     rows = [
         ("Website", "Your language choice (stored in your browser and not sent to us). Our infrastructure provider (Cloudflare) may keep technical logs such as IP address and access time.", "Show the right language; run and secure the website.", "Per the infrastructure provider’s logs."),
         ("Installer download on the website", "Date and time, version, page language; country and city/province estimated from the connection (from 4 December 2026); the name of the website that led you here (kept for the browser session). No IP address, cookie or device information is stored.", "Count and analyse downloads to improve the software and how we present it.", "Kept long term for analysis; not linked to your identity."),
+        ("Automatic check for and download of new versions", "The version and plan (Free, Full) in use. Version 1.0.7 and earlier also send a hashed machine ID, which the server does not store; from version 1.0.8 it is no longer sent. The server only adds to daily counts per version and plan: number of checks, number of computers checking for the first time that day, number of computers that have just installed a new version (each computer marks these two events itself and sends nothing that identifies it). Updates are downloaded from dl.tcdcad.com; our infrastructure provider (Cloudflare) may keep technical logs such as IP address and download time.", "Tell you about and install new versions; count how many computers use and have updated each version.", "Counts are kept long term and are not linked to any computer or person; technical logs per the infrastructure provider."),
         ("Email sign-up (notify me when on sale / available)", "Email, plan of interest, language, that you ticked consent, time, and a hash of your IP address (anti-spam).", "Send keys and notices about the software and plans.", "Until you unsubscribe or withdraw consent."),
         ("Human check (Cloudflare Turnstile)", "Browser signals processed by Cloudflare under its own policy.", "Spam prevention.", "Set by Cloudflare."),
         ("Feedback/bug report in the software (only when you press send)", "Screenshots, a copy of the drawing, error logs, what you write.", "Only to find and fix bugs.", "Deleted after 12 months at most."),
