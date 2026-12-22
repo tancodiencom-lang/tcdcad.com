@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.7",
+    "date": "2026-12-22",
+    "vi": [
+      "Sửa lỗi mất nền che chữ, chữ viết ngược, lộn ngược và kiểu MLEADER khi lưu; gõ biến hệ thống như DIMLAYER và các biến layer mặc định giống AutoCAD; thuộc tính nhanh tính chu vi, diện tích theo mét đúng."
+    ],
+    "en": [
+      "Fixed text background masks, backwards or upside-down text and multileader styles being lost on save; typing system variables such as DIMLAYER and the default layer variables now works as in AutoCAD; Quick Properties shows perimeter and area in metres correctly."
+    ]
+  },
+  {
     "version": "1.0.6",
     "date": "2026-12-22",
     "vi": [
