@@ -135,9 +135,13 @@ const kyTai = (muoi, het) => bam(`${muoi}:bo-cai:${het}`);
 const LOI_MA = { ma_sai: 'ma_kich_hoat_sai', ma_khoa: 'ma_khoa', het_han: 'het_han', khong_du_quyen: 'khong_du_quyen' };
 
 async function boCaiDangCo(env) { // bo-cai.json: { tep, ban, mb, sha256 }
-  if (!/^[0-9a-f]{40}$/.test(env.KHO_BO_CAI || '')) return null;
-  const r = await fetch(`${KHO}${env.KHO_BO_CAI}/bo-cai.json`), g = r.ok ? await r.json() : null;
-  return g && /^[A-Za-z0-9_.-]+$/.test(g.tep) ? g : null;
+  if (!env.KHO_BO_CAI) return null;
+  if (!/^[0-9a-f]{40}$/.test(env.KHO_BO_CAI)) throw new Error('KHO_BO_CAI sai dạng');
+  const r = await fetch(`${KHO}${env.KHO_BO_CAI}/bo-cai.json`);
+  if (!r.ok) throw new Error('bo-cai.json ' + r.status);
+  const g = await r.json();
+  if (!/^[A-Za-z0-9_.-]+$/.test(g.tep)) throw new Error('bo-cai.json sai tên tệp');
+  return g;
 }
 
 async function boCai({ request, env }, goc, url) {
@@ -145,7 +149,7 @@ async function boCai({ request, env }, goc, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { ...CHUNG, Allow: 'GET, HEAD' } });
   const ve = (vi) => new Response(null, { status: 302, headers: { ...CHUNG, 'Cache-Control': 'no-store', Location: `${goc}tai-day-du?${vi}=1` } });
   if (!muoi || !/^\d{13}$/.test(h) || Number(h) < Date.now() || !bangNhau(await kyTai(muoi, h), k)) return ve('het');
-  const g = await boCaiDangCo(env);
+  const g = await boCaiDangCo(env).catch(() => null);
   if (!g) return ve('loi');
   const doan = request.headers.get('Range'), r = await fetch(`${KHO}${env.KHO_BO_CAI}/${g.tep}`, { headers: doan ? { Range: doan } : {} });
   if (!r.ok) return ve('loi');
