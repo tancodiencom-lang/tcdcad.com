@@ -6,12 +6,12 @@ FORM = {"vi": '<a href="/#contact">biểu mẫu liên hệ trên website</a>', "
 MAIL = FORM["vi"]
 
 DRAFT = {
-    "vi": "Phiên bản 1.1 – có hiệu lực từ ngày 27/12/2026.",
-    "en": "Version 1.1 – in effect from 27 December 2026.",
+    "vi": "Phiên bản 1.1 – có hiệu lực từ ngày 26/12/2026.",
+    "en": "Version 1.1 – in effect from 26 December 2026.",
 }
-UPD = {"vi": "Cập nhật lần cuối: 27/12/2026", "en": "Last updated: 27 December 2026"}
+UPD = {"vi": "Cập nhật lần cuối: 26/12/2026", "en": "Last updated: 26 December 2026"}
 # B-05: chính sách quyền riêng tư thêm đặt mua, thanh toán (Google, SePay, VietQR)
-UPD_PRIVACY = {"vi": "Cập nhật lần cuối: 27/12/2026", "en": "Last updated: 27 December 2026"}
+UPD_PRIVACY = {"vi": "Cập nhật lần cuối: 26/12/2026", "en": "Last updated: 26 December 2026"}
 
 
 def _ngay(s):
