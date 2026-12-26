@@ -64,6 +64,14 @@ Khách chọn gói, điền email, nhận số tiền, tài khoản, nội dung 
 - Bằng chứng đồng ý (B-29): ô đồng ý mang `data-ban` = phiên bản Điều khoản và Quyền riêng tư (`BAN_DONG_Y` trong `tools/gen/legal.py`, lấy từ ngày cập nhật hai trang); trang gửi kèm đơn, hàm kiểm dạng rồi chuyển máy chủ; máy chủ ghi giờ, phiên bản, ngôn ngữ trang vào cột DongY của đơn.
 - Bài thử: `python -X utf8 tools/thu/thu_dat_mua.py` (Edge không giao diện; giả fetch, D1, bộ nhớ đệm).
 
+## Trang xem trước kín
+
+`functions/[[path]].js` mở một bản xem trước của website cho người có đúng đường link; kho này chỉ giữ dấu băm của mã trong link, nội dung nằm ở kho tệp của công ty. `_routes.json` chỉ đưa địa chỉ `/beta…` (cùng `/api/*`, `/tai`) qua hàm; mã sai thì ra trang 404 như thường. Mọi trang xem trước trả `X-Robots-Tag: noindex` và không cho lưu tạm.
+
+- Phần `/api/` của bản xem trước (góp ý, tài khoản, đơn thử) dùng bảng D1 mang tiền tố `xt_`, không đụng bảng đang dùng. Mã phát ra là mã mẫu.
+- **Không ghi đường link kín** vào kho này, vào PR hay chỗ công khai nào.
+- Đóng bản xem trước: xoá `functions/[[path]].js`, bỏ `/beta*` trong `_routes.json`; xoá thư mục của bản xem trước trong kho tệp; xoá sáu bảng `xt_…` trong D1 (có thông tin người thử).
+
 ## Xem thử trên máy
 
 Chạy `python3 -m http.server 8000` trong thư mục gốc rồi mở http://localhost:8000 (phần nhận email chỉ chạy trên Cloudflare).
