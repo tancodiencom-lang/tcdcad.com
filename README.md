@@ -66,11 +66,11 @@ Khách chọn gói, điền email, nhận số tiền, tài khoản, nội dung 
 
 ## Trang xem trước kín
 
-`functions/[ma]/[[path]].js` mở một bản xem trước của website cho người có đúng đường link; kho này chỉ giữ dấu băm của mã trong link, nội dung nằm ở kho tệp của công ty. `_routes.json` chỉ đưa địa chỉ `/beta…` (cùng `/api/*`, `/tai`) qua hàm; mã sai thì ra trang 404 như thường. Mọi trang xem trước trả `X-Robots-Tag: noindex` và không cho lưu tạm.
+`functions/[[path]].js` mở một bản xem trước của website cho người có đúng đường link; kho này chỉ giữ dấu băm của mã trong link, nội dung nằm ở kho tệp của công ty. `_routes.json` chỉ đưa địa chỉ `/beta…` (cùng `/api/*`, `/tai`) qua hàm; mã sai thì ra trang 404 như thường. Mọi trang xem trước trả `X-Robots-Tag: noindex` và không cho lưu tạm.
 
 - Phần `/api/` của bản xem trước (góp ý, tài khoản, đơn thử) dùng bảng D1 mang tiền tố `xt_`, không đụng bảng đang dùng. Mã phát ra là mã mẫu.
 - **Không ghi đường link kín** vào kho này, vào PR hay chỗ công khai nào.
-- Đóng bản xem trước: xoá `functions/[ma]/`, bỏ `/beta*` trong `_routes.json`.
+- Đóng bản xem trước: xoá `functions/[[path]].js`, bỏ `/beta*` trong `_routes.json`.
 
 ## Xem thử trên máy
 

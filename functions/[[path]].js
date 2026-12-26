@@ -2,6 +2,7 @@
 // Chỉ mở khi đoạn đầu của địa chỉ đúng mã xem; kho này chỉ giữ dấu băm của mã, không giữ mã, không giữ nội dung.
 // Sai mã thì trả lời như trang không có. Nội dung lấy từ kho tệp của công ty, thư mục suy từ mã.
 // _routes.json chỉ cho địa chỉ bắt đầu bằng /beta đi qua hàm này; các trang khác của website không chạy qua đây.
+// Phải đặt ở functions/[[path]].js: Cloudflare xếp đường dài trước, để trong functions/[ma]/ thì hàm này giành mất /tai (đã thấy khi thử 26/12/2026).
 // Phần /api/ của trang xem trước: góp ý, tài khoản, đơn thử. Bảng D1 mang tiền tố xt_, tách khỏi bảng đang dùng.
 // Biến môi trường: DB (D1), IP_SALT (tuỳ chọn).
 
