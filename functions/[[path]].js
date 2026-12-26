@@ -4,7 +4,8 @@
 // _routes.json chỉ cho địa chỉ bắt đầu bằng /beta đi qua hàm này; các trang khác của website không chạy qua đây.
 // Phải đặt ở functions/[[path]].js: Cloudflare xếp đường dài trước, để trong functions/[ma]/ thì hàm này giành mất /tai (đã thấy khi thử 26/12/2026).
 // Phần /api/ của trang xem trước: góp ý, tài khoản, đơn thử. Bảng D1 mang tiền tố xt_, tách khỏi bảng đang dùng.
-// Biến môi trường: DB (D1), IP_SALT hoặc TURNSTILE_SECRET (muối băm địa chỉ mạng, ký link tải), MAY_CHU_URL và KHOA_WEB (như dat-mua.js).
+// Biến môi trường: DB (D1), IP_SALT hoặc TURNSTILE_SECRET (muối băm địa chỉ mạng, ký link tải), MAY_CHU_URL và KHOA_WEB (như dat-mua.js),
+// KHO_BO_CAI (Secret: tên thư mục ngẫu nhiên để bộ cài bản đầy đủ trong kho tệp; chưa đặt thì chưa có gì để tải).
 
 const BAM_MA = '4b715ee16d820d5ce0f56b7f2d7e8386d1b10dd770b0ce5b2e9dd1b7f3446018';
 const KHO = 'https://dl.tcdcad.com/xem-truoc/';
@@ -128,18 +129,26 @@ async function goiBan(kho) {
   return r.json();
 }
 
-// B-14: link tải bộ cài bản đầy đủ có hạn và chữ ký; chỗ để tệp suy từ mã trang, không ghi ở đây.
+// B-14: link tải bộ cài bản đầy đủ có hạn và chữ ký. Kho tệp mở công khai nên tên thư mục là bí mật: chỉ nằm trong biến
+// KHO_BO_CAI, không suy ra được từ địa chỉ trang hay từ mã nguồn này, không trả cho người tải.
 const kyTai = (muoi, het) => bam(`${muoi}:bo-cai:${het}`);
 const LOI_MA = { ma_sai: 'ma_kich_hoat_sai', ma_khoa: 'ma_khoa', het_han: 'het_han', khong_du_quyen: 'khong_du_quyen' };
 
-async function boCai({ request, env }, goc, kho, maTrang, url) {
+async function boCaiDangCo(env) { // bo-cai.json: { tep, ban, mb, sha256 }
+  if (!/^[0-9a-f]{40}$/.test(env.KHO_BO_CAI || '')) return null;
+  const r = await fetch(`${KHO}${env.KHO_BO_CAI}/bo-cai.json`), g = r.ok ? await r.json() : null;
+  return g && /^[A-Za-z0-9_.-]+$/.test(g.tep) ? g : null;
+}
+
+async function boCai({ request, env }, goc, url) {
   const muoi = env.IP_SALT || env.TURNSTILE_SECRET, h = url.searchParams.get('h') || '', k = url.searchParams.get('k') || '';
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { ...CHUNG, Allow: 'GET, HEAD' } });
-  if (!muoi || !/^\d{13}$/.test(h) || Number(h) < Date.now() || !bangNhau(await kyTai(muoi, h), k)) return new Response(null, { status: 302, headers: { ...CHUNG, 'Cache-Control': 'no-store', Location: `${goc}tai-day-du?het=1` } });
-  const g = (await goiBan(kho)).bo_cai;
-  if (!g || !/^[A-Za-z0-9_.-]+$/.test(g.tep)) return loi('chua_co_tep', 404);
-  const doan = request.headers.get('Range'), r = await fetch(`${KHO}${(await bam('bo-cai:' + maTrang)).slice(0, 40)}/${g.tep}`, { headers: doan ? { Range: doan } : {} });
-  if (!r.ok) return loi('chua_co_tep', 404);
+  const ve = (vi) => new Response(null, { status: 302, headers: { ...CHUNG, 'Cache-Control': 'no-store', Location: `${goc}tai-day-du?${vi}=1` } });
+  if (!muoi || !/^\d{13}$/.test(h) || Number(h) < Date.now() || !bangNhau(await kyTai(muoi, h), k)) return ve('het');
+  const g = await boCaiDangCo(env);
+  if (!g) return ve('loi');
+  const doan = request.headers.get('Range'), r = await fetch(`${KHO}${env.KHO_BO_CAI}/${g.tep}`, { headers: doan ? { Range: doan } : {} });
+  if (!r.ok) return ve('loi');
   const d = { ...CHUNG, 'Content-Type': 'application/octet-stream', 'Content-Disposition': `attachment; filename="${g.tep}"`, 'Cache-Control': 'private, no-store' };
   for (const x of ['Content-Length', 'Content-Range', 'Accept-Ranges']) { const y = r.headers.get(x); if (y) d[x] = y; }
   return new Response(request.method === 'HEAD' ? null : r.body, { status: r.status, headers: d });
@@ -208,15 +217,14 @@ async function api(ctx, goc, kho, viec) {
     if (m.startsWith('TCD-MAU-')) {
       const d = await db.prepare('SELECT het FROM xt_ma WHERE ma = ?').bind(m).first();
       if (!d) return loi('ma_kich_hoat_sai');
-      if (d.het <= luc()) return loi('het_han');
-    } else {
-      if (!env.MAY_CHU_URL || !env.KHOA_WEB) return loi('chua_mo', 503);
-      const r = await fetch(env.MAY_CHU_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'follow',
-        body: JSON.stringify({ hanh_dong: 'tai_day_du', ma: m, khoa_web: env.KHOA_WEB }) });
-      const kq = r.ok ? await r.json() : {};
-      if (kq.ok !== true) return LOI_MA[kq.loi] ? loi(LOI_MA[kq.loi]) : loi('may_chu', 502);
+      return d.het <= luc() ? loi('het_han') : loi('chua_co_tep', 409); // mã mẫu ai có link cũng lấy được: không đưa tệp
     }
-    const g = (await goiBan(kho)).bo_cai;
+    if (!env.MAY_CHU_URL || !env.KHOA_WEB) return loi('chua_mo', 503);
+    const r = await fetch(env.MAY_CHU_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'follow',
+      body: JSON.stringify({ hanh_dong: 'tai_day_du', ma: m, khoa_web: env.KHOA_WEB }) });
+    const kq = r.ok ? await r.json() : {};
+    if (kq.ok !== true) return LOI_MA[kq.loi] ? loi(LOI_MA[kq.loi]) : loi('may_chu', 502);
+    const g = await boCaiDangCo(env);
     if (!g) return loi('chua_co_tep', 409);
     const het = String(Date.now() + GIO_TAI * 3600000);
     return tra({ ok: true, link: `bo-cai?h=${het}&k=${await kyTai(muoiIp, het)}`, ban: g.ban, mb: g.mb, sha256: g.sha256 });
@@ -361,7 +369,7 @@ export async function onRequest(ctx) {
   const kho = `${KHO}${(await bam('kho:' + ma)).slice(0, 40)}/`, duong = con.join('/');
   const v = url.searchParams.get('v') || '', ban = /^[0-9a-f]{8}$/.test(v) ? v : ''; // đổi bản thì không lấy tệp cũ trong bộ nhớ đệm
   try {
-    if (duong === 'bo-cai') return await boCai(ctx, goc, kho, ma, url);
+    if (duong === 'bo-cai') return await boCai(ctx, goc, url);
     return duong.startsWith('api/') ? await api(ctx, goc, kho, duong.slice(4)) : await tep(ctx.request, kho, duong, ban);
   } catch (e) {
     console.error('xem-truoc', e);
