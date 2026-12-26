@@ -4,9 +4,9 @@
 // _routes.json chỉ cho địa chỉ bắt đầu bằng /beta đi qua hàm này; các trang khác của website không chạy qua đây.
 // Phải đặt ở functions/[[path]].js: Cloudflare xếp đường dài trước, để trong functions/[ma]/ thì hàm này giành mất /tai (đã thấy khi thử 26/12/2026).
 // Phần /api/ của trang xem trước: góp ý, tài khoản, đơn thử. Bảng D1 mang tiền tố xt_, tách khỏi bảng đang dùng.
-// Biến môi trường: DB (D1), IP_SALT (tuỳ chọn).
+// Biến môi trường: DB (D1), IP_SALT hoặc TURNSTILE_SECRET (muối băm địa chỉ mạng).
 
-const BAM_MA = '0942787ae85f626f727cefd608fa6b64e59092b28c639c6485ca41b79c4b6562';
+const BAM_MA = '4b715ee16d820d5ce0f56b7f2d7e8386d1b10dd770b0ce5b2e9dd1b7f3446018';
 const KHO = 'https://dl.tcdcad.com/xem-truoc/';
 const MA_RE = /^beta[0-9a-z-]{12,40}$/;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
@@ -135,7 +135,7 @@ async function api(ctx, goc, kho, viec) {
   if (!doc && request.method !== 'POST') return loi('sai_cach_goi', 405);
 
   if (doc) {
-    if (viec === 'gop-y') return tra({ ok: true, ds: (await db.prepare('SELECT id, trang, muc, trich, noi_dung, xong, tra_loi, luc FROM xt_gop_y ORDER BY id DESC LIMIT 500').all()).results });
+    if (viec === 'gop-y') return tra({ ok: true, ds: (await db.prepare('SELECT id, trang, muc, trich, noi_dung, xong, tra_loi, luc FROM xt_gop_y WHERE xong >= 0 ORDER BY id DESC LIMIT 500').all()).results });
     if (viec === 'toi') { const n = await nguoiDung(db, request); return n ? tra(await toanBo(db, n)) : loi('chua_dang_nhap', 401); }
     if (viec === 'kiem') { // tự kiểm: ghi, đọc, xoá một dòng tạm
       const k = 'kiem:' + ngauNhien(8), t = Date.now();
@@ -161,7 +161,9 @@ async function api(ctx, goc, kho, viec) {
   try { v = JSON.parse(tho); } catch (_) { return loi('sai_dang'); }
   if (!v || typeof v !== 'object') return loi('sai_dang');
 
-  const ip = 'ip:' + (await bam(`${env.IP_SALT || 'xt'}:${request.headers.get('CF-Connecting-IP') || ''}`)).slice(0, 32);
+  const muoiIp = env.IP_SALT || env.TURNSTILE_SECRET;
+  if (!muoiIp) return loi('chua_noi_du_lieu', 503);
+  const ip = 'ip:' + (await bam(`${muoiIp}:${request.headers.get('CF-Connecting-IP') || ''}`)).slice(0, 32);
 
   if (viec === 'gop-y') {
     const nd = chu(v.noi_dung, 4000);
@@ -175,7 +177,7 @@ async function api(ctx, goc, kho, viec) {
   if (viec === 'gop-y/sua') {
     const id = Number(v.id);
     if (!Number.isSafeInteger(id)) return loi('sai_dang');
-    if (v.xoa === true) await db.prepare('DELETE FROM xt_gop_y WHERE id = ?').bind(id).run();
+    if (v.xoa === true) await db.prepare('UPDATE xt_gop_y SET xong = -1 WHERE id = ?') /* ẩn, không xoá hẳn */.bind(id).run();
     else await db.prepare('UPDATE xt_gop_y SET xong = ?, tra_loi = ? WHERE id = ?').bind(v.xong ? 1 : 0, chu(v.tra_loi, 1000), id).run();
     return tra({ ok: true });
   }
@@ -219,7 +221,7 @@ async function api(ctx, goc, kho, viec) {
     return tra({ ok: true });
   }
   if (viec === 'doi-mat-khau') {
-    if (!KHOA_RE.test(chu(v.khoa, 64)) || !KHOA_RE.test(chu(v.khoa_moi, 64))) return loi('mat_khau_sai');
+    if (typeof v.khoa !== 'string' || !KHOA_RE.test(v.khoa) || typeof v.khoa_moi !== 'string' || !KHOA_RE.test(v.khoa_moi)) return loi('mat_khau_sai');
     if (await quaLuot(db, 'mk:' + n.id, 8)) return loi('qua_nhieu', 429);
     if (!bangNhau(await bamKhoa(n.muoi, v.khoa), n.khoa)) { await ghiLuot(db, 'mk:' + n.id); return loi('mat_khau_cu_sai', 401); }
     const muoi = ngauNhien(16);
@@ -228,7 +230,8 @@ async function api(ctx, goc, kho, viec) {
     return tra({ ok: true });
   }
   if (viec === 'xoa-tai-khoan') {
-    if (!bangNhau(await bamKhoa(n.muoi, chu(v.khoa, 64)), n.khoa)) return loi('mat_khau_cu_sai', 401);
+    if (await quaLuot(db, 'mk:' + n.id, 8)) return loi('qua_nhieu', 429);
+    if (!bangNhau(await bamKhoa(n.muoi, chu(v.khoa, 64)), n.khoa)) { await ghiLuot(db, 'mk:' + n.id); return loi('mat_khau_cu_sai', 401); }
     for (const b of ['xt_phien', 'xt_don', 'xt_ma']) await db.prepare(`DELETE FROM ${b} WHERE nguoi = ?`).bind(n.id).run();
     await db.prepare('DELETE FROM xt_nguoi WHERE id = ?').bind(n.id).run();
     return tra({ ok: true }, 200, { 'Set-Cookie': banh(goc, '', 0) });
@@ -268,7 +271,8 @@ async function api(ctx, goc, kho, viec) {
     const d = await db.prepare('SELECT * FROM xt_don WHERE ma = ? AND nguoi = ?').bind(chu(v.ma, 40), n.id).first();
     if (!d || d.trang_thai !== 'cho_tien') return loi('don_sai', 404);
     if (viec === 'don/huy') { await db.prepare('UPDATE xt_don SET trang_thai = \'huy\' WHERE ma = ?').bind(d.ma).run(); return tra({ ok: true }); }
-    await db.prepare('UPDATE xt_don SET trang_thai = \'da_tra\' WHERE ma = ?').bind(d.ma).run();
+    const doi = await db.prepare('UPDATE xt_don SET trang_thai = \'da_tra\' WHERE ma = ? AND trang_thai = \'cho_tien\'').bind(d.ma).run();
+    if (doi.meta.changes !== 1) return loi('don_sai', 404); // hai yêu cầu cùng lúc: chỉ một được giao mã
     if (d.gia_han) {
       const m = await db.prepare('SELECT het FROM xt_ma WHERE ma = ? AND nguoi = ?').bind(d.gia_han, n.id).first();
       const tu = m.het > luc() ? m.het : luc();

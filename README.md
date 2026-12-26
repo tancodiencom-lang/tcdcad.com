@@ -70,7 +70,7 @@ Khách chọn gói, điền email, nhận số tiền, tài khoản, nội dung 
 
 - Phần `/api/` của bản xem trước (góp ý, tài khoản, đơn thử) dùng bảng D1 mang tiền tố `xt_`, không đụng bảng đang dùng. Mã phát ra là mã mẫu.
 - **Không ghi đường link kín** vào kho này, vào PR hay chỗ công khai nào.
-- Đóng bản xem trước: xoá `functions/[[path]].js`, bỏ `/beta*` trong `_routes.json`.
+- Đóng bản xem trước: xoá `functions/[[path]].js`, bỏ `/beta*` trong `_routes.json`; xoá thư mục của bản xem trước trong kho tệp; xoá sáu bảng `xt_…` trong D1 (có thông tin người thử).
 
 ## Xem thử trên máy
 
