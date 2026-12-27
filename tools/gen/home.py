@@ -268,12 +268,14 @@ def video_html(lang, t):
 # Phim quảng bá: (mã YouTube, ảnh bìa trong assets/img, chữ dưới phim vi, en). Thêm phim mới thì thêm một dòng; phim đầu hiện to, các phim sau xếp hai cột.
 PROMO = [
     ("9EBTIYSDdC4", "phim-mat-bang", "Tường, sàn, cầu thang, điện nước, ghi đủ 31 kích thước.", "Walls, floors, stairs, wiring and piping, and all 31 dimensions."),
+    ("nDo7liuu_Ks", "phim-dung-tuong", "Dựng tường, lát sàn, ghi tên phòng rồi kê nội thất.", "Walls, floors, room names, then the furniture."),
+    ("sutcQ-ZSDJs", "phim-nam-tang", "Năm tầng nhà, năm mặt bằng vẽ lần lượt.", "Five storeys, five floor plans, one after another."),
 ]
 
 
 def promo_html(lang, t):
     def phim(ma, bia, vi, en):
-        nhan = esc(f"{t['p_play']}: {t['p_h']}")
+        nhan = esc(f"{t['p_play']}: {vi if lang == 'vi' else en}")
         return (f'<figure class="vid" data-video data-yt="{ma}" hidden><div class="vbox"><button type="button" data-title="{nhan}">'
                 f'<img src="/assets/img/{bia}.webp" width="1280" height="720" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span>'
                 f'<span class="sr">{nhan}</span></button></div><figcaption>{vi if lang == "vi" else en}</figcaption></figure>')
