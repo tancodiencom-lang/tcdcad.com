@@ -271,16 +271,20 @@ PROMO = [
     ("nDo7liuu_Ks", "phim-dung-tuong", "Dựng tường, lát sàn, ghi tên phòng rồi kê nội thất.", "Walls, floors, room names, then the furniture."),
     ("sutcQ-ZSDJs", "phim-nam-tang", "Năm tầng nhà, năm mặt bằng vẽ lần lượt.", "Five storeys, five floor plans, one after another."),
 ]
+# phim của mục công cụ riêng (không phải phim AI vẽ nên không để chung với PROMO)
+PHIM_IN = ("iteusoGJ9Ps", "phim-in-hang-loat", "In 15 tờ ra một tệp PDF, rồi in cả thư mục bản vẽ.", "Fifteen sheets into one PDF, then a whole folder of drawings.")
+
+
+def phim_html(lang, t, ma, bia, vi, en):
+    nhan = esc(f"{t['p_play']}: {vi if lang == 'vi' else en}")
+    return (f'<figure class="vid" data-video data-yt="{ma}" hidden><div class="vbox"><button type="button" data-title="{nhan}">'
+            f'<img src="/assets/img/{bia}.webp" width="1280" height="720" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span>'
+            f'<span class="sr">{nhan}</span></button></div><figcaption>{vi if lang == "vi" else en}</figcaption></figure>')
 
 
 def promo_html(lang, t):
-    def phim(ma, bia, vi, en):
-        nhan = esc(f"{t['p_play']}: {vi if lang == 'vi' else en}")
-        return (f'<figure class="vid" data-video data-yt="{ma}" hidden><div class="vbox"><button type="button" data-title="{nhan}">'
-                f'<img src="/assets/img/{bia}.webp" width="1280" height="720" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span>'
-                f'<span class="sr">{nhan}</span></button></div><figcaption>{vi if lang == "vi" else en}</figcaption></figure>')
-    sau = "".join(phim(*p) for p in PROMO[1:])
-    return phim(*PROMO[0]) + (f'<div class="grid c2">{sau}</div>' if sau else "")
+    sau = "".join(phim_html(lang, t, *p) for p in PROMO[1:])
+    return phim_html(lang, t, *PROMO[0]) + (f'<div class="grid c2">{sau}</div>' if sau else "")
 
 
 def home(lang):
@@ -367,6 +371,7 @@ def home(lang):
     <h3 class="sub">{t['f_vn']}</h3>
     <p class="muted narrow">{t['f_vn_lead']}</p>
     <div class="grid c2">{vn}</div>
+    {phim_html(lang, t, *PHIM_IN)}
   </div>
 </section>
 
