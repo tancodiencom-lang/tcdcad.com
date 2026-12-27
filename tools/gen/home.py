@@ -72,6 +72,7 @@ T = {
         ("2", "Xem dự toán", "Phần mềm báo khoảng chi phí và mô hình đang dùng. Việc lớn thì hỏi bạn có chạy tiếp không."),
         ("3", "Kiểm tra, chỉnh hoặc hoàn tác", "Xem bản vẽ và câu trả lời của trợ lý. Nói tiếp để chỉnh, hoặc hoàn tác."),
     ],
+    p_h="Có bản vẽ phải đồ lại bằng tay?", p_lead="Để AI vẽ giúp trên TCD CAD. Vẽ xong đặt cạnh bản gốc xem khớp chưa.", p_play="Phát video",
     d_h="Xem trợ lý AI làm việc", d_lead="Ảnh chụp thật từ phần mềm.",
     d_video="Phát video: trợ lý AI trong TCD CAD", d_video_cap="Video: trợ lý AI trong TCD CAD.",
     shots=[
@@ -169,6 +170,7 @@ T = {
         ("2", "See the estimate", "The software shows the approximate cost and the model in use. For a big job it asks whether to go ahead."),
         ("3", "Check, refine or undo", "Look at the drawing and the assistant's answer. Keep talking to refine it, or undo."),
     ],
+    p_h="Redrawing a plan by hand?", p_lead="Let AI draw it for you in TCD CAD, then put it next to the original and compare.", p_play="Play video",
     d_h="See the AI assistant at work", d_lead="Real screenshots from the software.",
     d_video="Play video: the AI assistant in TCD CAD", d_video_cap="Video: the AI assistant in TCD CAD.",
     shots=[
@@ -263,6 +265,22 @@ def video_html(lang, t):
             f'<span class="sr">{t["d_video"]}</span></button></div><figcaption>{t["d_video_cap"]}</figcaption></figure>')
 
 
+# Phim quảng bá: (mã YouTube, ảnh bìa trong assets/img, chữ dưới phim vi, en). Thêm phim mới thì thêm một dòng; phim đầu hiện to, các phim sau xếp hai cột.
+PROMO = [
+    ("9EBTIYSDdC4", "phim-mat-bang", "Tường, sàn, cầu thang, điện nước, ghi đủ 31 kích thước.", "Walls, floors, stairs, wiring and piping, and all 31 dimensions."),
+]
+
+
+def promo_html(lang, t):
+    def phim(ma, bia, vi, en):
+        nhan = esc(f"{t['p_play']}: {t['p_h']}")
+        return (f'<figure class="vid" data-video data-yt="{ma}" hidden><div class="vbox"><button type="button" data-title="{nhan}">'
+                f'<img src="/assets/img/{bia}.webp" width="1280" height="720" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span>'
+                f'<span class="sr">{nhan}</span></button></div><figcaption>{vi if lang == "vi" else en}</figcaption></figure>')
+    sau = "".join(phim(*p) for p in PROMO[1:])
+    return phim(*PROMO[0]) + (f'<div class="grid c2">{sau}</div>' if sau else "")
+
+
 def home(lang):
     t = T[lang]
     ai = "".join(card(*c) for c in t["ai"])
@@ -285,6 +303,13 @@ def home(lang):
       <p class="hero-meta">{t['meta']}</p>
     </div>
     <div class="hero-art"><img src="/assets/img/{t['art']}.webp" width="1400" height="879" alt="{esc(t['art_alt'])}" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section id="phim" class="alt">
+  <div class="wrap">
+    <div class="section-head"><h2>{t['p_h']}</h2><p class="lead">{t['p_lead']}</p></div>
+    {promo_html(lang, t)}
   </div>
 </section>
 

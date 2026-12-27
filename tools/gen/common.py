@@ -107,7 +107,7 @@ def shell(lang, page, title, desc, body, robots=None, og_image=True, extra_head=
 </main>
 {footer(lang)}
 <script src="/config.js?v=2"></script>
-<script src="/assets/js/main.js?v=2" defer></script>
+<script src="/assets/js/main.js?v=3" defer></script>
 </body>
 </html>
 """

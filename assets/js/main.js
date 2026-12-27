@@ -109,12 +109,13 @@
   /* 3b. Video giới thiệu: chỉ nạp khung YouTube (không cookie) khi người xem bấm phát */
   var dv = (cfg.demoVideo || {})[lang];
   $all('[data-video]').forEach(function (fig) {
-    if (!dv || !/^[A-Za-z0-9_-]{11}$/.test(String(dv))) return;
+    var ma = fig.getAttribute('data-yt') || dv;       // phim quảng bá ghi sẵn mã; khung còn lại lấy ở config.js
+    if (!ma || !/^[A-Za-z0-9_-]{11}$/.test(String(ma))) return;
     fig.hidden = false;
     var btn = fig.querySelector('button');
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + dv + '?autoplay=1&rel=0';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + ma + '?autoplay=1&rel=0';
       f.title = btn.getAttribute('data-title') || 'Video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.setAttribute('allowfullscreen', '');
