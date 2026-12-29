@@ -84,21 +84,33 @@
   var hasDl = filled(cfg.downloadUrl) && /^https:\/\//.test(String(cfg.downloadUrl));
   /* Bộ cài chính thức đi qua /tai để đếm lượt tải (không lưu thông tin cá nhân) */
   var dlHref = String(cfg.downloadUrl);
+  /* Trang web dẫn khách tới (chỉ tên miền hoặc utm_source), nhớ trong phiên duyệt web này */
+  var nguon = '', lanDau = 0;
+  try {
+    nguon = new URLSearchParams(location.search).get('utm_source') || '';
+    if (!nguon && document.referrer) {
+      var h = new URL(document.referrer).hostname;
+      if (h !== location.hostname) nguon = h;
+    }
+    if (nguon) sessionStorage.setItem('tcd_nguon', nguon);
+    else nguon = sessionStorage.getItem('tcd_nguon') || '';
+    if (!sessionStorage.getItem('tcd_vao')) { lanDau = 1; sessionStorage.setItem('tcd_vao', '1'); }
+  } catch (e) { /* trình duyệt chặn: bỏ qua */ }
   if (dlHref === 'https://dl.tcdcad.com/TCD_CAD_Setup_Latest.exe') {
     dlHref = '/tai?l=' + ((document.documentElement.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi');
-    /* Trang web dẫn khách tới (chỉ tên miền hoặc utm_source), nhớ trong phiên duyệt web này */
-    var nguon = '';
-    try {
-      nguon = new URLSearchParams(location.search).get('utm_source') || '';
-      if (!nguon && document.referrer) {
-        var h = new URL(document.referrer).hostname;
-        if (h !== location.hostname) nguon = h;
-      }
-      if (nguon) sessionStorage.setItem('tcd_nguon', nguon);
-      else nguon = sessionStorage.getItem('tcd_nguon') || '';
-    } catch (e) { /* trình duyệt chặn: bỏ qua */ }
     if (nguon) dlHref += '&r=' + encodeURIComponent(nguon.slice(0, 60));
   }
+
+  /* 3a. Đếm lượt xem trang (/api/xem): chỉ gửi tên trang, nguồn, có phải trang đầu của phiên không.
+     Không cookie. Máy của mình mở một lần https://tcdcad.com/?khong-dem=1 thì từ đó không đếm nữa (=0 thì đếm lại). */
+  try {
+    var kd = new URLSearchParams(location.search).get('khong-dem');
+    if (kd === '1') localStorage.setItem('tcd_khong_dem', '1');
+    if (kd === '0') localStorage.removeItem('tcd_khong_dem');
+    if (!localStorage.getItem('tcd_khong_dem') && !navigator.webdriver && navigator.sendBeacon) {
+      navigator.sendBeacon('/api/xem', JSON.stringify({ t: location.pathname, r: nguon.slice(0, 60), v: lanDau }));
+    }
+  } catch (e) { /* đếm không được thì thôi */ }
   $all('[data-download]').forEach(function (a) {
     if (hasDl) { a.setAttribute('href', dlHref); a.textContent = MSG.dl; a.removeAttribute('aria-disabled'); }
     else { a.setAttribute('href', '#download'); a.setAttribute('aria-disabled', 'true'); a.textContent = MSG.soon; }

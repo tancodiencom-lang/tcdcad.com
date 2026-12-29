@@ -14,6 +14,7 @@ Chỉ phần nhận email dùng Cloudflare Pages Functions + D1.
 | `version.json`, `changelog.json` | Thông tin bản cài và nhật ký cập nhật |
 | `assets/css`, `assets/js`, `assets/img`, `assets/fonts` | Giao diện, mã, hình, phông Be Vietnam Pro (OFL) |
 | `functions/api/subscribe.js` | Hàm nhận email (chạy trên Cloudflare) |
+| `functions/api/xem.js` | Đếm lượt xem trang, lượt truy cập (D1, bảng `luot_xem`; chỉ số cộng, không cookie, không IP). Máy của mình mở một lần `https://tcdcad.com/?khong-dem=1` để không bị đếm. Đọc số qua `/api/luot-tai`, thử bằng `tools/thu/thu_xem.py` |
 | `mua.html`, `en/mua.html`, `functions/api/dat-mua.js`, `assets/js/mua.js` | Trang Đặt mua và hàm nhận đơn (xem mục «Trang Đặt mua») |
 | `tools/thu/` | Bài thử hàm Cloudflare chạy bằng Edge trên máy (không cần Node) |
 | `schema.sql` | Lệnh tạo bảng D1 |
