@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0.9",
+    "date": "2026-12-29",
+    "vi": [
+      "Lưu DWG giữ đúng hơn: khối chèn theo lưới có thuộc tính, ký hiệu nhiều tỉ lệ, kiểu đường nhiều nét, kiểu kích thước, chữ và khối nằm trên mặt phẳng nghiêng.",
+      "Bản vẽ nặng có nhiều tờ in ra đủ nét, tệp PDF nhẹ hơn.",
+      "Bấm chuột phải ra trình đơn; giữ Ctrl và bấm phím mũi tên để dời vật thể từng chút; lệnh TEXT gõ chữ ngay trên bản vẽ; mở lại bản vẽ đúng chỗ đang xem lúc lưu.",
+      "Cá nhân được dùng bản miễn phí để làm nghề, bản in vẫn có viền. Khi hỏi bản mới, phần mềm đếm ẩn danh số máy đang dùng; lượt hỏi không kèm tên, mã máy hay bản vẽ."
+    ],
+    "en": [
+      "Saving DWG keeps more: block arrays with attributes, annotative objects with several scales, multiline styles, dimension styles, and text and blocks on tilted planes.",
+      "Heavy drawings with many sheets print with every line, and PDF files are smaller.",
+      "Right-click opens the shortcut menu; hold Ctrl and press an arrow key to nudge objects; TEXT is typed right on the drawing; a drawing reopens at the view it was saved in.",
+      "Individuals may use the free edition for paid work; prints still carry the border. When it checks for a new version, the program counts active computers anonymously; the check carries no name, machine code or drawing."
+    ]
+  },
+  {
     "version": "1.0.8",
     "date": "2026-12-23",
     "vi": [
