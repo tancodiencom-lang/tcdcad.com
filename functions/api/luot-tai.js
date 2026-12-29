@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: GET /api/luot-tai
-// Trả số lượt tải tổng hợp cho bảng tính báo cáo. Bắt buộc có mật khẩu:
+// Trả số lượt tải và lượt xem trang cho bảng tính báo cáo. Bắt buộc có mật khẩu:
 // biến bí mật MA_BAO_CAO (đặt trên Cloudflare, không ghi vào kho) gửi qua header Authorization: Bearer ...
 // Chỉ đọc: số tổng theo ngày và danh sách từng lượt (không có IP hay thông tin cá nhân).
 
@@ -33,7 +33,10 @@ export async function onRequestGet({ request, env }) {
     const chiTiet = await doc(
       'SELECT thoi_gian, phien_ban, ngon_ngu, quoc_gia, tinh, thanh_pho, nguon FROM luot_tai_chi_tiet ORDER BY id DESC LIMIT 20000'
     );
-    return tra({ ok: true, dong, chi_tiet: chiTiet });
+    const xem = await doc(
+      'SELECT ngay, trang, ngon_ngu, nguon, quoc_gia, may, xem, vao FROM luot_xem ORDER BY ngay DESC, xem DESC LIMIT 20000'
+    );
+    return tra({ ok: true, dong, chi_tiet: chiTiet, xem });
   } catch (e) {
     console.error('luot-tai', e);
     return tra({ ok: false, error: 'server' }, 500);

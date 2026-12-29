@@ -25,3 +25,11 @@ CREATE TABLE IF NOT EXISTS phan_hoi (
   trang_thai TEXT NOT NULL DEFAULT 'moi'
 );
 CREATE INDEX IF NOT EXISTS idx_phan_hoi_ip_time ON phan_hoi (ip_bam, thoi_gian);
+
+-- Lượt xem trang (tự tạo bởi functions/api/xem.js; ghi ở đây để tham khảo). Chỉ là số cộng, không có dòng nào của riêng một người.
+CREATE TABLE IF NOT EXISTS luot_xem (
+  ngay TEXT NOT NULL, trang TEXT NOT NULL, ngon_ngu TEXT NOT NULL, nguon TEXT NOT NULL,
+  quoc_gia TEXT NOT NULL, may TEXT NOT NULL,          -- may: dien_thoai | may_tinh
+  xem INTEGER NOT NULL DEFAULT 0, vao INTEGER NOT NULL DEFAULT 0,  -- vao: lượt truy cập (trang đầu của phiên)
+  PRIMARY KEY (ngay, trang, ngon_ngu, nguon, quoc_gia, may)
+);
