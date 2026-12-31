@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.0.10",
+    "date": "2026-12-31",
+    "vi": [
+      "Thêm kiểu tệp riêng .tcd của TCD CAD: lưu và mở bản vẽ đuôi .tcd.",
+      "Sửa lỗi lưu DWG, DXF khi mở ở phần mềm CAD khác: tờ in ra trống, không chuyển được tờ, chữ khung tên dời chỗ hoặc mất định dạng, kích thước và ký hiệu theo tỉ lệ không hiện, có tệp không mở được.",
+      "Mở tệp DWG bị hỏng: nay có hộp báo tệp hỏng hoặc thiếu đối tượng, để giữ lại tệp gốc.",
+      "Tờ giấy (Layout) hiện đúng cỡ, đúng chỗ; in đúng lề, đúng vùng, đúng tỉ lệ ghi trong tờ.",
+      "Hộp In: tờ đặt sẵn máy in mà máy bạn không có nay in được ra PDF; in không được thì hộp nói rõ lý do.",
+      "Bản vẽ nhận từ phần mềm CAD khác, đặt tỉ lệ 1:50, 1:100…: nét trục, nét đứt ở trang Model không còn hiện và in thành nét liền.",
+      "Chữ nhiều dòng, phân số, dung sai hiện đúng hơn; sửa chữ trong khung tên thì giữ bề rộng cũ; số kích thước rơi đúng vào nửa thì làm tròn lên (60,5 hiện 61).",
+      "Bản vẽ nặng đang phóng to: vẽ hay sửa thì thấy ngay."
+    ],
+    "en": [
+      "Adds .tcd, TCD CAD's own drawing file: save and open drawings as .tcd.",
+      "Fixes DWG and DXF saving for other CAD software: empty plots, sheets that could not be switched to, title block text that moved or lost its formatting, missing dimensions and annotative symbols, and files that did not open.",
+      "Opening a damaged DWG now shows a warning, so you know to keep the original file.",
+      "Layouts show their paper at its real size and place, and plot with the margins, area and scale saved in them.",
+      "Plot window: a sheet set up for a plotter your computer does not have now plots to PDF, and when a plot fails the window says why.",
+      "Drawings from other CAD software set to 1:50, 1:100 and so on: center and dashed lines on the Model tab no longer show and plot as solid lines.",
+      "Multiline text, fractions and tolerances are drawn more accurately; editing title block text keeps its width; a dimension ending in exactly half now rounds up (60.5 shows 61).",
+      "Heavy drawings: edits show at once when you are zoomed in."
+    ]
+  },
+  {
     "version": "1.0.9",
     "date": "2026-12-29",
     "vi": [
