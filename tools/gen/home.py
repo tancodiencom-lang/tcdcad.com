@@ -1,5 +1,22 @@
+import json, re
+from html import unescape
 from common import *
 from tools import tool_index
+
+
+def may_doc(lang, t):
+    """Phần cho máy tìm kiếm và trợ lý AI đọc (schema.org, JSON-LD): cùng chữ với trang, không thêm lời.
+    Là dữ liệu, không phải mã chạy, nên CSP không chặn. Không ghi giá và số bản (đổi theo lúc phát hành)."""
+    chu = lambda h: re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", h))).replace(" .", ".").replace(" ,", ",").strip()
+    trang = SITE + url(lang, "")
+    hang = {"@type": "Organization", "name": "TCD software", "url": SITE + "/", "logo": SITE + "/assets/img/apple-touch-icon.png", "sameAs": [FB, YT]}
+    d = {"@context": "https://schema.org", "@graph": [
+        {"@type": "SoftwareApplication", "name": "TCD CAD", "applicationCategory": "DesignApplication", "operatingSystem": "Windows",
+         "description": t["desc"], "url": trang, "image": SITE + "/assets/img/og-image.png", "inLanguage": ["vi", "en"],
+         "softwareHelp": SITE + prefix(lang) + "/guide", "releaseNotes": SITE + prefix(lang) + "/changelog", "publisher": hang},
+        {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": chu(q), "acceptedAnswer": {"@type": "Answer", "text": chu(a)}} for q, a in t["faq"]]}]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
 
 
 def form(lang, goi, fid):
@@ -422,7 +439,7 @@ def home(lang):
     </ul>
   </div>
 </section>"""
-    return shell(lang, "", t["title"], t["desc"], body)
+    return shell(lang, "", t["title"], t["desc"], body, extra_head=may_doc(lang, t))
 
 
 # ------------------------------------------------------------------ HƯỚNG DẪN

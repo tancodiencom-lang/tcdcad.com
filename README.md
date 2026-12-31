@@ -21,6 +21,7 @@ Chỉ phần nhận email dùng Cloudflare Pages Functions + D1.
 | `docs/HUONG-DAN-CLOUDFLARE.md` | Hướng dẫn bật D1 + Turnstile từng bước |
 | `_headers` | Bảo mật (CSP…) và bộ nhớ đệm |
 | `sitemap.xml`, `robots.txt`, `favicon.*` | SEO, biểu tượng |
+| `llms.txt` | Tóm tắt tiếng Anh cho trợ lý AI (ChatGPT, Claude…) đọc: chỉ ghi điều đã có trên trang. Đổi định dạng hỗ trợ hay giới hạn bản miễn phí thì sửa cả ở đây |
 
 Cài đặt Cloudflare Pages: không có lệnh build; thư mục xuất bản là thư mục gốc (`/`).
 Lưu ý: vì phục vụ thư mục gốc, các tệp như `README.md`, `schema.sql` cũng truy cập được công khai; chúng không chứa bí mật.

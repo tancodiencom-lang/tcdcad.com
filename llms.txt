@@ -1,0 +1,30 @@
+# TCD CAD
+
+> 2D CAD software for Windows by TCD software (Vietnam), with an AI assistant inside the drawing window. It opens and saves .dwg and .dxf, exports PDF, and has a free edition. Interface in Vietnamese and English.
+
+Facts:
+
+- Platform: Windows desktop application; the installer is under 100 MB. Drawings are processed on the user's own computer.
+- Files: opens DWG generations R14 to 2018, opens and saves DXF, exports PDF.
+- AI assistant: takes requests in Vietnamese or English and carries them out with the software's CAD commands (draw, add doors, dimension, create layers, count objects, describe the open drawing). The user enters their own Claude API key; the software shows a cost estimate before it runs, has a monthly limit, and every step can be undone. The assistant is optional.
+- For Vietnamese drafting work: batch printing by title block (command INKHUNG), conversion of old TCVN3 and VNI text to Unicode.
+- Free edition: can be downloaded and used without payment; it has a print/PDF export limit, see the Terms of Use.
+- Scope: 2D drafting. It is a support tool; professionals must check drawings, dimensions and quantities themselves.
+- TCD CAD is not affiliated with Autodesk or Anthropic. AutoCAD and DWG are trademarks of Autodesk, Inc. Claude is a trademark of Anthropic, PBC.
+
+## English pages
+
+- [Home, features and FAQ](https://tcdcad.com/en/)
+- [Installation](https://tcdcad.com/en/install)
+- [User guide, supported formats](https://tcdcad.com/en/guide)
+- [AI assistant guide](https://tcdcad.com/en/ai)
+- [Changelog](https://tcdcad.com/en/changelog)
+- [Terms of Use](https://tcdcad.com/en/terms)
+- [Privacy Policy](https://tcdcad.com/en/privacy)
+- [Open-source notices](https://tcdcad.com/en/open-source)
+
+## Trang tiếng Việt
+
+- [Trang chủ, tính năng, hỏi đáp](https://tcdcad.com/)
+- [Hướng dẫn cài đặt](https://tcdcad.com/install)
+- [Hướng dẫn sử dụng](https://tcdcad.com/guide)
